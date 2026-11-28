@@ -98,6 +98,8 @@ Ahora hay que gestionar los parámetros. El objetivo es el siguiente:
 
     ![Parámetros de la tarea MIA](../img/mia-parametros.webp){ loading=lazy }
 
+    En **Campo** también se puede poner `clickX` o `clickY`: la X y la Y del punto en el que se ha hecho clic, en el sistema de referencia del mapa del visor. Si el GFI trae un campo con ese nombre, se usa la coordenada del clic. Así, una consulta SQL puede usar el punto, por ejemplo con `${x}` y `${y}` mapeados a esos parámetros.
+
 3. Ahora es necesario asociar el parámetro que se acaba de crear con el de la consulta que lo necesita. Esto se hace con la opción **Mapeo de parámetros** de las tareas incluidas en el MIA. Hay que asociar dos campos: **Parámetro MIA**, que es el nombre dado al parámetro en el paso anterior, y **Parámetro de tarea hija**, que es el parámetro definido en la consulta (aparece con su etiqueta, «Identificador del bien»). Por último, se guarda la tarea MIA.
 
     ![Mapeo de parámetros](../img/mia-mapeo.webp){ loading=lazy }
