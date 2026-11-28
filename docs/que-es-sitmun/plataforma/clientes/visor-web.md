@@ -18,6 +18,26 @@ El visor no tiene una configuración fija: al arrancar la pide a la API de Confi
 
 La mayor parte de las herramientas del visor provienen de la API SITNA y se activan como [tareas básicas][tareas-basicas].
 
+## Mapa incrustado { #visor-mapa-incrustado }
+
+El visor tiene una página para incrustar un mapa en otra web con un `iframe`:
+
+```text
+https://<servidor>/viewer/#/embedded-map/<aplicación>/<territorio>/<idioma>
+```
+
+- `<aplicación>` y `<territorio>` son los identificadores numéricos que muestra el administrador. `<idioma>` es un código de idioma de SITMUN, por ejemplo `es`.
+- La página no pide identificación ni tiene vuelta al panel de aplicaciones. Muestra el mapa y sus mensajes en el idioma de la dirección.
+- Solo abre aplicaciones públicas: una aplicación **privada** (ver [Aplicación][admin-aplicacion]) muestra «No puede abrir este mapa.» y no carga el mapa.
+
+Ejemplo de inserción en otra web:
+
+```html
+<iframe src="https://<servidor>/viewer/#/embedded-map/1/1/es" width="1000" height="700"></iframe>
+```
+
+Ni SITMUN ni el contenedor `front` de la [instalación con Docker][instalacion-sitmun] envían `X-Frame-Options` o `Content-Security-Policy: frame-ancestors` para `/viewer/`, así que cualquier web puede incrustar el visor. Si el servidor web o el proxy inverso de la instalación añade una de esas cabeceras, debe permitir el origen de la web que incrusta el mapa, por ejemplo `Content-Security-Policy: frame-ancestors 'self' https://www.ejemplo.org`. Si no lo permite, el navegador deja el `iframe` vacío.
+
 ## Requisitos originales
 
 !!! note
