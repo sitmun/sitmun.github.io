@@ -40,10 +40,7 @@ En el menú de [árboles][admin-arboles] se localiza el nodo de la capa para la 
 
 ![Opción Consultable del nodo del árbol](../../img/basicas-feature-info-arbol.webp){ loading=lazy }
 
-!!! bug "Error conocido de SITMUN 1.3.0: consulta de capas desactivada (sitmun/sitmun#377)"
-    En la versión 1.3.0 el visor no aplica esta opción del nodo: la capa se consulta aunque esté desactivada
-    ([sitmun/sitmun#377](https://github.com/sitmun/sitmun/issues/377)). Lo que sí impide la consulta es desactivar
-    la opción de la capa del paso 1.
+Si el nodo no es consultable, el visor no consulta la capa aunque la opción del paso 1 esté activa. En el visor, el usuario también puede desactivar la consulta de una capa desde **Capas**.
 
 Una vez configuradas la capa y el árbol, al hacer clic sobre un elemento de la capa en cuestión, se visualizará la información GetFeatureInfo (GFI) del elemento o de los elementos seleccionados.
 
