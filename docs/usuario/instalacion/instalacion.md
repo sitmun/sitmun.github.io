@@ -332,7 +332,9 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
 
     En Oracle 11 o 21 (19c no se ha probado), una base de datos que ya se actualizó a 1.2.9 queda con la actualización
     incompleta, porque un cambio de 1.2.9 usa sintaxis de Oracle 23. Para actualizarla se sigue el caso de una base de
-    datos 1.2.8. Los detalles de cada caso están en
+    datos 1.2.8. Una base de datos Oracle instalada en 1.2.2 o 1.2.3 llega a la 1.3.x a través de la 1.2.9, con un paso
+    previo: sin él, la 1.2.9 se detiene con `ORA-00001` en `STM_TRANSLATION`. Una consulta indica si la base de datos lo
+    necesita. Los detalles de cada caso están en
     [docs/upgrade](https://github.com/sitmun/sitmun/tree/main/docs/upgrade).
 
     ## Actualizar a otra versión 1.3.x { #docker-actualizar-1-3 }
