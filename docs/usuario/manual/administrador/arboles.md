@@ -44,6 +44,9 @@ Al crear una capa de información, lo más importante es indicar la capa, de ent
 
 El campo **Nombre** del nodo es obligatorio y es el texto que el visor muestra en el árbol (o su traducción al idioma del visor), en lugar del nombre de la capa. Elegir la capa en **Cartografía** no lo rellena: sin **Nombre**, el nodo no se puede guardar. Para cambiar cómo se llama una capa en el árbol del visor, se cambia el **Nombre** de su nodo.
 
+[](){ #admin-arboles-estilo }
+En un nodo de una capa WMS, el campo **Estilo**, junto a **Cartografía**, elige uno de los [estilos de la capa](capas.md#admin-capas-estilos), y el visor lo pide en GetMap en lugar del estilo por defecto de la capa. Con **Por defecto**, el nodo usa el estilo por defecto de la capa. Al abrir un árbol, el administrador avisa de los nodos cuyo estilo ya no está en su capa y los nombra; el visor los dibuja con el estilo por defecto de la capa hasta que se les elige otro.
+
 Cada nodo tiene además estas opciones, dentro del panel plegado **Opciones de visualización**:
 
 - **Visible**: el nodo aparece en el árbol del visor.

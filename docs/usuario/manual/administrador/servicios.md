@@ -70,6 +70,8 @@ Una vez guardado, al volver a la pestaña **Capas** esas capas ya aparecen como 
 
 ![Capas registradas en el servicio](img/servicios-capas-registradas.webp){ loading=lazy }
 
+Al registrar una capa WMS se guardan también sus estilos, con su nombre, su título y su descripción (el `Abstract` del GetCapabilities). El GetCapabilities de WMS no indica cuál es el estilo por defecto, así que se marca el que se llama `default` o, si no hay ninguno, el primero de la lista. Se cambia en la pestaña [Estilos](capas.md#admin-capas-estilos) de la capa.
+
 Se puede quitar una capa ya registrada seleccionándola de la lista y pulsando el icono de la papelera. La capa queda marcada con un punto rojo, «Pendiente eliminar», y al guardar se materializa el cambio.
 
 ![Capa marcada para quitar](img/servicios-quitar-capa.webp){ loading=lazy }

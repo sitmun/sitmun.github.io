@@ -367,6 +367,14 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         `SELECT ter_id, ter_name FROM stm_territory WHERE ter_blocked = true` (en Oracle, `= 1`) y se desbloquean los que
         deban seguir visibles.
 
+    !!! warning "Al actualizar desde 1.3.0: estilos de capa"
+        Hasta la 1.3.0, el visor enviaba `STYLES` vacío en GetMap. Desde la 1.3.1 pide por su nombre el estilo por
+        defecto de cada capa WMS (ver [Estilos][admin-capas-estilos]). Una capa registrada desde su servicio tiene
+        marcado como estilo por defecto el primero que anunciaba el servicio; si el servidor ya no ofrece ese estilo,
+        la capa deja de dibujarse. Antes de actualizar se listan con
+        `SELECT g.geo_id, g.geo_name, g.geo_layers, s.sgi_name FROM stm_geoinfo g JOIN stm_sty_gi s ON s.sgi_giid = g.geo_id WHERE s.sgi_default = true`
+        (en Oracle, `= 1`) y se comprueba cada estilo en el GetCapabilities del servicio.
+
     El backend actualiza la base de datos con Liquibase al arrancar. Si no arranca, el error se ve con
     `docker compose logs backend`; para volver a la versión anterior, se vuelve a la etiqueta anterior (paso 2), se arranca solo
     la base de datos, se restaura la copia del paso 1 y se arranca el resto con
