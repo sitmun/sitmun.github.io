@@ -34,7 +34,7 @@ Permite visualizar el catálogo de capas disponibles en el [árbol de capas][adm
 
 ## Leyenda (Legend) { #legend }
 
-Permite visualizar la leyenda de las capas cargadas. La leyenda que se muestra se reconfigura con las capas cargadas y visibles. Si, por ejemplo, una capa está cargada pero aún no es visible porque no está dentro del rango de escalas de visualización, la leyenda de esa capa no se mostrará. Lo que muestra cada capa depende de su **Tipo de leyenda** en [Capas][admin-capas].
+Permite visualizar la leyenda de las capas cargadas. La leyenda que se muestra se reconfigura con las capas cargadas y visibles. Si, por ejemplo, una capa está cargada pero aún no es visible porque no está dentro del rango de escalas de visualización, la leyenda de esa capa no se mostrará. Lo que muestra cada capa depende de su **Tipo de leyenda** en [Capas][admin-capas] y del [estilo][admin-capas-estilos] que se pide al servidor.
 
 - Control API SITNA: `sitna.legend`
 

@@ -24,7 +24,7 @@ Los primeros datos que se deben proporcionar son los datos vinculados a la infor
 
 Los campos marcados con un asterisco son obligatorios para poder crear un servicio.
 
-Un aspecto que puede resultar de interés es que, en el momento de añadir la dirección de un servicio WMS o WFS, aparece el botón **Obtener detalles del servicio**. Este botón permite consultar la información del propio servicio y autocompletar la información del formulario de creación del servicio; por ejemplo, puede añadir la propia descripción del servicio en el apartado de descripción.
+Un aspecto que puede resultar de interés es que, en el momento de añadir la dirección de un servicio WMS, WFS o WMTS, aparece el botón **Obtener detalles del servicio**. Este botón permite consultar la información del propio servicio y autocompletar la información del formulario de creación del servicio; por ejemplo, puede añadir la propia descripción del servicio en el apartado de descripción.
 
 Además, tiene la virtud de poder probar la comunicación con el servicio y comprobar que ha sido posible realizar la conexión a dicho servicio.
 
@@ -50,7 +50,7 @@ Una vez configurado el servicio se pueden gestionar las capas que dicho servicio
 
 La pestaña **Capas** aparecerá vacía en el momento de crear el servicio. Las capas se pueden configurar automáticamente o también existe la opción de definirlas manualmente, lo que ofrece otras posibilidades de configuración. Esta segunda opción se detalla en el apartado [Capas](capas.md).
 
-La carga automática funciona en los servicios WMS y WFS. En un servicio WFS la pestaña se llama **Tipos de entidad** y el botón, **Obtener tipos de entidad del servicio** (**Actualizar tipos de entidad del servicio** en un servicio ya guardado). En los servicios WMTS las capas se crean a mano en el menú [Capas](capas.md).
+La carga automática funciona en los servicios WMS, WFS y WMTS. En un servicio WFS la pestaña se llama **Tipos de entidad** y el botón, **Obtener tipos de entidad del servicio** (**Actualizar tipos de entidad del servicio** en un servicio ya guardado). En un servicio WMTS cada capa se lista por su `ows:Identifier`.
 
 El botón **Actualizar capas del servicio** carga las capas automáticamente (en un servicio que todavía no está guardado, se llama **Obtener capas del servicio**). Tras aceptar el aviso «Peligro», aparece la lista de todas las capas que proporciona el servicio:
 
@@ -70,7 +70,7 @@ Una vez guardado, al volver a la pestaña **Capas** esas capas ya aparecen como 
 
 ![Capas registradas en el servicio](img/servicios-capas-registradas.webp){ loading=lazy }
 
-Al registrar una capa WMS se guardan también sus estilos, con su nombre, su título y su descripción (el `Abstract` del GetCapabilities). El GetCapabilities de WMS no indica cuál es el estilo por defecto, así que se marca el que se llama `default` o, si no hay ninguno, el primero de la lista. Se cambia en la pestaña [Estilos](capas.md#admin-capas-estilos) de la capa.
+Al registrar una capa WMS se guardan también sus estilos, con su nombre, su título y su descripción (el `Abstract` del GetCapabilities). El GetCapabilities de WMS no indica cuál es el estilo por defecto, así que no se marca ninguno y el visor pide el estilo por defecto del servidor. Se marca uno en la pestaña [Estilos](capas.md#admin-capas-estilos) de la capa. Al registrar una capa WMTS se guardan todos sus estilos, y el que el GetCapabilities marca con `isDefault="true"` queda como **Estilo por defecto**.
 
 Se puede quitar una capa ya registrada seleccionándola de la lista y pulsando el icono de la papelera. La capa queda marcada con un punto rojo, «Pendiente eliminar», y al guardar se materializa el cambio.
 
@@ -80,7 +80,7 @@ Se puede quitar una capa ya registrada seleccionándola de la lista y pulsando e
 
 ## Parámetros de configuración
 
-La pestaña **Parámetros de configuración** añade parámetros a las peticiones que el visor hace al servicio. En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el mapa de la aplicación no se abre. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`; las capas WMTS se crean a mano. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
+La pestaña **Parámetros de configuración** añade parámetros a las peticiones que el visor hace al servicio. En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el mapa de la aplicación no se abre. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
 
 ## Monitorización y uso
 

@@ -34,11 +34,36 @@ La pestaña **Información de la feature** define los campos que muestra el viso
 
 ## Estilos { #admin-capas-estilos }
 
-La pestaña **Estilos** lista los estilos de la capa con su **Nombre**, **Estilo por defecto**, **Título** y **Descripción**. El título y la descripción se traducen con el símbolo de traducciones, como los demás textos (ver [Multiidioma](index.md#multiidioma)). Al registrar una capa WMS desde su [servicio](servicios.md#capas), la tabla se rellena con los estilos que anuncia el servicio.
+La pestaña **Estilos** lista los estilos de la capa con su **Nombre**, **Estilo por defecto**, **Título** y **Descripción**. El título y la descripción se traducen con el símbolo de traducciones, como los demás textos (ver [Multiidioma](index.md#multiidioma)). Al registrar una capa desde su [servicio](servicios.md#capas), la tabla se rellena con los estilos que anuncia el servicio: en una capa WMS, sin ninguno marcado como **Estilo por defecto**; en una capa WMTS, con el que el servicio marca `isDefault` como **Estilo por defecto**.
 
-En una capa WMS, el visor envía en GetMap el nombre del estilo marcado como **Estilo por defecto** como parámetro `STYLES`, una vez por cada nombre de **Capa o capas del servicio utilizadas**. Sin estilo por defecto, `STYLES` va vacío. WMS 1.3.0 lo admite y significa «el estilo por defecto de cada capa», pero algunos servidores lo rechazan y la capa no se dibuja; por ejemplo, el WMS de topografía del AMB (ArcGIS Server) responde `StylesNotDefined`. Un nodo del árbol puede pedir otro estilo de la capa con su campo [Estilo](arboles.md#admin-arboles-estilo).
+En una capa WMS, el visor envía en GetMap el nombre del estilo marcado como **Estilo por defecto** como parámetro `STYLES`, una vez por cada nombre de **Capa o capas del servicio utilizadas**. Sin estilo por defecto, `STYLES` lleva una entrada vacía por cada nombre de capa (`STYLES=,,` con tres nombres, `STYLES=` con uno), la forma de WMS 1.3.0 para pedir el estilo por defecto del servidor. Algunos servidores no la aceptan con un solo nombre: el WMS de topografía del AMB (ArcGIS Server) responde entonces `StylesNotDefined`, y esa capa necesita un **Estilo por defecto**. Un nodo del árbol puede pedir otro estilo de la capa con su campo [Estilo](arboles.md#admin-arboles-estilo).
 
-En un servicio con proxy, una fila `STYLES` en la pestaña **Parámetros de servicio** de la capa, o en los parámetros del servicio, sustituye a ese valor. En las capas WMTS y WFS la pestaña no tiene efecto. El visor no recibe los títulos, las descripciones ni los demás estilos.
+En un servicio con proxy, una fila `STYLES` en la pestaña **Parámetros de servicio** de la capa, o en los parámetros del servicio, sustituye a ese valor. En las capas WFS la pestaña no tiene efecto. El visor no recibe los títulos, las descripciones ni los demás estilos.
+
+En una capa WMS, el estilo que se pide en GetMap es el primero de esta lista que exista:
+
+1. Una fila `STYLES` en **Parámetros de servicio** de la capa o del servicio, si el servicio usa el proxy.
+2. El **Estilo** del nodo del árbol, si la capa todavía tiene ese estilo.
+3. El **Estilo por defecto** de la capa.
+4. Ninguno: `STYLES` lleva una entrada vacía por cada nombre de capa y el servidor aplica su propio estilo por defecto.
+
+El estilo elegido se repite una vez por cada nombre de **Capa o capas del servicio utilizadas**: una capa `1,2,3` con el estilo `default` envía `STYLES=default,default,default`.
+
+En una capa compuesta (varios nombres en **Capa o capas del servicio utilizadas**), la tabla de **Estilos** es de la capa, no de cada nombre: el mismo estilo se pide para todos. Cada nombre tiene que ofrecer ese estilo en el GetCapabilities del servicio; si a uno le falta, el servidor puede responder `StyleNotDefined` y la capa no se dibuja. Para pedir un estilo distinto en cada nombre, se crean capas separadas o, en un servicio con proxy, se escribe una fila `STYLES` en **Parámetros de servicio** con un estilo por nombre y en el mismo orden.
+
+Ejemplos, sin fila `STYLES` en **Parámetros de servicio** y con nodos que no eligen **Estilo**:
+
+| Tabla de **Estilos** de la capa | Capa `1` | Capa compuesta `1,2,3` |
+|---|---|---|
+| Sin estilos | `STYLES=` | `STYLES=,,` |
+| `border` y `label`, ninguno marcado | `STYLES=` | `STYLES=,,` |
+| `border` y `label`, `label` marcado como **Estilo por defecto** | `STYLES=label` | `STYLES=label,label,label` |
+
+Tener estilos en la tabla no basta: si ninguno está marcado como **Estilo por defecto**, el visor envía lo mismo que sin estilos.
+
+En una capa WMTS, el visor envía en GetTile, como parámetro `Style`, el **Estilo** del nodo del árbol o, si no tiene, el **Estilo por defecto** de la capa. El nombre tiene que coincidir con el `ows:Identifier` de un estilo de la capa en el GetCapabilities del servicio. Sin estilo por defecto, o con un nombre que el GetCapabilities no lista, el visor envía el estilo que el servicio marca `isDefault`.
+
+La leyenda de la capa en el visor es la del estilo que se pide al servidor: el del nodo del árbol o, si no tiene, el **Estilo por defecto** de la capa. En una capa WMS sin estilo, se muestra la leyenda del primer estilo que lista el GetCapabilities; en una capa WMTS, la del estilo marcado `isDefault`.
 
 No se puede borrar un estilo que usa un nodo de árbol: el administrador lo impide y nombra el estilo. Antes se cambia el **Estilo** de esos nodos.
 
