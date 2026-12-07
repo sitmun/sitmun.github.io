@@ -54,7 +54,7 @@ En una capa compuesta (varios nombres en **Capa o capas del servicio utilizadas*
 Ejemplos, sin fila `STYLES` en **Parámetros de servicio** y con nodos que no eligen **Estilo**:
 
 | Tabla de **Estilos** de la capa | Capa `1` | Capa compuesta `1,2,3` |
-|---|---|---|
+| --- | --- | --- |
 | Sin estilos | `STYLES=` | `STYLES=,,` |
 | `border` y `label`, ninguno marcado | `STYLES=` | `STYLES=,,` |
 | `border` y `label`, `label` marcado como **Estilo por defecto** | `STYLES=label` | `STYLES=label,label,label` |
