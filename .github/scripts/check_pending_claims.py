@@ -11,6 +11,8 @@ The marker covers the text up to the next marker or heading. For each pull
 request this checks whether its merge commit is on dev:
 
 - not merged yet, or merged but not on dev: the claim still waits (notice);
+  a pull request merged into a branch whose own pull request reached dev, also
+  by squash, counts as on dev;
 - on dev: check the claim against dev and the pull request, then delete the
   marker (error);
 - closed without merging: the claim may be wrong (error).
@@ -57,6 +59,20 @@ def report(level: str, places: list[str], text: str) -> None:
         print(f"::{level} file={file},line={line}::{text}")
 
 
+def reach_dev(pull: dict) -> int | None:
+    """Return the pull request that carried this merged one onto dev, or None if none did yet."""
+    seen = set()
+    while pull["merged_at"] and pull["number"] not in seen:
+        seen.add(pull["number"])
+        if get(f"compare/dev...{pull['merge_commit_sha']}")["status"] in ("behind", "identical"):
+            return pull["number"]
+        carriers = [p for p in get(f"pulls?state=closed&head=sitmun:{pull['base']['ref']}") if p["merged_at"]]
+        if not carriers:
+            return None
+        pull = carriers[0]
+    return None
+
+
 errors = 0
 for number in sorted(cited):
     pull = get(f"pulls/{number}")
@@ -66,10 +82,11 @@ for number in sorted(cited):
         report("error", places, f"sitmun/sitmun#{number}: a released page has a pending-pr marker; "
                                 "check the claim against the release and delete the marker")
     elif pull["merged_at"]:
-        status = get(f"compare/dev...{pull['merge_commit_sha']}")["status"]
-        if status in ("behind", "identical"):
+        carrier = reach_dev(pull)
+        if carrier:
             errors += 1
-            report("error", places, f"sitmun/sitmun#{number} ({pull['title']}) is on dev: "
+            via = "" if carrier == number else f" through sitmun/sitmun#{carrier}"
+            report("error", places, f"sitmun/sitmun#{number} ({pull['title']}) is on dev{via}: "
                                     "check the claim against dev, then delete the marker")
         else:
             report("notice", places, f"sitmun/sitmun#{number} is merged into {pull['base']['ref']}, not on dev yet")
