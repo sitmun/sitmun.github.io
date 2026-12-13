@@ -376,6 +376,39 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         `SELECT g.geo_id, g.geo_name, g.geo_layers, s.sgi_name FROM stm_geoinfo g JOIN stm_sty_gi s ON s.sgi_giid = g.geo_id WHERE s.sgi_default = true`
         (en Oracle, `= 1`) y se comprueba cada estilo en el GetCapabilities del servicio.
 
+    !!! warning "Al actualizar desde 1.3.0: parámetros de servicios y capas"
+        Desde la 1.3.1 cada fila de parámetros tiene un uso y una regla (ver
+        [Parámetros de configuración][admin-servicios-parametros]), y el proxy no deja pasar un valor del cliente que
+        ninguna fila abre. La actualización no cambia nombres ni valores. Las filas de los tipos que usa el servicio
+        quedan como **Petición** y **Fijado por el administrador**; las de `OLPARAM` y `WMTS`, como **Control del
+        visor**. Una fila sin nombre OGC también pasa a **Control del visor**: hasta la 1.3.0 se enviaba al servidor y
+        desde la 1.3.1 ya no. Las de `VARY` y las de un tipo que el servicio no usa quedan **Inactivo**. El informe
+        [1.3.0-to-1.3.1-parameter-report.sql](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/1.3.0-to-1.3.1-parameter-report.sql)
+        lista esas filas y se ejecuta justo después de actualizar. Hasta la 1.3.0, un valor de más de 250 caracteres se
+        cortaba sin aviso; se revisan las filas cuyo valor mide exactamente 250. Las
+        [notas de actualización](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/1.3.0-to-1.3.1.md) tienen las
+        consultas y el detalle.
+
+    !!! warning "Al actualizar desde 1.3.0: consultas y ediciones WFS"
+        Tras la actualización, **Aceptar POST** queda en **No** y **Permitir Transaction** desactivado en todos los
+        servicios (ver [Peticiones a través del proxy][admin-servicios-peticiones-proxy]). Hasta la 1.3.0, quien podía
+        leer una capa podía también enviarle una transacción. Para seguir editando, en cada servicio editado se activa
+        **Permitir Transaction**, se da a los roles de edición acceso de **Lectura y escritura** a sus capas y se añade
+        la fila `NAMESPACES` con el prefijo de las capas. En los servicios WFS que el visor consulta con un cuerpo XML,
+        se pone **Aceptar POST** en **Usuarios autenticados**, o en **Todos** para un visor público.
+
+    !!! warning "Al actualizar desde 1.3.0: aplicaciones en mantenimiento"
+        Desde la 1.3.1, el mapa, los servicios y las tareas de una aplicación en **Modo mantenimiento** se deniegan a
+        todos (ver [Aplicación][admin-aplicacion]). Antes de actualizar se listan con
+        `SELECT app_id, app_name FROM stm_app WHERE app_unavailable = true` (en Oracle, `= 1`) y se quita el modo de
+        mantenimiento a las que deban seguir en uso.
+
+    !!! warning "Al actualizar desde 1.3.0: parámetros de las tareas"
+        Desde la 1.3.1 una tarea rechaza un parámetro del cliente que no declara. La actualización declara los que ya
+        usaban los datos de la 1.3.0: el texto de búsqueda y los filtros de cada localizador, y las variables de la
+        dirección de cada tarea de API con proxy. El registro del backend nombra las tareas cambiadas en una línea
+        `Declared client parameters on tasks [...]`.
+
     El backend actualiza la base de datos con Liquibase al arrancar. Si no arranca, el error se ve con
     `docker compose logs backend`; para volver a la versión anterior, se vuelve a la etiqueta anterior (paso 2), se arranca solo
     la base de datos, se restaura la copia del paso 1 y se arranca el resto con

@@ -18,7 +18,7 @@ También se puede indicar un **punto de contacto** (el formulario no lo exige), 
 
 También se puede especificar la **institución responsable**, así como la URL de la imagen del logotipo. En la versión actual la aplicación de administración no permite subir esa imagen: hay que publicarla antes, por FTP o un sistema similar, en un servidor web desde el que sea accesible por su URL.
 
-Finalmente, existe la posibilidad de indicar que una aplicación es **privada** (solo accesible cuando se accede con un usuario registrado) y también la posibilidad de poner la aplicación en **modo de mantenimiento**, que impedirá que los usuarios puedan acceder a ella. En ese caso, los usuarios verán la siguiente pantalla:
+Finalmente, existe la posibilidad de indicar que una aplicación es **privada** (solo accesible cuando se accede con un usuario registrado) y también la posibilidad de poner la aplicación en **modo de mantenimiento**. Una aplicación en mantenimiento sigue en la lista de los clientes, con su mensaje de mantenimiento, pero su mapa, sus servicios y sus tareas se deniegan a todos los usuarios. Los usuarios verán la siguiente pantalla:
 
 ![Aplicación en mantenimiento en la lista del visor](img/aplicacion-mantenimiento.webp){ loading=lazy }
 

@@ -44,6 +44,18 @@ Al seleccionar la opción de autenticación se deben facilitar el usuario y la c
 
 ![Autenticación y uso del proxy en un servicio](img/servicios-autenticacion.webp){ loading=lazy }
 
+### Peticiones a través del proxy { #admin-servicios-peticiones-proxy }
+
+Debajo de la autenticación hay tres opciones más. Solo tienen efecto en un servicio que usa el proxy.
+
+- **Aceptar POST** (solo WFS): quién puede enviar una consulta WFS con un cuerpo XML: **No**, **Usuarios autenticados** o **Todos** (incluye al usuario público). Las peticiones `GetCapabilities` y las de WMS y WMTS nunca llevan cuerpo. El visor envía GetFeature como POST cuando la dirección pasa de 2048 caracteres o cuando el servidor solo anuncia POST. En una capa con filtro, un cuerpo pasa solo si el filtro es una fila `FILTER` **Restringido por el administrador** (ver [Parámetros de configuración](#admin-servicios-parametros)).
+- **Permitir Transaction** (solo WFS): deja editar entidades con una transacción WFS (`Transaction`). Además, el usuario tiene que entrar con su usuario y contraseña y tener un rol con acceso de **Lectura y escritura** a la capa (ver [Permisos sobre las capas](permisos-capas.md#admin-permisos-capas-acceso)), y la transacción tiene que ir por la dirección de la capa. **Aceptar POST** no se aplica a las transacciones.
+- **Enviar las peticiones de formulario como POST**: un cliente puede enviar una petición WMS, WMTS o WFS como formulario (`application/x-www-form-urlencoded`). El proxy la comprueba igual que la misma petición enviada con GET. Activada, llega al servidor como un formulario construido con los parámetros ya comprobados; desactivada, llega como GET, para los servidores que no aceptan formularios.
+
+Al cambiar el tipo de un servicio WFS a otro, **Aceptar POST** vuelve a **No** y **Permitir Transaction** se desactiva.
+
+Un servicio WFS que se edita desde la [Edición WFS](tareas/basicas/herramientas.md#wfsedit) necesita también una fila `NAMESPACES` en sus [parámetros](#admin-servicios-parametros), de tipo WFS y **Fijado por el administrador**, que declare el prefijo de sus tipos de entidad, por ejemplo `xmlns(ms,http://mapserver.gis.umn.edu/mapserver)`. Varios prefijos se separan con comas. El proxy rechaza un cuerpo que asocia un prefijo a un espacio de nombres que el servicio no declara. Con un solo prefijo declarado, el tipo `ms:roads` corresponde a una capa guardada como `roads`; con varios, la capa se guarda con su prefijo.
+
 ## Capas
 
 Una vez configurado el servicio se pueden gestionar las capas que dicho servicio proporciona.
@@ -78,9 +90,28 @@ Se puede quitar una capa ya registrada seleccionándola de la lista y pulsando e
 
 ![Capas registradas tras quitar una](img/servicios-capas-registradas-2.webp){ loading=lazy }
 
-## Parámetros de configuración
+## Parámetros de configuración { #admin-servicios-parametros }
 
-La pestaña **Parámetros de configuración** añade parámetros a las peticiones que el visor hace al servicio. En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el mapa de la aplicación no se abre. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
+La pestaña **Parámetros de configuración** añade parámetros a las peticiones al servicio o al visor. Cada fila tiene un nombre, un tipo, un valor de hasta 4000 caracteres y tres columnas más:
+
+- **Usado por**: **Petición** (el proxy la envía al servidor), **Control del visor** (el visor la recibe y nunca llega al servidor) o **Ambos**. En un servicio sin proxy, el visor recibe también las filas de **Petición**, porque llama él mismo al servidor.
+- **Quién lo fija**: qué hace el proxy con el valor que envía el cliente para ese parámetro.
+    - **Fijado por el administrador**: el proxy envía siempre el valor de la fila.
+    - **Valor por defecto, el cliente puede cambiarlo**: el proxy envía el valor de la fila, salvo que el cliente envíe uno de los permitidos.
+    - **Cliente, dentro de límites**: el valor es del cliente, y el proxy rechaza el que queda fuera de los valores permitidos.
+    - **Denegado**: el proxy quita el parámetro de la petición.
+    - **Restringido por el administrador**: solo en filas `FILTER`, `ENV` y `VIEWPARAMS`. En `FILTER` (solo WFS), el proxy une el filtro de la fila al del cliente con `And`, o lo envía solo si el cliente no manda ninguno. En `ENV` y `VIEWPARAMS`, envía los pares `clave:valor` de la fila tal cual y añade los del cliente solo para las claves permitidas.
+- **Valores permitidos al cliente**: **Cualquier valor**, **Uno de** una lista, un **Rango numérico** o un **Patrón** (expresión regular).
+
+Una fila sin uso ni regla aparece como **Inactivo** y no hace nada. Una fila `STYLES` o `STYLE` lleva el símbolo ⚠: sustituye a los estilos de la capa (ver [Estilos](capas.md#admin-capas-estilos)).
+
+`#{…}` en el valor de una fila que va al servidor se sustituye por el usuario, el territorio y la aplicación actuales. Una fila de una capa con el mismo nombre sustituye a la del servicio cuando las dos se aplican a la misma petición, pero no puede abrir un valor que la fila del servicio fija.
+
+El administrador rechaza al guardar una fila que solo el proxy puede aplicar en un servicio sin proxy: un filtro o una clave de proveedor (`FILTER`, `CQL_FILTER`, `FEATUREID`, `RESOURCEID`, `ENV`, `VIEWPARAMS`, `MAP`, `SLD`, `SLD_BODY`) o un valor con `#{…}`. Por el mismo motivo, no se puede quitar el proxy a un servicio que tiene esas filas.
+
+Si el servidor rechaza una fila por una regla, el administrador muestra el motivo, por ejemplo `ENV needs a proxied service`.
+
+En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el mapa de la aplicación no se abre. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
 
 ## Monitorización y uso
 

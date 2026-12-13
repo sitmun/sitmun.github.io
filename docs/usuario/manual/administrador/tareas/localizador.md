@@ -44,6 +44,8 @@ Complementariamente se pueden activar las opciones de:
 - Activar parámetros del servicio.
 - Añadir otros parámetros a considerar.
 
+La lista **Claves que envía el visor** muestra los parámetros que el visor puede enviar en una búsqueda: `text` y el parámetro de petición de cada filtro. Al guardar, cada uno queda declarado en el localizador, y el proxy rechaza cualquier otra clave.
+
 Además, están las pestañas **Roles** y **Territorios**, donde asignar los accesos que se deseen (ver [Roles](../roles.md) y [Territorios](../territorios.md)). El acceso se comprueba con los roles y territorios del localizador; la consulta enlazada no los necesita.
 
 En el visor, el localizador aparece en el panel de herramientas. El usuario elige el localizador, escribe el texto y, al pulsar un resultado, el mapa se centra en él:
