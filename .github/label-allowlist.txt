@@ -58,3 +58,17 @@ textos de contenido
 tipo de aplicación
 valores tipados
 Si la aplicación es privada
+# Labels only on sitmun/sitmun feat/task-ui-schema-print-map, which pending-pr markers name; remove at v1.3.1.
+Acceso
+Lectura
+Lectura y escritura
+Opciones de formato
+Elevación en descargas
+Desactivada
+Ajustes de SITNA
+Personalizada
+Resolución (m)
+Número de puntos
+Resaltar cambios
+Mostrar entidades originales
+Ajuste a vértices

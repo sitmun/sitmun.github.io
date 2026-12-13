@@ -91,13 +91,23 @@ Se ofrecen varias formas de compartir el mapa: enlace, código HTML para inserta
 
 ## Consulta WFS (WFS Query) { #wfs-query }
 
-!!! info "En preparación"
-    Este apartado todavía no está documentado.
+Permite consultar por atributos una capa WFS cargada en el mapa y ver las entidades encontradas en una tabla.
+
+- Control API SITNA: `sitna.WFSQuery`
+
+<!-- pending-pr: 592 594 -->
+Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], la consulta ofrece solo los campos con **Mostrar**, con su etiqueta, y la tabla de resultados muestra solo esos campos, con la etiqueta como encabezado. Las columnas de números y fechas se alinean según su tipo.
 
 ## Edición WFS (WFSEdit) { #wfsedit }
 
+Permite añadir, modificar y borrar entidades de una capa WFS cargada en el mapa, con sus atributos, y guardar los cambios en el servicio.
+
 - Control API SITNA: `sitna.WFSEdit`
 
-!!! warning "Desactivada en el visor 1.3.0"
-    El visor de la versión 1.3.0 desactiva este control en su configuración (`disabledControls` de
-    `app-config.json`), así que la tarea no aparece en el visor aunque se asigne a una aplicación.
+<!-- pending-pr: 585 592 593 -->
+La tarea no elige capa. La lista de capas de la herramienta muestra solo las capas cargadas que el usuario puede editar, las que le llegan con acceso de **Lectura y escritura** (ver [Permisos sobre las capas][admin-permisos-capas-acceso]). Las demás capas no aparecen en la lista.
+
+Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], el formulario muestra los campos con **Mostrar** o **Editar**, en su orden y con su etiqueta, y un campo sin **Editar** es de solo lectura. Al sincronizar los cambios, el visor los envía al servicio a través del proxy, que comprueba el acceso y los campos (ver [Capas][admin-capas]).
+
+<!-- pending-pr: 584 -->
+En la tarea se pueden configurar **Elevación en descargas** (**Desactivada**, **Ajustes de SITNA** o **Personalizada**, con **Resolución (m)** o **Número de puntos**), **Resaltar cambios**, **Mostrar entidades originales** y **Ajuste a vértices**.

@@ -32,6 +32,22 @@ Complementariamente, se pueden detallar otros parámetros para definir su compor
 
 La pestaña **Información de la feature** define los campos que muestra el visor al consultar un elemento de la capa.
 
+<!-- pending-pr: 592 -->
+Cada fila es un campo de la capa, con su **Nombre**, su **Etiqueta** y su **Orden**, y dos casillas:
+
+- **Mostrar**: el visor muestra el campo, con su etiqueta, en la consulta de información, en la [Consulta WFS](tareas/basicas/herramientas.md#wfs-query) y en el formulario de la [Edición WFS](tareas/basicas/herramientas.md#wfsedit).
+- **Editar**: los usuarios con acceso de **Lectura y escritura** (ver [Permisos sobre las capas](permisos-capas.md#admin-permisos-capas-acceso)) pueden cambiar su valor en la Edición WFS. Un campo sin **Editar** se muestra como de solo lectura.
+
+Marcar **Editar** marca **Mostrar**, y desmarcar **Mostrar** desmarca **Editar**. Las filas nuevas empiezan con **Mostrar** marcado, salvo la geometría. La pestaña muestra también el espacio de nombres del tipo de entidad, y la columna **Opciones de formato** recoge las opciones de formato de cada campo.
+
+Si la capa tiene al menos una fila, el proxy aplica estas reglas:
+
+- Las lecturas (GetFeature y GetFeatureInfo) devuelven solo los campos con **Mostrar** y la geometría. Se rechaza una petición que filtra u ordena por otro campo. GetFeatureInfo debe pedir JSON o GML.
+- DescribeFeatureType lista solo los campos con **Mostrar** o **Editar** y la geometría.
+- En una transacción se descartan los valores de los campos sin **Editar**, y se rechaza la que nombra un campo que la capa no lista. Una actualización o un borrado debe elegir las entidades por identificador.
+
+Sin proxy, el visor oculta los campos sin **Mostrar**, pero la respuesta del servicio los sigue incluyendo: solo el proxy los quita. Al actualizar a la 1.3.1, todas las filas existentes quedan con **Mostrar** marcado, así que la consulta de información no cambia.
+
 ## Estilos { #admin-capas-estilos }
 
 La pestaña **Estilos** lista los estilos de la capa con su **Nombre**, **Estilo por defecto**, **Título** y **Descripción**. El título y la descripción se traducen con el símbolo de traducciones, como los demás textos (ver [Multiidioma](index.md#multiidioma)). Al registrar una capa desde su [servicio](servicios.md#capas), la tabla se rellena con los estilos que anuncia el servicio: en una capa WMS, sin ninguno marcado como **Estilo por defecto**; en una capa WMTS, con el que el servicio marca `isDefault` como **Estilo por defecto**.
