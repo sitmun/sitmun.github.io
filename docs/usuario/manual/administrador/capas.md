@@ -32,7 +32,6 @@ Complementariamente, se pueden detallar otros parámetros para definir su compor
 
 La pestaña **Información de la feature** define los campos que muestra el visor al consultar un elemento de la capa.
 
-<!-- pending-pr: 592 -->
 Cada fila es un campo de la capa, con su **Nombre**, su **Etiqueta** y su **Orden**, y dos casillas:
 
 - **Mostrar**: el visor muestra el campo, con su etiqueta, en la consulta de información, en la [Consulta WFS](tareas/basicas/herramientas.md#wfs-query) y en el formulario de la [Edición WFS](tareas/basicas/herramientas.md#wfsedit).

@@ -95,7 +95,6 @@ Permite consultar por atributos una capa WFS cargada en el mapa y ver las entida
 
 - Control API SITNA: `sitna.WFSQuery`
 
-<!-- pending-pr: 592 594 -->
 Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], la consulta ofrece solo los campos con **Mostrar**, con su etiqueta, y la tabla de resultados muestra solo esos campos, con la etiqueta como encabezado. Las columnas de números y fechas se alinean según su tipo.
 
 ## Edición WFS (WFSEdit) { #wfsedit }
@@ -104,10 +103,8 @@ Permite añadir, modificar y borrar entidades de una capa WFS cargada en el mapa
 
 - Control API SITNA: `sitna.WFSEdit`
 
-<!-- pending-pr: 585 592 593 -->
 La tarea no elige capa. La lista de capas de la herramienta muestra solo las capas cargadas que el usuario puede editar, las que le llegan con acceso de **Lectura y escritura** (ver [Permisos sobre las capas][admin-permisos-capas-acceso]). Las demás capas no aparecen en la lista.
 
-Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], el formulario muestra los campos con **Mostrar** o **Editar**, en su orden y con su etiqueta, y un campo sin **Editar** es de solo lectura. Al sincronizar los cambios, el visor los envía al servicio a través del proxy, que comprueba el acceso y los campos (ver [Capas][admin-capas]).
+Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], el formulario muestra los campos con **Mostrar** o **Editar**, en su orden y con su etiqueta, y un campo sin **Editar** es de solo lectura. Al sincronizar los cambios, el visor los envía al servicio. Si el servicio usa el proxy, el proxy comprueba el acceso y los campos (ver [Capas][admin-capas]); si no, solo la lista de la herramienta limita qué capas se editan, y el servicio aplica su propio control de acceso.
 
-<!-- pending-pr: 584 -->
 En la tarea se pueden configurar **Elevación en descargas** (**Desactivada**, **Ajustes de SITNA** o **Personalizada**, con **Resolución (m)** o **Número de puntos**), **Resaltar cambios**, **Mostrar entidades originales** y **Ajuste a vértices**.

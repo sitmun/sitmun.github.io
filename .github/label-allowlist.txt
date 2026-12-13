@@ -58,7 +58,7 @@ textos de contenido
 tipo de aplicación
 valores tipados
 Si la aplicación es privada
-# Labels only on sitmun/sitmun feat/task-ui-schema-print-map, which pending-pr markers name; remove at v1.3.1.
+# Labels on sitmun/sitmun dev but not in v1.3.0 (TUI_SCHEMA options, layer access and field settings); remove at v1.3.1.
 Acceso
 Lectura
 Lectura y escritura

@@ -29,7 +29,6 @@ La fila nueva aparece con un punto naranja (al pasar el ratón, «Pendiente crea
 
 ## Acceso de los roles { #admin-permisos-capas-acceso }
 
-<!-- pending-pr: 585 -->
 En la pestaña **Roles** de un grupo de permisos, cada rol tiene un **Acceso**: **Lectura** o **Lectura y escritura**. Un rol añadido desde la lista empieza con **Lectura**.
 
 - **Lectura**: los usuarios del rol ven y consultan las capas del grupo.
