@@ -6,11 +6,13 @@ description: "Opciones de sistema del administrador de SITMUN 3: idiomas, traduc
 
 Las opciones de sistema permiten ajustar algunos parámetros generales de SITMUN.
 
-## Controles de interfaz de tarea
+## Controles de interfaz de tarea { #admin-sistema-controles }
 
 El visor de SITMUN se basa, en su parte de frontend, en la API SITNA promovida por el Gobierno de Navarra. Esta API ofrece un conjunto de controles para realizar diversas acciones con el visor.
 
 En este apartado se gestiona de manera rápida la relación entre dichos controles de la API SITNA y la tarea de SITMUN que hace uso de ellos.
+
+Un control que declara sus opciones tiene la pestaña **Esquema de opciones**, de solo lectura: lista las opciones que pueden guardar sus tareas básicas. Solo las actualizaciones de la base de datos lo escriben (ver [Parámetros][admin-basicas-parametros]).
 
 ## Idiomas
 

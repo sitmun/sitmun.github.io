@@ -72,3 +72,17 @@ Número de puntos
 Resaltar cambios
 Mostrar entidades originales
 Ajuste a vértices
+Esquema de opciones
+No se envía al visor
+Arrastrar y soltar archivos
+Servicios WMS sugeridos
+Nombre mostrado
+Servicio WMS
+Nombre del grupo
+Id del elemento
+Logotipo
+Por defecto del visor
+Logotipo de la aplicación
+Sin logotipo
+Página de leyenda
+Orientación

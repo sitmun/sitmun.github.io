@@ -20,6 +20,13 @@ Este control únicamente permite seleccionar entre los mapas de fondo disponible
 
 Permite añadir capas externas a SITMUN mediante la URL de un servicio de datos geográficos proporcionado por el usuario.
 
+La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:
+
+- **Arrastrar y soltar archivos**: los usuarios pueden soltar archivos en el mapa, además de abrirlos desde el diálogo.
+- **Servicios WMS sugeridos**: una fila por sugerencia, con el **Nombre mostrado**, un **Servicio WMS** elegido entre los servicios de SITMUN y un **Nombre del grupo** opcional. El visor las muestra en «Añadir mapas», en este orden, con las del mismo grupo juntas; las filas se reordenan arrastrándolas. Los usuarios pueden seguir escribiendo cualquier dirección WMS.
+
+El visor no recibe un servicio con proxy ni uno bloqueado: el buscador los lista aparte y elegirlos muestra un aviso. Las sugerencias guardadas como direcciones escritas tampoco se envían y aparecen como no enviadas.
+
 - Control API SITNA: `sitna.dataLoader`
 
 ![Opción Añadir mapas del visor](../../img/basicas-data-loader.webp){ loading=lazy }

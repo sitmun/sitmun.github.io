@@ -65,6 +65,12 @@ Permite configurar la impresión de un mapa. Se pueden seleccionar parámetros b
 
 - Control API SITNA: `sitna.printMap`
 
+La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:
+
+- **Id del elemento**: id del elemento de la página donde SITNA crea el control.
+- **Logotipo**: la imagen impresa en la hoja: **Por defecto del visor**, **Logotipo de la aplicación** (el de la aplicación que abre el visor; si no tiene, el del visor), **URL de la imagen** (una URL http(s) o una ruta relativa al visor) o **Sin logotipo**.
+- **Página de leyenda**, **Orientación**: **Vertical** u **Horizontal**. La página se imprime cuando una capa visible tiene leyenda.
+
 ![Cuadro de diálogo de impresión](../../img/basicas-print-dialogo.webp){ loading=lazy }
 
 Mediante este cuadro de diálogo se configura la impresión y se activa la vista siguiente, donde se acaba de situar el mapa deseado e imprimir cuando sea correcto.

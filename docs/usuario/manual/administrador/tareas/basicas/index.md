@@ -12,11 +12,15 @@ Para que las tareas básicas puedan visualizarse en el visor, es necesario asign
 
 La mayoría de las tareas básicas no necesitan nada más. Algunas sí necesitan parámetros para funcionar, por ejemplo **Vista de calle** (una clave de Google Maps) o **Buscar** (las fuentes de datos del buscador): se indican en la pestaña **Parámetros** de la tarea, como se explica en cada una.
 
-## Parámetros
+## Parámetros { #admin-basicas-parametros }
 
 Las tareas básicas son parametrizables.
 
 Los parámetros que pueden añadirse a estas tareas son aquellos admitidos por los controles de la API SITNA. Se añaden en la pestaña **Parámetros** de la tarea: cada parámetro tiene un nombre (el de la opción del control), un tipo y un valor; en los de tipo objeto o lista, el valor es un JSON.
+
+Si el control de la tarea declara sus opciones, una pestaña con el nombre del control sustituye a **Parámetros**. Cada opción tiene su campo, que indica el valor que usa el visor si se deja sin definir, y el campo marca un valor que el control no acepta. Las filas guardadas que no son opciones del control, o cuyo valor no acepta, se listan en **No se envía al visor** y hay que eliminarlas para guardar. El visor recibe solo las opciones que el control acepta.
+
+Declaran sus opciones Selector de mapa base, Coordenadas, Cargador de datos, Descarga, Dibujar, Medir y Modificar, Edición WFS, Información de entidad, Información múltiple de entidades, Pantalla completa, Geolocalización, Catálogo de capas, Leyenda, Medir, Barra de navegación, Creador de mapas sin conexión, Imprimir mapa, Escala, Barra de escala, Selector de escala, Compartir y Gestor de capas de trabajo. Las opciones de cada control se ven en su pestaña **Esquema de opciones** (ver [Controles de interfaz de tarea][admin-sistema-controles]). Las tareas de los demás controles mantienen la pestaña **Parámetros**, sin comprobar sus filas.
 
 ## Tareas básicas incluidas
 
