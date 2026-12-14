@@ -58,3 +58,53 @@ textos de contenido
 tipo de aplicación
 valores tipados
 Si la aplicación es privada
+# Labels on sitmun/sitmun dev but not in v1.3.0 (TUI_SCHEMA options, layer access and field settings); remove at v1.3.1.
+Acceso
+Lectura
+Lectura y escritura
+Opciones de formato
+Elevación en descargas
+Desactivada
+Ajustes de SITNA
+Personalizada
+Resolución (m)
+Número de puntos
+Resaltar cambios
+Mostrar entidades originales
+Ajuste a vértices
+Esquema de opciones
+No se envía al visor
+Arrastrar y soltar archivos
+Servicios WMS sugeridos
+Nombre mostrado
+Servicio WMS
+Nombre del grupo
+Id del elemento
+Logotipo
+Por defecto del visor
+Logotipo de la aplicación
+Sin logotipo
+Página de leyenda
+Orientación
+# Labels on sitmun/sitmun dev but not in v1.3.0 (proxy parameter rules, WFS POST and Transaction, locator keys); remove at v1.3.1.
+Aceptar POST
+Usuarios autenticados
+Permitir Transaction
+Enviar las peticiones de formulario como POST
+Usado por
+Petición
+Control del visor
+Ambos
+Quién lo fija
+Fijado por el administrador
+Valor por defecto, el cliente puede cambiarlo
+Cliente, dentro de límites
+Denegado
+Restringido por el administrador
+Valores permitidos al cliente
+Cualquier valor
+Uno de
+Rango numérico
+Patrón
+Inactivo
+Claves que envía el visor

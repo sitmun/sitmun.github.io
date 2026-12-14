@@ -84,9 +84,14 @@ alimenta la barra de anuncio (`overrides/main.html`) y `check_ui_labels.py`, que
    archivos de `docs/usuario/instalacion/instalacion.md`, `.github/ISSUE_TEMPLATE/discrepancia.yml`, la línea de
    `check_ui_labels.py` de este archivo y el comentario de `.github/workflows/issue-notes.yml`. Las notas que dicen cómo
    se comporta «SITMUN X.Y.Z» se cambian solo si la nueva versión cambia ese comportamiento.
-5. **Etiquetas nuevas.** Una etiqueta de la interfaz que solo existe en `dev` hace fallar `check_ui_labels.py` hasta
+5. **Comportamiento aún no fusionado en `dev`.** Lo que documenta un cambio de `sitmun/sitmun` que todavía no está en
+   `dev` (un *pull request* abierto o fusionado en otra rama) lleva antes la marca `<!-- pending-pr: N -->`, con los
+   números de esos *pull requests*. `check_pending_claims.py` falla cuando uno llega a `dev`: entonces se comprueba el
+   texto contra `dev` y se borra la marca. Si el *pull request* se cierra sin fusionar, se reescribe o se quita el
+   texto.
+6. **Etiquetas nuevas.** Una etiqueta de la interfaz que solo existe en `dev` hace fallar `check_ui_labels.py` hasta
    que se cambia `sitmun_version`. Se deja fallar en el borrador, o se añade a `.github/label-allowlist.txt` con un
    comentario y se quita al cambiar la versión.
-6. **Día de la versión.** Con la etiqueta `v<versión>` ya publicada en `sitmun/sitmun`, se hace el *commit* que cambia la
-   versión, se marca el *pull request* como listo, se espera a que pasen las comprobaciones, se fusiona y se borra la
-   rama.
+7. **Día de la versión.** Con la etiqueta `v<versión>` ya publicada en `sitmun/sitmun`, se comprueba que
+   `check_pending_claims.py --release docs` no encuentra marcas, se hace el *commit* que cambia la versión, se marca
+   el *pull request* como listo, se espera a que pasen las comprobaciones, se fusiona y se borra la rama.

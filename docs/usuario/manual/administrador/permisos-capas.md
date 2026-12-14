@@ -26,3 +26,12 @@ Desde el botón **+** de la derecha aparece un listado de los permisos sobre las
 ![Añadir permisos a una capa](img/permisos-anadir.webp){ loading=lazy }
 
 La fila nueva aparece con un punto naranja (al pasar el ratón, «Pendiente crear») hasta que se guarda la capa.
+
+## Acceso de los roles { #admin-permisos-capas-acceso }
+
+En la pestaña **Roles** de un grupo de permisos, cada rol tiene un **Acceso**: **Lectura** o **Lectura y escritura**. Un rol añadido desde la lista empieza con **Lectura**.
+
+- **Lectura**: los usuarios del rol ven y consultan las capas del grupo.
+- **Lectura y escritura**: además, pueden editarlas con la [Edición WFS](tareas/basicas/herramientas.md#wfsedit). El proxy rechaza con un error 403 una transacción WFS (`Transaction`) sobre una capa si ningún rol del usuario llega a ella con **Lectura y escritura**. El servicio de la capa necesita además **Permitir Transaction** (ver [Peticiones a través del proxy](servicios.md#admin-servicios-peticiones-proxy)).
+
+Si varios grupos de permisos dan acceso a la misma capa, vale el acceso más alto. Al actualizar a la 1.3.1, los roles que ya tenían los grupos quedan con **Lectura**.

@@ -65,6 +65,12 @@ Permite configurar la impresión de un mapa. Se pueden seleccionar parámetros b
 
 - Control API SITNA: `sitna.printMap`
 
+La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:
+
+- **Id del elemento**: id del elemento de la página donde SITNA crea el control.
+- **Logotipo**: la imagen impresa en la hoja: **Por defecto del visor**, **Logotipo de la aplicación** (el de la aplicación que abre el visor; si no tiene, el del visor), **URL de la imagen** (una URL http(s) o una ruta relativa al visor) o **Sin logotipo**.
+- **Página de leyenda**, **Orientación**: **Vertical** u **Horizontal**. La página se imprime cuando una capa visible tiene leyenda.
+
 ![Cuadro de diálogo de impresión](../../img/basicas-print-dialogo.webp){ loading=lazy }
 
 Mediante este cuadro de diálogo se configura la impresión y se activa la vista siguiente, donde se acaba de situar el mapa deseado e imprimir cuando sea correcto.
@@ -79,12 +85,6 @@ Permite visualizar la función de búsqueda general en el mapa. Para que este co
 
 ![Buscador del visor](../../img/basicas-search.webp){ width="464" loading=lazy }
 
-*Captura de una versión anterior de SITMUN; en 1.3.0, véase la nota siguiente.*
-
-!!! bug "Error conocido de SITMUN 1.3.0: buscador sin resultados (sitmun/sitmun#352)"
-    En la versión 1.3.0 el buscador no devuelve resultados y muestra `[[searchPlaceholder]]`
-    ([sitmun/sitmun#352](https://github.com/sitmun/sitmun/issues/352), corregido para la siguiente versión).
-
 ## Compartir (Share) { #share }
 
 La opción Share permite compartir un determinado mapa (entendiendo mapa como un conjunto de capas seleccionado y visible a una determinada escala).
@@ -97,13 +97,22 @@ Se ofrecen varias formas de compartir el mapa: enlace, código HTML para inserta
 
 ## Consulta WFS (WFS Query) { #wfs-query }
 
-!!! info "En preparación"
-    Este apartado todavía no está documentado.
+Permite consultar por atributos una capa WFS cargada en el mapa y ver las entidades encontradas en una tabla.
+
+- Control API SITNA: `sitna.WFSQuery`
+
+Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], la consulta ofrece solo los campos con **Mostrar**, con su etiqueta, y la tabla de resultados muestra solo esos campos, con la etiqueta como encabezado. Las columnas de números y fechas se alinean según su tipo.
 
 ## Edición WFS (WFSEdit) { #wfsedit }
 
+Permite añadir, modificar y borrar entidades de una capa WFS cargada en el mapa, con sus atributos, y guardar los cambios en el servicio.
+
 - Control API SITNA: `sitna.WFSEdit`
 
-!!! warning "Desactivada en el visor 1.3.0"
-    El visor de la versión 1.3.0 desactiva este control en su configuración (`disabledControls` de
-    `app-config.json`), así que la tarea no aparece en el visor aunque se asigne a una aplicación.
+La tarea no elige capa. La lista de capas de la herramienta muestra solo las capas cargadas que el usuario puede editar, las que le llegan con acceso de **Lectura y escritura** (ver [Permisos sobre las capas][admin-permisos-capas-acceso]). Las demás capas no aparecen en la lista.
+
+Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], el formulario muestra los campos con **Mostrar** o **Editar**, en su orden y con su etiqueta, y un campo sin **Editar** es de solo lectura. Al sincronizar los cambios, el visor los envía al servicio. Si el servicio usa el proxy, el proxy comprueba el acceso y los campos (ver [Capas][admin-capas]), y el servicio necesita **Permitir Transaction** y una fila `NAMESPACES` con el prefijo de sus capas (ver [Peticiones a través del proxy][admin-servicios-peticiones-proxy]); si no, solo la lista de la herramienta limita qué capas se editan, y el servicio aplica su propio control de acceso.
+
+En la tarea se pueden configurar **Elevación en descargas** (**Desactivada**, **Ajustes de SITNA** o **Personalizada**, con **Resolución (m)** o **Número de puntos**), **Resaltar cambios**, **Mostrar entidades originales** y **Ajuste a vértices**.
+
+En una entidad nueva, el formulario no muestra los campos de solo lectura, porque todavía no tienen valor; al modificar una entidad existente se muestran con su valor. En una capa sin filas en [Información de la feature][admin-capas], el formulario, tanto de una entidad nueva como de una existente, muestra cada campo del esquema del servicio una vez, con su nombre sin prefijo, y no ofrece propiedades GML como `gml:boundedBy`. Ningún campo se puede quitar de una entidad.
