@@ -115,5 +115,4 @@ Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene fila
 
 En la tarea se pueden configurar **Elevación en descargas** (**Desactivada**, **Ajustes de SITNA** o **Personalizada**, con **Resolución (m)** o **Número de puntos**), **Resaltar cambios**, **Mostrar entidades originales** y **Ajuste a vértices**.
 
-<!-- pending-pr: 603 -->
 En una entidad nueva, el formulario no muestra los campos de solo lectura, porque todavía no tienen valor; al modificar una entidad existente se muestran con su valor. En una capa sin filas en [Información de la feature][admin-capas], el formulario muestra cada campo del esquema del servicio una vez, con su nombre sin prefijo, y no ofrece propiedades GML como `gml:boundedBy`.
