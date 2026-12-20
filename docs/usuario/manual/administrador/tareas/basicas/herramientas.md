@@ -102,6 +102,8 @@ Una tarea sin tipos de búsqueda guardados busca coordenadas y busca en España 
 - Si el servicio de la capa está bloqueado, o el perfil del usuario no incluye la capa, el visor no usa ese tipo.
 - Un tipo guardado con su nombre de la 1.2, como `placename`, aparece con la marca «Nombre 1.2: placename» y el botón **Usar el nombre actual**, que lo guarda con el nombre actual.
 
+La columna **Comprobación** de la tabla dice si el visor recibe cada tipo con una capa: **Enviado al mapa**, **Omitido** con el motivo debajo (por ejemplo, una fila `FILTER` fija en la capa) o **Sin comprobar** (la tarea aún no está guardada, la capa no existe o no es de un servicio WFS). Se comprueba como uno de los roles de la tarea en uno de los territorios donde está disponible, con los ajustes sin guardar, y se vuelve a comprobar tras cada cambio. El diálogo muestra la misma comprobación: el motivo con la petición rechazada, «Comprobado como *rol* en *territorio*» con **Cambiar** para elegir otro rol y territorio de la tarea, en cuántos pares de rol y territorio de la tarea llega la capa, y **Comprobar de nuevo**. Los motivos están en inglés. Un tipo omitido se puede guardar igualmente.
+
 Si el proxy deniega o rechaza una búsqueda, la lista de resultados dice «No tiene permiso para hacer esta búsqueda.» o «No se ha podido hacer esta búsqueda.» en lugar de no mostrar resultados.
 
 ![Buscador del visor](../../img/basicas-search.webp){ width="464" loading=lazy }

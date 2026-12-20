@@ -144,3 +144,7 @@ Capa del mapa de situación
 Clave de Google Maps
 Ancho del mapa junto a Street View
 Alto del mapa junto a Street View
+# Labels on sitmun/sitmun dev but not in v1.3.0 (search type check, sitmun/sitmun#662); remove at v1.3.1.
+Enviado al mapa
+Omitido
+Comprobar de nuevo
