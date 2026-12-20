@@ -56,7 +56,7 @@ Las tareas hijas de un MIA solo pueden ser consultas y plantillas. La **exportac
 
 ### Paso 1: información general
 
-El primer paso es la configuración general de la tarea MIA. El nombre puede ser cualquier texto, y el grupo de tareas también, según el criterio del administrador para organizar las tareas.
+El primer paso es la configuración general de la tarea MIA. El nombre puede ser cualquier texto, y el grupo de tareas también, según el criterio del administrador para organizar las tareas. Cuando un elemento del mapa tiene más de una tarea MIA, el visor las separa en pestañas con el **Título visible** de cada una, o su nombre si no tiene (ver [Nombre y título visible](index.md#titulo-visible)).
 
 El **Modo de visualización** (obligatorio) decide cómo muestra el visor los resultados de las tareas hijas: **Pestañas** (por defecto), una pestaña por resultado, o **Scroll**, uno debajo de otro.
 

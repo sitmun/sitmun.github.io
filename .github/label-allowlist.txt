@@ -150,3 +150,5 @@ Omitido
 Comprobar de nuevo
 Comprobación
 Cambiar
+# Labels on sitmun/sitmun dev but not in v1.3.0 (task display title, sitmun/sitmun#624); remove at v1.3.1.
+Título visible

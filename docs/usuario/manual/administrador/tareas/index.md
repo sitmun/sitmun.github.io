@@ -16,6 +16,17 @@ Las tareas se clasifican en [grupos de tareas](../grupos-de-tareas.md). Los tipo
 - [Plantillas](plantillas.md): dan formato a la información obtenida con las consultas.
 - [Tarea de más información avanzada](mas-informacion-avanzada.md): amplía la información de un elemento seleccionado en el mapa.
 
+## Nombre y título visible { #titulo-visible }
+
+Todas las tareas tienen un **Nombre** y un **Título visible**, y los dos se pueden traducir. El nombre identifica la tarea en el administrador. El título visible es el texto que ve el usuario del visor:
+
+- en el desplegable del [localizador](localizador.md);
+- en la fila y el enlace de una tarea de más información, dentro de la ventana de información;
+- en las pestañas de [más información avanzada](mas-informacion-avanzada.md), cuando un elemento tiene más de una;
+- en las opciones del menú **Exportar** de una exportación documental.
+
+Si el título visible está vacío, el visor muestra el nombre. En las [plantillas](plantillas.md) este campo se llama **Título**. En las tareas que el visor no muestra, como las consultas, el título visible no tiene efecto.
+
 Estos tipos de tarea también existen en SITMUN 1.3.0 y aparecen en el menú **Tarea** del administrador,
 pero su documentación todavía no está escrita. Lo esencial de cada una:
 
