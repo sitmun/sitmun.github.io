@@ -28,7 +28,7 @@ El CRS del territorio, si está definido, sustituye al de la aplicación. El for
 
 Complementariamente, existe la opción de definir también otros parámetros de configuración:
 
-- **Descripción**
+- **Descripción**: el visor la muestra en la página del territorio, sobre sus aplicaciones. La página se abre con el botón de información de cada territorio en la lista de territorios de una aplicación y en el diálogo de territorios del panel.
 - **Dirección**
 - **Territorio bloqueado**: un territorio bloqueado no aparece en las listas de territorios de los clientes, y el visor no recibe su configuración ni accede a sus capas y tareas a través del proxy. Un territorio nuevo se crea bloqueado por defecto; la opción se desactiva en los territorios que deban usarse.
 - **Logo**

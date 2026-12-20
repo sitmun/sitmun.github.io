@@ -18,7 +18,7 @@ Es indispensable indicar como parámetros mínimos:
 
 - **Nombre**: nombre identificativo del elemento.
 - **Servicio**: servicio del que proviene.
-- **Capa o capas del servicio utilizadas**: nombre de una o varias capas separadas por comas. Es importante tener en cuenta que el nombre o código de la capa debe estar escrito exactamente igual que como viene en el servicio. En una capa WMS, el administrador avisa bajo el campo de los nombres que el GetCapabilities del servicio no publica, porque el visor no los dibujará. El aviso no impide guardar, y si el servicio no responde no se muestra ningún aviso.
+- **Capa o capas del servicio utilizadas**: nombre de una o varias capas separadas por comas. Es importante tener en cuenta que el nombre o código de la capa debe estar escrito exactamente igual que como viene en el servicio. En una capa WMS, el administrador avisa bajo el campo de los nombres que el GetCapabilities del servicio no publica, porque el visor no los dibujará: dibuja los demás nombres de la capa y muestra un aviso con los que faltan. El aviso del administrador no impide guardar, y si el servicio no responde no se muestra ningún aviso.
 
 Complementariamente, se pueden detallar otros parámetros para definir su comportamiento:
 

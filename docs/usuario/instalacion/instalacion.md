@@ -295,10 +295,16 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
 
     ## Actualizar desde 1.2.x { #docker-actualizar-desde-1-2 }
 
-    Se actualiza directamente desde 1.2.8 o 1.2.9; una versión anterior se actualiza antes a 1.2.8. La 1.3.0 se instala con el
-    repositorio único `sitmun/sitmun`, que no usa la carpeta ni el volumen de datos de `sitmun-application-stack`. Los pasos:
+    Se actualiza en un solo paso desde cualquier versión publicada entre la 1.1.1 y la 1.2.9, sin instalar versiones
+    intermedias; la 1.1.0 no se puede actualizar. La versión 1.3 se instala con el repositorio único `sitmun/sitmun`, que
+    no usa la carpeta ni el volumen de datos de `sitmun-application-stack`. Los pasos:
 
-    1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) de la instalación 1.2.x.
+    1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) de la instalación 1.2.x
+        y, con la versión antigua aún en marcha, se ejecuta la comprobación de solo lectura de
+        [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md)
+        (`upgrade-check.postgresql.sql` o `upgrade-check.oracle.sql`) con el idioma de los textos de la base de datos.
+        Indica la versión instalada, si se puede actualizar y qué hay que corregir antes; se corrige y se vuelve a ejecutar
+        hasta que la última línea diga `READY`.
     2. Se detiene la instalación 1.2.x, porque publica puertos que la nueva instalación también usa, como los de las bases de datos (9003 a 9005). En la carpeta antigua:
 
         ```bash
@@ -323,25 +329,30 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         restaurar, el backend crea una base de datos nueva y vacía en lugar de actualizar la anterior.
     6. Se arranca el resto: `docker compose up -d --pull always --no-build`. El backend actualiza la base de datos al arrancar.
 
-    La actualización también se detiene, sin cambiar nada, si la tabla `STM_LOG` tiene filas que apuntan a elementos
-    borrados (la guía de actualización da la consulta para encontrarlas; solo se comprueba en una base de datos 1.2.8 o en
-    una Oracle que se quedó a medias en 1.2.9) o si dos capas comparten el mismo estilo
-    (`shared geo_styid`). Además, desde la 1.3.0 el backend y el proxy comprueban los certificados de los servidores
+    La actualización también se detiene, sin cambiar nada, si dos capas comparten el mismo estilo (`shared geo_styid`);
+    la comprobación lo avisa antes. El registro de uso se conserva tal cual, aunque tenga filas de elementos borrados.
+    Además, desde la 1.3.0 el backend y el proxy comprueban los certificados de los servidores
     externos: para un servidor con un certificado autofirmado se pone en `.env` `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`
     (ver [Configuración](#docker-configuracion)).
 
-    En Oracle 11 o 21 (19c no se ha probado), una base de datos que ya se actualizó a 1.2.9 queda con la actualización
-    incompleta, porque un cambio de 1.2.9 usa sintaxis de Oracle 23. Para actualizarla se sigue el caso de una base de
-    datos 1.2.8. Una base de datos Oracle instalada en 1.2.2 o 1.2.3 llega a la 1.3.x a través de la 1.2.9, con un paso
-    previo: sin él, la 1.2.9 se detiene con `ORA-00001` en `STM_TRANSLATION`. Una consulta indica si la base de datos lo
-    necesita. Los detalles de cada caso están en
-    [docs/upgrade](https://github.com/sitmun/sitmun/tree/main/docs/upgrade).
+    Una base de datos 1.1.1, 1.2.0 o 1.2.1 se convierte primero al formato de la 1.2.2. Si una columna que pasa a ser
+    obligatoria tiene valores vacíos, la actualización se detiene sin cambiar nada y nombra esas columnas. Esta conversión
+    solo se ha probado con los datos de demostración de esas versiones, así que conviene probarla antes en una copia.
+
+    En Oracle 11g a 21c, una base de datos 1.2.9 que se quedó a medias en el paso `22c_document_export_codelists` se
+    actualiza tal como está, sin terminar antes la 1.2.9. Las versiones 1.2.2 a 1.2.6 no se instalan en esos servidores;
+    una base de datos de esas versiones que se corrigió a mano para instalarla también se actualiza. Las versiones 1.1.1 a
+    1.2.1 tampoco se instalan en ellos, y no se ha probado su actualización. Los detalles de cada
+    caso, y la tabla de versiones y servidores probados, están en
+    [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md).
 
     ## Actualizar a otra versión 1.3.x { #docker-actualizar-1-3 }
 
     Dentro de la serie 1.3 se actualiza en la misma carpeta del repositorio. Los pasos (con `v1.3.x` la versión nueva):
 
     1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) y se guarda el `.env`.
+        La comprobación de [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md) también sirve
+        para una base de datos 1.3.0.
     2. Se descargan las etiquetas y se cambia a la versión nueva:
 
         ```bash

@@ -153,8 +153,8 @@ En Oracle, `ALTER USER sitmun3 IDENTIFIED BY "<nueva contraseña>"`.
 **Soluciones:**
 
 Primero se revisa el error en `docker compose logs backend`.
-Para una actualización desde la versión 1.2.8 o 1.2.9, se sigue la [guía de actualización](https://github.com/sitmun/sitmun/tree/main/docs/upgrade),
-que explica `SITMUN_UPGRADE_DEFAULT_LANGUAGE`.
+Para una actualización desde una versión 1.x, se sigue la [guía de actualización](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md):
+su comprobación de solo lectura indica qué corregir, y su tabla de errores del registro dice qué hacer con cada uno.
 
 !!! danger "El comando siguiente borra todos los datos de SITMUN"
     `DROP SCHEMA public CASCADE` elimina todas las tablas: usuarios, territorios, servicios, capas, tareas y aplicaciones.

@@ -43,7 +43,7 @@ Se ofrecen diversas opciones de activación y desactivación para personalizar d
 - **Mostrar el logotipo de Sitmun**
 - **Mostrar el botón del menú de inicio**
 - **Mostrar el botón de cambio de territorio**
-- **Mostrar el botón de cambio de idioma**
+- **Mostrar el botón de cambio de idioma**: en un mapa, el visor pide confirmación antes de cambiar el idioma, porque el mapa se recarga en su estado inicial y se pierden las capas añadidas, las mediciones y las capas externas.
 - **Mostrar el botón de perfil**: da acceso a la página **Mi perfil** del visor, donde el usuario registrado puede cambiar su
   contraseña, su correo electrónico principal y sus datos en cada territorio.
 - **Mostrar el botón de desconexión**

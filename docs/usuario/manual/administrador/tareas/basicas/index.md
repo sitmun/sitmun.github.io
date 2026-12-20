@@ -10,7 +10,7 @@ Las tareas básicas ya vienen integradas por defecto en la instalación base de 
 
 Para que las tareas básicas puedan visualizarse en el visor, es necesario asignar a cada tarea básica un rol y un territorio. La tarea se mostrará en el visor cuando el usuario acceda con permisos que coincidan con los roles y territorios asignados.
 
-La mayoría de las tareas básicas no necesitan nada más. Algunas sí necesitan parámetros para funcionar, por ejemplo **Vista de calle** (una clave de Google Maps) o **Buscar** (las fuentes de datos del buscador): se indican en la pestaña **Parámetros** de la tarea, como se explica en cada una.
+La mayoría de las tareas básicas no necesitan nada más. Algunas sí necesitan parámetros para funcionar, por ejemplo **Vista de calle** (una clave de Google Maps): se indican en la pestaña de opciones de la tarea, como se explica en cada una.
 
 ## Parámetros { #admin-basicas-parametros }
 
@@ -20,7 +20,7 @@ Los parámetros que pueden añadirse a estas tareas son aquellos admitidos por l
 
 Si el control de la tarea declara sus opciones, una pestaña con el nombre del control sustituye a **Parámetros**. Cada opción tiene su campo, que indica el valor que usa el visor si se deja sin definir, y el campo marca un valor que el control no acepta. Las filas guardadas que no son opciones del control, o cuyo valor no acepta, se listan en **No se envía al visor** y hay que eliminarlas para guardar. El visor recibe solo las opciones que el control acepta.
 
-Declaran sus opciones Selector de mapa base, Coordenadas, Cargador de datos, Descarga, Dibujar, Medir y Modificar, Edición WFS, Información de entidad, Información múltiple de entidades, Pantalla completa, Geolocalización, Catálogo de capas, Leyenda, Medir, Barra de navegación, Creador de mapas sin conexión, Imprimir mapa, Escala, Barra de escala, Selector de escala, Compartir y Gestor de capas de trabajo. Las opciones de cada control se ven en su pestaña **Esquema de opciones** (ver [Controles de interfaz de tarea][admin-sistema-controles]). Las tareas de los demás controles mantienen la pestaña **Parámetros**, sin comprobar sus filas.
+Declaran sus opciones Vista 3D, Selector de mapa base, Coordenadas, Cargador de datos, Descarga, Dibujar, Medir y Modificar, Edición WFS, Consulta WFS, Información de entidad, Información múltiple de entidades, Pantalla completa, Geolocalización, Catálogo de capas, Leyenda, Medir, Barra de navegación, Creador de mapas sin conexión, Mapa de situación, Imprimir mapa, Escala, Barra de escala, Selector de escala, Buscar, Compartir, Vista de calle y Gestor de capas de trabajo. Las opciones de cada control se ven en su pestaña **Esquema de opciones** (ver [Controles de interfaz de tarea][admin-sistema-controles]). Las tareas de los demás controles mantienen la pestaña **Parámetros**, sin comprobar sus filas.
 
 ## Tareas básicas incluidas
 

@@ -108,3 +108,39 @@ Rango numérico
 Patrón
 Inactivo
 Claves que envía el visor
+# Labels on sitmun/sitmun dev but not in v1.3.0 (search types, 3D View, overview map, Street View, elevation and Feature Info options); remove at v1.3.1.
+Elevación
+Valor por defecto del visor
+Servicios de elevación
+Texto de ejemplo
+Instrucciones
+Mínimo de caracteres
+Buscar coordenadas
+Buscar en España con IGN CartoCiudad
+Tipos de búsqueda
+Sin definir
+Añadir tipo de búsqueda propio
+Capa WFS
+Palabra 1
+Palabra 3
+Texto de la sugerencia
+Cabecera de la lista
+Color de la cabecera
+Otros ajustes
+Usar el nombre actual
+Activo al inicio
+Mantener resaltado
+Compartir resultados
+Modos de selección
+Por punto
+Por línea
+Por recinto
+Capa del mapa base 3D
+Terreno
+Terrenos alternativos
+Escenas
+Desplazamiento de altura (m)
+Capa del mapa de situación
+Clave de Google Maps
+Ancho del mapa junto a Street View
+Alto del mapa junto a Street View
