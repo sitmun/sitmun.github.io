@@ -148,3 +148,5 @@ Alto del mapa junto a Street View
 Enviado al mapa
 Omitido
 Comprobar de nuevo
+Comprobación
+Cambiar
