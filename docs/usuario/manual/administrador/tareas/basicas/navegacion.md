@@ -40,6 +40,10 @@ Permite activar la visualización en pantalla completa.
 
 Son los elementos que permiten realizar las operaciones de acercar y alejar, así como volver a la escala original.
 
+Con esta tarea, la barra de herramientas de la izquierda tiene, bajo el botón de inicio, los botones **Vista anterior** y
+**Vista siguiente**, que llevan el mapa a la extensión vista antes o después, como en SITMUN 2. Cada movimiento del mapa
+se guarda cuando se detiene, hasta 50; un movimiento nuevo después de **Vista anterior** vacía **Vista siguiente**.
+
 - Control API SITNA: `sitna.navBar`
 
 ![Barra de navegación del visor](../../img/basicas-navigation-bar.webp){ loading=lazy }

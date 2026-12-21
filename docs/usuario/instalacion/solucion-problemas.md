@@ -188,6 +188,8 @@ que esperar. Un inicio de sesión correcto no cuenta como fallo. Los contadores 
 se vacían al reiniciarlo. Los límites se cambian en `sitmun.authentication.login-rate-limit` (`enabled`, `window`,
 `max-failures-per-username`, `max-failures-per-client`).
 
+El visor muestra entonces el aviso «Demasiados intentos fallidos de inicio de sesión. Vuelva a intentarlo más tarde».
+
 La dirección de cliente es la que recibe el backend. Detrás de un proxy inverso, como el contenedor `front` de la
 instalación con Docker, es la del proxy, así que el límite por dirección cuenta juntos los fallos de todos los usuarios.
 

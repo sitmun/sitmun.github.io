@@ -152,3 +152,6 @@ Comprobación
 Cambiar
 # Labels on sitmun/sitmun dev but not in v1.3.0 (task display title, sitmun/sitmun#624); remove at v1.3.1.
 Título visible
+# Labels on sitmun/sitmun dev but not in v1.3.0 (Previous and Next view, sitmun/sitmun#181); remove at v1.3.1.
+Vista anterior
+Vista siguiente
