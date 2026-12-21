@@ -31,6 +31,8 @@ Antes de iniciar sesión se registra la dirección del backend de la instalació
 - La pantalla de inicio de sesión muestra la instancia a la que va, como «Instancia: sitmun.example.org».
 - Mientras se inicia la sesión, el botón de acceso queda desactivado y muestra un indicador de carga, así que una
   segunda pulsación no inicia otra sesión.
+- En la pantalla de inicio de sesión, el botón «atrás» de Android pregunta «¿Salir de la aplicación?» en el idioma
+  elegido, y «Salir» cierra la app.
 
 ## Qué aplicaciones muestra
 
