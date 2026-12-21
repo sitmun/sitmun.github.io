@@ -43,6 +43,7 @@ Son los elementos que permiten realizar las operaciones de acercar y alejar, as�
 Con esta tarea, la barra de herramientas de la izquierda tiene, bajo el botón de inicio, los botones **Vista anterior** y
 **Vista siguiente**, que llevan el mapa a la extensión vista antes o después, como en SITMUN 2. Cada movimiento del mapa
 se guarda cuando se detiene, hasta 50; un movimiento nuevo después de **Vista anterior** vacía **Vista siguiente**.
+Los dos botones van con el botón de inicio: si los parámetros de la tarea lo quitan (`home` a `false`), tampoco aparecen.
 
 - Control API SITNA: `sitna.navBar`
 
