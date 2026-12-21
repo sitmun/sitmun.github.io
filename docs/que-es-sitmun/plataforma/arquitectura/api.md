@@ -31,6 +31,25 @@ tras pasar las credenciales del usuario, un token de acceso JSON Web Token (JWT)
   responde 403.
   Para llamar al proxy, el cliente pide un token de corta duración con `POST /api/authenticate/proxy`.
 
+- **Límite de intentos fallidos**. `POST /api/authenticate`, `/api/authenticate/admin` y `/api/authenticate/mobile`
+  cuentan los inicios de sesión con credenciales incorrectas por nombre de usuario (desde cualquier dirección) y por
+  dirección del cliente (con cualquier usuario). Cuando se agota uno de los dos límites, responden 429 con la cabecera
+  `Retry-After` (en segundos) sin comprobar la contraseña. Un inicio de sesión correcto no cuenta.
+  Se configuran en el backend con las propiedades `sitmun.authentication.login-rate-limit.*`:
+
+    | Propiedad | Valor por defecto | Significado |
+    | --- | --- | --- |
+    | `enabled` | `true` | Activa los límites. |
+    | `window` | `15m` | Tiempo en que un límite agotado se recupera por completo. |
+    | `max-failures-per-username` | `10` | Intentos fallidos por nombre de usuario. |
+    | `max-failures-per-client` | `50` | Intentos fallidos por dirección del cliente. |
+
+    Cada límite recupera un intento cada `window / límite` (90 segundos por usuario con los valores por defecto).
+    Los contadores están en la memoria de cada backend y se vacían al reiniciarlo. Cualquiera que conozca un nombre de
+    usuario puede agotar su límite y dejar a ese usuario sin acceso hasta que se recupere.
+    La dirección del cliente es la que llega en `X-Forwarded-For` o `Forwarded`: el servidor web que publica el backend
+    debe fijar esas cabeceras y no dejar pasar las del cliente (ver [Instalación][instalacion-sitmun]).
+
 - **Autenticación local**. SITMUN almacena las contraseñas de los usuarios en la base de datos SITMUN usando un hash
   criptográfico ([bcrypt](https://en.wikipedia.org/wiki/Bcrypt)).
 

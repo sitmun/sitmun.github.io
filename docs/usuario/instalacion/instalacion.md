@@ -152,12 +152,23 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     sustituye esas cuatro si llegan de fuera. El proxy inverso solo tiene que terminar el TLS y reenviar todas las peticiones
     al puerto 9000. En `.env`:
 
+    <!-- pending-pr: 672 -->
     ```text
     PUBLIC_URL_SCHEME=https
     PUBLIC_HOSTNAME=sitmun.ejemplo.org
     PUBLIC_PORT=443
     LOCAL_PORT=127.0.0.1:9000
+    TRUSTED_PROXIES=172.16.0.0/12
     ```
+
+    `front` envía al backend la dirección del cliente en `X-Forwarded-For` y descarta la que mande el propio cliente,
+    así que los [límites de intentos de inicio de sesión][api-de-autenticacion-funcionalidades] cuentan cada cliente.
+    Detrás de un proxy inverso, `front` solo ve la dirección del proxy: `TRUSTED_PROXIES` lista las direcciones o rangos CIDR,
+    separados por espacios, de los que acepta la dirección que llega en `X-Forwarded-For`. Con el proxy en la misma máquina
+    y `LOCAL_PORT=127.0.0.1:9000`, las peticiones llegan a `front` desde la red de Docker, que por defecto Docker crea dentro
+    de `172.16.0.0/12` (o de `192.168.0.0/16` cuando esas se agotan); la dirección exacta aparece en
+    `logs/front/nginx/access.log`. Sin `TRUSTED_PROXIES`, el backend cuenta todos los
+    intentos fallidos como si vinieran del proxy.
 
     `LOCAL_PORT=127.0.0.1:9000` publica el puerto 9000 solo en la propia máquina, de modo que únicamente el proxy inverso
     llega al `front`. No afecta a los puertos 9003 a 9005 de las bases de datos, que Compose sigue publicando en
@@ -174,6 +185,7 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         location / {
             proxy_pass http://127.0.0.1:9000;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
             proxy_set_header Forwarded "";
         }
     }
@@ -236,6 +248,10 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
       `SITMUN_USER_SECRET` y `MIDDLEWARE_SECRET` deben tener al menos 32 caracteres: si `SITMUN_USER_SECRET` es más corto, el
       backend no arranca; si lo es `MIDDLEWARE_SECRET`, no arrancan el backend ni el proxy. Como los contenedores tienen
       `restart: always`, se reinician en bucle: el error se ve con `docker compose logs backend` (o `proxy`).
+    <!-- pending-pr: 672 -->
+    - `TRUSTED_PROXIES`: direcciones o rangos CIDR, separados por espacios, de los proxies inversos que hay delante de `front`.
+      `front` toma la dirección del cliente del `X-Forwarded-For` que envían; vacía por defecto
+      (ver [Publicar con HTTPS detrás de un proxy inverso](#docker-https)).
     - `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`: servidores externos, separados por comas, a los que el backend y el proxy
       se conectan sin comprobar el certificado ni el nombre del servidor, por ejemplo uno con un certificado autofirmado.
       `*` quita la comprobación para todos. Vacía por defecto: se comprueban todos.
@@ -664,7 +680,10 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
       esa ruta al proxy (`http://localhost:8082/`), quitando el prefijo en ambos casos;
     - enviar al backend y al proxy las cabeceras `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` y
       `X-Forwarded-Prefix` (`/backend` o `/middleware`) con la dirección pública. Sin ellas, detrás de HTTPS
-      la cookie de sesión pierde el atributo `Secure`.
+      la cookie de sesión pierde el atributo `Secure`;
+    - enviar al backend `X-Forwarded-For` con la dirección del cliente y quitar la cabecera `Forwarded` que mande el
+      cliente. El backend cuenta los intentos fallidos de inicio de sesión por esa dirección; si el cliente puede fijarla,
+      puede saltarse ese límite.
 
     La configuración que usa la imagen Docker es un ejemplo completo:
     [docker/front/config/default.conf.template](https://github.com/sitmun/sitmun/blob/main/docker/front/config/default.conf.template).
