@@ -159,7 +159,6 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     LOCAL_PORT=127.0.0.1:9000
     ```
 
-    <!-- pending-pr: 674 -->
     El proxy inverso debe enviar la dirección del cliente en `X-Forwarded-For` o en `Forwarded` y sustituir la que mande el
     propio cliente, como hace el ejemplo con `$remote_addr`. `front` pasa esas cabeceras sin cambios al backend, que cuenta
     por esa dirección los [límites de intentos de inicio de sesión][api-de-autenticacion-funcionalidades]. Si el proxy no la
