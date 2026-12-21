@@ -20,6 +20,18 @@ La app móvil de edición (SITMUN Edition) permite **editar cartografía en trab
 
 La app no se publica con la instalación de SITMUN. Se compila desde su carpeta del repositorio (ver su README) y se conecta al backend de una instalación.
 
+## Inicio de sesión
+
+Antes de iniciar sesión se registra la dirección del backend de la instalación (la instancia), por ejemplo
+`https://sitmun.example.org/backend`, y se confirma con «Registrar». Cerrar el diálogo sin registrarla descarta el cambio.
+
+- La dirección debe usar `https://`. La app rechaza una dirección que no es una URL y una `http://`, salvo `localhost`,
+  `127.0.0.1` y `10.0.2.2` (el equipo anfitrión visto desde el emulador de Android). Una instancia `http://` guardada
+  antes no recibe la contraseña: la pantalla de inicio de sesión muestra el mismo mensaje.
+- La pantalla de inicio de sesión muestra la instancia a la que va, como «Instancia: sitmun.example.org».
+- Mientras se inicia la sesión, el botón de acceso queda desactivado y muestra un indicador de carga, así que una
+  segunda pulsación no inicia otra sesión.
+
 ## Qué aplicaciones muestra
 
 Solo muestra las aplicaciones de tipo «Edition application» (código `ED`) a las que el usuario tiene acceso. Si no tiene ninguna, el inicio de sesión responde 403.

@@ -175,9 +175,21 @@ docker compose restart backend
 **Síntomas:**
 
 - Error 401 Unauthorized.
+- Error 429 Too Many Requests.
 - El inicio de sesión no funciona.
 
 **Soluciones:**
+
+Un 429 indica que se han superado los intentos fallidos permitidos. El backend cuenta los fallos de contraseña de cada
+nombre de usuario y de cada dirección de cliente; por defecto admite 10 por usuario y 50 por dirección, y devuelve un
+intento cada 15 minutos divididos entre el límite. Cuando se agotan, `POST /api/authenticate`, `/api/authenticate/admin` y `/api/authenticate/mobile` (los inicios de sesión del visor, del
+administrador y de la app de edición) responden 429 con la cabecera `Retry-After`, que indica los segundos que hay
+que esperar. Un inicio de sesión correcto no cuenta como fallo. Los contadores están en la memoria de cada backend y
+se vacían al reiniciarlo. Los límites se cambian en `sitmun.authentication.login-rate-limit` (`enabled`, `window`,
+`max-failures-per-username`, `max-failures-per-client`).
+
+La dirección de cliente es la que recibe el backend. Detrás de un proxy inverso, como el contenedor `front` de la
+instalación con Docker, es la del proxy, así que el límite por dirección cuenta juntos los fallos de todos los usuarios.
 
 ```bash
 # Comprobar que el backend está en marcha
