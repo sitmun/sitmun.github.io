@@ -180,18 +180,16 @@ docker compose restart backend
 
 **Soluciones:**
 
-Un 429 indica que se han superado los intentos fallidos permitidos. El backend cuenta los fallos de contraseña de cada
-nombre de usuario y de cada dirección de cliente; por defecto admite 10 por usuario y 50 por dirección, y devuelve un
-intento cada 15 minutos divididos entre el límite. Cuando se agotan, `POST /api/authenticate`, `/api/authenticate/admin` y `/api/authenticate/mobile` (los inicios de sesión del visor, del
-administrador y de la app de edición) responden 429 con la cabecera `Retry-After`, que indica los segundos que hay
-que esperar. Un inicio de sesión correcto no cuenta como fallo. Los contadores están en la memoria de cada backend y
-se vacían al reiniciarlo. Los límites se cambian en `sitmun.authentication.login-rate-limit` (`enabled`, `window`,
-`max-failures-per-username`, `max-failures-per-client`).
+Un 429 indica que se han superado los intentos fallidos permitidos: por defecto, 10 por nombre de usuario y 50 por
+dirección de cliente. El visor, el administrador y la app de edición muestran «Demasiados intentos fallidos de inicio de
+sesión. Vuelva a intentarlo más tarde», aunque la contraseña sea correcta. Con esos valores se recupera un intento cada
+90 segundos por usuario y cada 18 segundos por dirección. Los contadores se vacían al reiniciar el backend. Las
+propiedades para cambiar los límites están en [API de Autenticación][api-de-autenticacion-funcionalidades].
 
-El visor muestra entonces el aviso «Demasiados intentos fallidos de inicio de sesión. Vuelva a intentarlo más tarde».
-
-La dirección de cliente es la que recibe el backend. Detrás de un proxy inverso, como el contenedor `front` de la
-instalación con Docker, es la del proxy, así que el límite por dirección cuenta juntos los fallos de todos los usuarios.
+Si el 429 aparece a la vez para todos los usuarios, el backend está contando todos los intentos en la misma dirección. La
+toma de `X-Forwarded-For` o `Forwarded`, y el contenedor `front` pasa esas cabeceras sin cambios: si nadie las envía, la
+dirección es la de `front`. El proxy inverso que publica SITMUN debe enviar la dirección del cliente (ver
+[Publicar con HTTPS detrás de un proxy inverso](instalacion.md#docker-https)).
 
 ```bash
 # Comprobar que el backend está en marcha

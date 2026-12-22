@@ -29,10 +29,10 @@ Antes de iniciar sesión se registra la dirección del backend de la instalació
   `127.0.0.1` y `10.0.2.2` (el equipo anfitrión visto desde el emulador de Android). Una instancia `http://` guardada
   antes no recibe la contraseña: la pantalla de inicio de sesión muestra el mismo mensaje.
 - La pantalla de inicio de sesión muestra la instancia a la que va, como «Instancia: sitmun.example.org».
-- En la pantalla de inicio de sesión, el botón «atrás» de Android abre un diálogo, en el idioma elegido, cuyo botón de
-  salida cierra la app.
 - Mientras se inicia la sesión, el botón de acceso queda desactivado y muestra un indicador de carga, así que una
   segunda pulsación no inicia otra sesión.
+- Si se agota el [límite de intentos fallidos][api-de-autenticacion-funcionalidades], la app muestra «Demasiados intentos
+  fallidos de inicio de sesión. Vuelva a intentarlo más tarde».
 - En la pantalla de inicio de sesión, el botón «atrás» de Android pregunta «¿Salir de la aplicación?» en el idioma
   elegido, y «Salir» cierra la app.
 

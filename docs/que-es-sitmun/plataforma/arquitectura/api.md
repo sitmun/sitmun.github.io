@@ -193,6 +193,10 @@ La documentación interactiva de todos los endpoints está en Swagger UI (`/swag
 
 ### Funcionalidades {#api-de-administracion-funcionalidades}
 
+- **Creación y modificación**. `POST` en una colección crea siempre un elemento nuevo: si el backend genera los
+  identificadores de esa colección, no tiene en cuenta el `id` del cuerpo. Para modificar un elemento se usa `PUT` o
+  `PATCH` en su dirección. En esas colecciones, un `PUT` a un `id` que no existe responde 405.
+
 - **Gestión de usuarios**. CRUD completo de usuarios con roles y permisos.
 
 - **Gestión de territorios**. Administración de territorios y sus configuraciones.
