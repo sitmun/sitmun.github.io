@@ -52,15 +52,14 @@ def first_project(s: Stack) -> str:
     tool(ctx, "add_circle_outline").click()
     ctx.settle()
     dialog = page.locator("mat-dialog-container")
-    for i, wanted in enumerate((name["Rol"], name["Municipio"])):
-        grid = dialog.locator("app-data-grid").nth(i)
-        if not grid.locator("[role=row]", has_text=wanted).count():
-            grid = dialog.locator("app-data-grid", has=page.locator("[role=row]", has_text=wanted)).first
-        box = grid.locator("input:not([type=checkbox])").first
+    for tab, wanted in (("Rol", name["Rol"]), ("Territorio", name["Municipio"])):
+        dialog.get_by_role("tab", name=tab, exact=True).click()
+        page.wait_for_timeout(700)
+        box = dialog.locator("input:not([type=checkbox]):visible").first
         box.click()
         box.press_sequentially(wanted, delay=20)
         page.wait_for_timeout(700)
-        grid.locator("[role=row]", has_text=wanted).first.locator("input[type=checkbox]").check()
+        dialog.locator("[role=row]:visible", has_text=wanted).first.locator("input[type=checkbox]").check()
     dialog.locator("button:has(mat-icon:text-is('add_circle_outline'))").last.click()
     ctx.settle()
     save_form(ctx)
@@ -136,19 +135,19 @@ def first_project(s: Stack) -> str:
         ctx.settle(500)
         branch = page.locator("mat-tree-node:visible", has_text=folder).first
         branch.hover()
-        branch.locator("button[aria-label='Cartografía']").click(force=True)
+        branch.locator("button[aria-label='Cartografía']").click()
         ctx.settle(500)
         panel.locator("input[formcontrolname=name]").fill(f"Zonas {folder[-1]}")
-        panel.locator("mat-expansion-panel-header", has_text="Configuración de cartografía").click()
+        expand(panel, "Configuración de cartografía")
         field = panel.locator("input[formcontrolname=cartography]")
         field.click()
         field.press_sequentially(name["Capa"], delay=20)
         page.get_by_role("option").filter(has_text=name["Capa"]).first.click()
         if folder == "Carpeta A":
-            panel.locator("mat-expansion-panel-header", has_text="Opciones de visualización").click()
-            for option in ("loadData", "queryableActive"):
+            expand(panel, "Opciones de visualización")
+            for option in ("active", "queryableActive"):
                 switch = panel.locator(f"mat-slide-toggle[formcontrolname={option}] button")
-                if switch.count() and switch.get_attribute("aria-checked") != "true":
+                if switch.get_attribute("aria-checked") != "true":
                     switch.click()
         panel.locator("button:has(mat-icon:text-is('save'))").click()
         ctx.settle(500)
@@ -182,7 +181,11 @@ def first_project(s: Stack) -> str:
     page.goto(f"{s.base}/viewer/#/public/map/{app}/{territory}")
     page.wait_for_selector(".tc-map", timeout=60_000)
     loaded(page)
-    page.wait_for_timeout(4000)
+    for _ in range(30):
+        if any("IGNBaseTodo" in url for url in asked) and any("zones" in url for url in asked):
+            break
+        page.wait_for_timeout(1000)
+    page.wait_for_timeout(1500)
     extent = page.evaluate(EXTENT)
     centre = ((extent[0] + extent[2]) / 2, (extent[1] + extent[3]) / 2)
     toc = text(page.locator("#tc-slot-toc"))
@@ -194,6 +197,13 @@ def first_project(s: Stack) -> str:
         if not page.locator(f".tc-ctl-{control}").count():
             raise AssertionError(f"no {control} control in the map")
     return f"application {app} on territory {territory} opens at {centre} with its background, tree and layer; {shot}"
+
+
+def expand(panel, title: str) -> None:
+    """Open a folded section, which stays open from one node to the next."""
+    header = panel.locator("mat-expansion-panel-header", has_text=title)
+    if header.get_attribute("aria-expanded") != "true":
+        header.click()
 
 
 def pick_option(page, control: str, option: str) -> None:

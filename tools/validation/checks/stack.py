@@ -50,6 +50,7 @@ class Stack:
         self.geoserver = f"http://geoserver.localhost:{self.port + 80}"
         self.source = Path(os.environ.get("SITMUN_SOURCE", HOME / "stacks" / name))
         self._playwright = self._browser = None
+        self.pages: list = []
 
     def __enter__(self) -> "Stack":
         return self
@@ -177,7 +178,18 @@ class Stack:
             self._browser = self._playwright.chromium.launch()
         page = self._browser.new_context(viewport={"width": 1440, "height": 1000}, locale=language).new_page()
         page.set_default_timeout(30_000)
+        self.pages.append(page)
         return page
+
+    def failed(self, check: str) -> str:
+        """Pictures of the pages the failed check left open."""
+        shots = []
+        for i, page in enumerate(p for p in self.pages if not p.is_closed()):
+            try:
+                shots.append(self.evidence(page, f"failed-{check}-{i}"))
+            except Exception:
+                continue
+        return ", ".join(shots)
 
     def viewer(self, access: str = "read", language: str = "es-ES"):
         """The world's application, open on Menorca by one of its users. The requests the page makes are in page.asked."""

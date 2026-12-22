@@ -73,41 +73,6 @@ def language_warning(s: Stack) -> str:
     return f"{said!r}; {s.evidence(page, 'language-warning')}"
 
 
-def territory_page(s: Stack) -> str:
-    """The information button of the two lists of territories opens the page with the description."""
-    w, words = s.world, f"Descripción de prueba {uuid.uuid4().hex[:6]}"
-    before = s.api("GET", f"territories/{MENORCA}").json().get("description")
-    user = f"val-dos-{uuid.uuid4().hex[:6]}"
-    id_ = s.create("users", username=user, password=w.password, administrator=False, blocked=False)
-    for territory in (MENORCA, CHILD):
-        s.create("user-configurations", user=s.ref("users", id_), role=s.ref("roles", w.roles["read"]), territory=s.ref("territories", territory),
-                 appliesToChildrenTerritories=False)
-    s.patch("territories", MENORCA, description=words)
-    try:
-        page, seen = signed_in(s, user), []
-        card = page.locator(".dashboard-item, mat-card", has_text="Validación").first
-        for place in ("dialog", "application"):
-            page.goto(f"{s.base}/viewer/#/user/dashboard")
-            card.wait_for()
-            if place == "dialog":
-                card.get_by_role("button", name="Abrir mapa").click()
-                area = page.locator("mat-dialog-container")
-            else:
-                card.get_by_role("button", name="Ver detalles").click()
-                page.wait_for_url(re.compile("/user/application/"))
-                area = page.locator("body")
-            area.get_by_text("Menorca", exact=True).first.wait_for()
-            s.evidence(page, f"territory-{place}")
-            row = area.locator("li, mat-list-item, .territory-item, .mat-mdc-list-item, tr", has_text="Menorca").first
-            row.locator("button", has_text="info").first.click()
-            page.wait_for_url(re.compile(f"/user/territory/{MENORCA}"))
-            page.get_by_text(words).wait_for()
-            seen.append(place)
-        return f"opened from {seen}; {s.evidence(page, 'territory-page')}"
-    finally:
-        s.patch("territories", MENORCA, description=before)
-
-
 def blocked_territory(s: Stack) -> str:
     from .admin import signed_in as admin_in
     w, client = s.world, s.world.client("read")
@@ -226,29 +191,12 @@ def extent_history(s: Stack) -> str:
     return f"under Home, back and forward restore the view; limit: {limit[0]}; {shot}"
 
 
-def scale_controls(s: Stack) -> str:
-    page = s.viewer()
-    loaded(page)
-    bar = page.locator(".tc-ctl-sb")
-    bar.wait_for()
-    top = bar.bounding_box()
-    seen = {}
-    for name in ("tc-ctl-scl", "tc-ctl-ss"):
-        control = page.locator(f".{name}")
-        if control.count() and control.first.is_visible():
-            seen[name] = control.first.bounding_box()
-    assert seen, "neither the scale nor the scale selector is on the map"
-    assert all(top["y"] + top["height"] <= box["y"] + 1 for box in seen.values()), f"bar {top}, others {seen}"
-    return f"the bar is above {sorted(seen)}; {s.evidence(page, 'scale-controls')}"
-
-
 def embedded(s: Stack) -> str:
+    from lib import serve
     seen = []
     page = s.page("en-US")
-    host = "http://otro.localhost:9999/"
     frame = f'<iframe src="{s.base}/viewer/#/embedded-map/2/{MENORCA}/es" width="1000" height="700"></iframe>'
-    page.route(host, lambda r: r.fulfill(content_type="text/html", body=f"<!doctype html><h1>Otra web</h1>{frame}"))
-    page.goto(host)
+    page.goto(serve(f"<!doctype html><h1>Otra web</h1>{frame}"))
     inside = page.frame_locator("iframe")
     inside.get_by_text("Capas disponibles").first.wait_for(state="attached", timeout=60_000)
     page.wait_for_timeout(4000)

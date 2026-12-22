@@ -29,7 +29,10 @@ def before(s: Stack) -> None:
     wmts = s.service("Antes WMTS", "WMTS", s.geoserver + "/geoserver/gwc/service/wmts", isProxied=False)
     kinds = {"WMS": wms, "WFS": wfs, "WMTS": wmts}
     for kind, type_, name, value, _ in ROWS:
-        s.create("service-parameters", name=name, value=value, type=type_, service=s.ref("services", kinds[kind]))
+        refused = type_ == "VARY" or (kind, type_) == ("WMS", "WFS")
+        row = s.create("service-parameters", name=name, value=value, type=kind if refused else type_, service=s.ref("services", kinds[kind]))
+        if refused:  # 1.3.0 does not accept them: only older databases have them
+            s.sql(f"UPDATE stm_par_ser SET pse_type = '{type_}' WHERE pse_id = {row}")
     layer = s.layer(w, "Antes con estilo", wms, ["menorca:zones"])
     s.create("cartography-styles", name="label", title="Etiqueta", defaultStyle=True, cartography=s.ref("cartographies", layer))
     gone = s.layer(w, "Antes con estilo retirado", wms, ["menorca:zones"])
@@ -137,7 +140,7 @@ def parameter_rows(s: Stack) -> str:
 def wfs_edit(s: Stack) -> str:
     made = old(s)
     w = s.world
-    assert s.sql("SELECT count(*) FROM stm_service WHERE ser_accept_post <> 'OFF' OR ser_allow_transaction") == [["0"]], "a service allows bodies"
+    assert s.sql("SELECT count(*) FROM stm_service WHERE ser_accept_post <> 'OFF' OR ser_transaction") == [["0"]], "a service allows bodies"
     reader, writer = w.client("read"), w.client("write")
     after = transact(s, writer, made["wfs"], made["points"], made["action"]).status_code
     body = w.ask(reader, "WFS", made["wfs"], made["points"], "POST", data=BODY, headers=XML).status_code

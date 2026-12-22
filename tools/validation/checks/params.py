@@ -161,7 +161,7 @@ def rows_in_admin(s: Stack) -> str:
     page, ctx = signed_in(s)
     ctx.admin(f"service/{service}/serviceForm")
     ctx.tab("Parámetros de configuración")
-    rows = {name: text(page.locator(".ag-center-cols-container .ag-row:visible", has=page.get_by_text(name, exact=True)).first)
+    rows = {name: text(page.locator(".ag-center-cols-container .ag-row:visible", has=page.locator("[col-id=name]", has_text=name)).first)
             for name in ("FORMAT", "STYLES")}
     shot = s.evidence(page, "parameter-rows")
     assert lengths[0] == 201 and lengths[1] in (400, 422), f"4000 and 4001 characters: {lengths}"

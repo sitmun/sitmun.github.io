@@ -107,10 +107,10 @@ def styles_registered(s: Stack) -> str:
         ctx.tab("Capas")
         page.get_by_role("button", name="Obtener capas del servicio").click()
         page.locator("mat-dialog-container button", has_text="check").click()
-        # The rows found are only registered once selected and marked with this button.
+        # The rows found are only registered once selected and added with this button.
         page.locator(".ag-center-cols-container .ag-row:visible", has=page.locator(f"[col-id=layersFormatted], [col-id=layers]", has_text=name)
                      ).first.locator(".ag-checkbox-input").first.click()
-        icon(page, "file_download").click()
+        icon(page, "add_circle_outline").click()
         page.get_by_role("button", name="Guarda").first.click()
         ctx.settle(4000)
         rows = s.sql("SELECT geo_id, sgi_name, coalesce(sgi_title, ''), coalesce(sgi_abstract, ''), sgi_default FROM stm_sty_gi JOIN stm_geoinfo"

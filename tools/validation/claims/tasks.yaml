@@ -420,7 +420,7 @@
   quote: Permite visualizar la escala en formato de barra. Se muestra
   hash: be31ef3eceab
   check:
-    script: viewer.scale_controls
+    e2e: e2e/viewer/scale-controls.spec.ts
 - id: streetview.key
   page: usuario/manual/administrador/tareas/basicas/navegacion.md
   section: Vista de calle (Street View)

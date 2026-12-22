@@ -125,7 +125,7 @@
   quote: '- **Descripción**: el visor la muestra en la página del terr'
   hash: 2a9f80324581
   check:
-    script: viewer.territory_page
+    e2e: e2e/viewer/territory-information.spec.ts
 - id: territory.blocked
   page: usuario/manual/administrador/territorios.md
   section: Territorios

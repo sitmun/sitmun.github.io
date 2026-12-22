@@ -143,6 +143,9 @@ def main() -> int:
                     state, evidence = "bug", f"to classify: {failure}"
                 except Exception:
                     state, evidence = "not verified", "the check broke: " + traceback.format_exc(limit=-2)
+                if state != "verified" and (shots := stack.failed(name)):
+                    evidence += f"; {shots}"
+                stack.pages.clear()
             print(f"{state:13} {name}: {evidence.strip().splitlines()[-1][:400]}")
             for i in ids:
                 results[i] = entry(state, evidence, name)

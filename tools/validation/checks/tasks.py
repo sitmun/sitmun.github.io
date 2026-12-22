@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import tempfile
+from pathlib import Path
 
 import claims as checklist
 
@@ -33,15 +35,20 @@ def drop_file(s: Stack) -> str:
     task, stored = s.sql("SELECT tas_id, coalesce(tas_params::text, '') FROM stm_task JOIN stm_tsk_ui ON tui_id = tas_tuiid"
                          " WHERE tui_name = 'sitna.dataLoader' ORDER BY tas_id LIMIT 1")[0]
     seen = {}
+    file = Path(tempfile.mkdtemp()) / "puntos.geojson"
+    file.write_text(POINTS)
     try:
         for allowed in (False, True):
-            s.patch("tasks", task, properties={"parameters": [{"name": "enableDragAndDrop", "type": "boolean", "value": allowed}]})
+            s.patch("tasks", task, properties={"parameters": [{"name": "enableDragAndDrop", "type": "boolean", "value": str(allowed).lower()}]})
             page = s.viewer()
             loaded(page)
-            data = page.evaluate_handle("""text => { const d = new DataTransfer();
-                d.items.add(new File([text], 'puntos.geojson', {type: 'application/geo+json'})); return d; }""", POINTS)
-            for event in ("dragenter", "dragover", "drop"):
-                page.locator(".tc-map").first.dispatch_event(event, {"dataTransfer": data})
+            # A drop made in the page has no real file, and the map refuses it.
+            box = page.locator(".tc-map").first.bounding_box()
+            at = {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2}
+            data = {"items": [], "files": [str(file)], "dragOperationsMask": 1}
+            browser = page.context.new_cdp_session(page)
+            for event in ("dragEnter", "dragOver", "drop"):
+                browser.send("Input.dispatchDragEvent", {"type": event, **at, "data": data})
             page.wait_for_timeout(4000)
             seen[allowed] = page.evaluate("() => TC.Map.get(document.querySelector('.tc-map')).workLayers.map(l => l.title || l.id)")
             s.evidence(page, f"drop-file-{allowed}")

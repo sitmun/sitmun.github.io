@@ -110,7 +110,8 @@ run() {
       (cd "$dir" && lockf -k "$LOCK" docker compose -p "$project" build "$image")
     done
   else
-    compose pull -q front backend proxy
+    # compose pull can end well without an image
+    for image in front backend proxy; do docker pull -q "ghcr.io/sitmun/$image:$version"; done
   fi
   compose up -d --no-build
   wait_ready

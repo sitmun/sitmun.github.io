@@ -28,7 +28,7 @@ def styled(s: Stack, title: str, layers: list[str], styles: dict[str, bool] | No
 
 def tick(page, title: str) -> None:
     """Load a tree leaf. The click goes to its box even inside a closed folder: these checks are not about the tree."""
-    leaf = page.locator("#tc-slot-toc li").filter(has_text=title).last.locator("input.sitmun-lcat-leaf-load")
+    leaf = page.locator("#tc-slot-toc li").filter(has=page.get_by_text(title, exact=True)).last.locator("input.sitmun-lcat-leaf-load")
     leaf.wait_for(state="attached", timeout=60_000)
     leaf.evaluate("box => box.click()")
 

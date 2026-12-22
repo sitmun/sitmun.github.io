@@ -38,7 +38,7 @@ def delete_translations(s: Stack) -> str:
 def proxy_parameter(s: Stack) -> str:
     """The `proxy` system parameter replaces the public proxy address of the layers' services, and not that of tasks."""
     service = s.service("Dirección del proxy")
-    s.layer(s.world, "Dirección del proxy", service, ["zones"])
+    s.world.node(s.layer(s.world, "Dirección del proxy", service, ["zones"]), "Dirección del proxy")
     reader, other = s.world.client("read"), "https://proxy.example.org/middleware"
 
     def addresses() -> tuple[set[str], set[str]]:
