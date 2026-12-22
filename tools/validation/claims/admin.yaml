@@ -30,9 +30,10 @@
   page: usuario/manual/administrador/index.md
   section: Duplicar un elemento
   since: 1.3.1
-  claim: Copies of application, layer, role, user and territory get their own rows; the original keeps its rows
+  claim: Copies of application, layer, role, user and territory get their own rows, a layer's only from the tabs
+    opened before Guarda; the original keeps its rows
   quote: Al duplicar una aplicación, una capa, un rol, un usuario o u
-  hash: e102d0f19046
+  hash: 6a02bf1c1f2c
   check:
     script: admin.duplicate
 - id: admin.duplicate-service

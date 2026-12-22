@@ -61,7 +61,7 @@
   claim: 'How to fill in a WMTS service: whether it has Obtener detalles, matrixSet, format, and what the viewer
     does without matrixSet'
   quote: '**Si el mapa de fondo es WMTS**, ve a la pestaña **Parámetro'
-  hash: 94a3d7afd500
+  hash: ffd557ea3405
   check:
     script: admin.service_details
 - id: guide.application-options

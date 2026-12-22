@@ -2,10 +2,10 @@
   page: usuario/manual/administrador/capas.md
   section: Capas
   since: 1.3.1
-  claim: The admin warns under the field about names a WMS does not publish and still saves; the viewer draws the
-    others and warns; no warning if the service is down
+  claim: The admin warns under the field about names a WMS does not publish and still saves; the viewer warns
+    and draws the others without a proxy, none with it; no warning if the service is down
   quote: '- **Capa o capas del servicio utilizadas**: nombre de una o'
-  hash: e8c01c5e7eb0
+  hash: ea88af5f52b8
   check:
     script: layers.unknown_name
 - id: layers.field-rows

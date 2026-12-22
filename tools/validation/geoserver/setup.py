@@ -170,6 +170,10 @@ def main() -> None:
         "name": "illa", "title": "Illa", "mode": "SINGLE",
         "publishables": {"published": [{"@type": "layer", "name": "menorca:zones"}, {"@type": "layer", "name": "menorca:camins"}]},
         "bounds": {"minx": 564669, "maxx": 628044, "miny": 4405298, "maxy": 4439292, "crs": "EPSG:25831"}}})
+    for kind in ("wms", "wfs"):  # the administrator copies the title and the abstract of a service
+        status, text = gs.call("PUT", f"/rest/services/{kind}/settings.json", {kind: {
+            "title": f"Menorca de prueba ({kind.upper()})", "abstrct": "Datos inventados para las comprobaciones"}})
+        assert status == 200, f"{kind} title: {status} {text[:300]}"
     gs.call("POST", "/rest/security/acl/layers.json", {"privat.*.r": "ADMIN"})
     print("GeoServer ready: " + ", ".join(f"{t[0]}:{t[1]}" for t in TYPES))
 
