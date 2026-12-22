@@ -1,0 +1,112 @@
+- id: osm.background-skipped
+  page: usuario/guias/mapa-fondo-openstreetmap.md
+  section: 'Paso 1: crear el servicio'
+  since: 1.3.1
+  fixes:
+  - 380
+  claim: With a wrong matrixSet the viewer opens the map with the other backgrounds, leaves this one out and warns
+  quote: '`matrixSet` distingue mayúsculas y minúsculas, igual que el'
+  hash: 1c98756e7da0
+  check:
+    script: viewer.broken_background
+- id: guide.rol-territorial-glossary
+  page: usuario/guias/primer-proyecto/glosario.md
+  section: Glosario
+  since: 1.3.1
+  fixes:
+  - 379
+  claim: A territorial role is valid for the assigned territory with one application option and for its children
+    with the other
+  quote: '| Rol territorial | Opción de una asignación de usuario: el'
+  hash: 285b7fa36225
+  check:
+    script: viewer.territorial_role
+- id: guide.blocked-by-default
+  page: usuario/guias/primer-proyecto/paso-1-territorio-rol-usuario.md
+  section: 'Paso 1: territorio, rol y usuario público'
+  since: 1.3.1
+  fixes:
+  - 376
+  claim: A new territory is blocked by default and a blocked one does not appear in the viewer
+  quote: '- Desactiva **Territorio bloqueado**. Un territorio nuevo ap'
+  hash: fe974d295afc
+  check:
+    script: viewer.blocked_territory
+- id: guide.rol-territorial-user
+  page: usuario/guias/primer-proyecto/paso-1-territorio-rol-usuario.md
+  section: 'Paso 1: territorio, rol y usuario público'
+  since: 1.3.1
+  claim: Each of the two application options works alone; with neither the application is not listed; a child missing
+    from the layers opens no map («No hay capas definidas como base»)
+  quote: '- La columna **Rol territorial** permite que el rol valga ta'
+  hash: ce67dade5bdf
+  check:
+    script: viewer.territorial_role
+- id: guide.service-details
+  page: usuario/guias/primer-proyecto/paso-2-servicios.md
+  section: 'Paso 2: dar de alta los servicios'
+  since: 1.3.1
+  fixes:
+  - 382
+  claim: Obtener detalles works for WMS and WFS, warns with «Peligro» first and replaces title, description and
+    CRS
+  quote: 4. Si es WMS o WFS, pulsa **Obtener detalles del servicio**.
+  hash: 5e4aed799d35
+  check:
+    script: admin.service_details
+- id: guide.wmts-service
+  page: usuario/guias/primer-proyecto/paso-2-servicios.md
+  section: 'Paso 2: dar de alta los servicios'
+  since: 1.3.1
+  claim: 'How to fill in a WMTS service: whether it has Obtener detalles, matrixSet, format, and what the viewer
+    does without matrixSet'
+  quote: '**Si el mapa de fondo es WMTS**, ve a la pestaña **Parámetro'
+  hash: 94a3d7afd500
+  check:
+    script: admin.service_details
+- id: guide.application-options
+  page: usuario/guias/primer-proyecto/paso-7-aplicacion.md
+  section: 'Paso 7: crear la aplicación'
+  since: 1.3.1
+  claim: The two application options matter only with a territorial role, and work as described
+  quote: Las opciones **Garantizar acceso al territorio de la asignac
+  hash: bf518eb86f33
+  check:
+    script: viewer.territorial_role
+- id: guide.duplicate
+  page: usuario/guias/primer-proyecto/primera-entrada.md
+  section: Primera entrada al administrador
+  since: 1.3.1
+  claim: Duplicar opens a form with the element's data; the copy is created on Guarda
+  quote: '- **Duplicar** abre un formulario con los datos del elemento'
+  hash: 5031942fe291
+  check:
+    script: admin.duplicate
+- id: guide.problem-app-missing
+  page: usuario/guias/primer-proyecto/problemas-frecuentes.md
+  section: Problemas frecuentes
+  since: 1.3.1
+  claim: Causes of an application missing from the viewer's list
+  quote: '| La aplicación no aparece en la lista del visor | La aplica'
+  hash: c53f370b949c
+  check:
+    script: viewer.territorial_role
+- id: guide.problem-background
+  page: usuario/guias/primer-proyecto/problemas-frecuentes.md
+  section: Problemas frecuentes
+  since: 1.3.1
+  claim: A broken background is left out with the quoted warning and the others load
+  quote: '| Un mapa de fondo no aparece y el visor avisa «No se ha pod'
+  hash: decbc71fdd95
+  check:
+    script: viewer.broken_background
+- id: guide.problem-proxy-address
+  page: usuario/guias/primer-proyecto/problemas-frecuentes.md
+  section: Problemas frecuentes
+  since: 1.3.1
+  claim: PUBLIC_* set the public proxy address; the proxy system parameter wins for layers and services, not for
+    tasks
+  quote: '| Las capas de un servicio con **Usar proxy SITMUN** no carg'
+  hash: 8b9ffcc08431
+  check:
+    script: api.proxy_parameter

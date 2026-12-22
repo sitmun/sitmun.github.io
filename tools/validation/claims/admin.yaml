@@ -1,0 +1,145 @@
+- id: app.maintenance
+  page: usuario/manual/administrador/aplicacion.md
+  section: Información general
+  since: 1.3.1
+  claim: An application in maintenance stays listed with its message; its map, services and tasks are denied to
+    all
+  quote: Finalmente, existe la posibilidad de indicar que una aplicac
+  hash: 18477c19c7a1
+  check:
+    script: viewer.maintenance
+- id: admin.delete-translations
+  page: usuario/manual/administrador/index.md
+  section: Multiidioma
+  since: 1.3.1
+  claim: Deleting an element deletes its translations and those of its children
+  quote: Al borrar un elemento se borran también sus traducciones, y
+  hash: 4118ddd5e738
+  check:
+    script: api.delete_translations
+- id: admin.duplicate-form
+  page: usuario/manual/administrador/index.md
+  section: Duplicar un elemento
+  since: 1.3.1
+  claim: Duplicar opens a new form; Guarda creates the copy and opens its form
+  quote: El botón **Duplicar** de una lista abre un formulario nuevo
+  hash: 9adfb58e67e5
+  check:
+    script: admin.duplicate
+- id: admin.duplicate-rows
+  page: usuario/manual/administrador/index.md
+  section: Duplicar un elemento
+  since: 1.3.1
+  claim: Copies of application, layer, role, user and territory get their own rows; the original keeps its rows
+  quote: Al duplicar una aplicación, una capa, un rol, un usuario o u
+  hash: e102d0f19046
+  check:
+    script: admin.duplicate
+- id: admin.duplicate-service
+  page: usuario/manual/administrador/index.md
+  section: Duplicar un elemento
+  since: 1.3.1
+  claim: A copied service has the parameters but not the layers
+  quote: Al duplicar un servicio se copian sus parámetros, pero no su
+  hash: 13fdc19de233
+  check:
+    script: admin.duplicate
+- id: permissions.access
+  page: usuario/manual/administrador/permisos-capas.md
+  section: Acceso de los roles
+  since: 1.3.1
+  claim: Each role has Lectura or Lectura y escritura; an added role starts with Lectura
+  quote: En la pestaña **Roles** de un grupo de permisos, cada rol ti
+  hash: 31a75697d34f
+  check:
+    script: admin.permission_access
+- id: permissions.read
+  page: usuario/manual/administrador/permisos-capas.md
+  section: Acceso de los roles
+  since: 1.3.1
+  claim: 'Lectura: see and query'
+  quote: '- **Lectura**: los usuarios del rol ven y consultan las capa'
+  hash: cfe3f3f69314
+  check:
+    script: proxy.transaction
+- id: permissions.write
+  page: usuario/manual/administrador/permisos-capas.md
+  section: Acceso de los roles
+  since: 1.3.1
+  claim: 'Lectura y escritura: edit; else the proxy answers 403 to a Transaction; the service needs Permitir Transaction'
+  quote: '- **Lectura y escritura**: además, pueden editarlas con la ['
+  hash: d2886b6a5d3a
+  check:
+    script: proxy.transaction
+- id: permissions.highest
+  page: usuario/manual/administrador/permisos-capas.md
+  section: Acceso de los roles
+  since: 1.3.1
+  claim: The highest access of several groups counts; upgraded roles have Lectura
+  quote: Si varios grupos de permisos dan acceso a la misma capa, val
+  hash: ac4c5b48095a
+  check:
+    script: proxy.transaction
+- id: roles.permissions-tab
+  page: usuario/manual/administrador/roles.md
+  section: Roles
+  since: 1.3.1
+  claim: A role lists its permission groups with name and type, read only
+  quote: '- **Permisos**: grupos de [permisos sobre las capas](permiso'
+  hash: 7d30e7790d95
+  check:
+    script: admin.role_tabs
+- id: roles.trees-tab
+  page: usuario/manual/administrador/roles.md
+  section: Roles
+  since: 1.3.1
+  claim: A role lists its trees with name and description, read only
+  quote: '- **Árboles**: [árboles](arboles.md) que tienen asignado est'
+  hash: 36b9fa3eb389
+  check:
+    script: admin.role_tabs
+- id: roles.tabs-links
+  page: usuario/manual/administrador/roles.md
+  section: Roles
+  since: 1.3.1
+  claim: No adding or removing there; each name opens its form
+  quote: Las pestañas **Permisos** y **Árboles** no permiten añadir n
+  hash: e23520db1f2a
+  check:
+    script: admin.role_tabs
+- id: system.options-schema
+  page: usuario/manual/administrador/sistema.md
+  section: Controles de interfaz de tarea
+  since: 1.3.1
+  claim: A control that declares options has a read-only Esquema de opciones tab
+  quote: Un control que declara sus opciones tiene la pestaña **Esque
+  hash: e4534698a034
+  check:
+    script: tasks.options_schema
+- id: territory.description
+  page: usuario/manual/administrador/territorios.md
+  section: Territorios
+  since: 1.3.1
+  claim: The viewer shows the description on the territory page, opened with the information button in both lists
+  quote: '- **Descripción**: el visor la muestra en la página del terr'
+  hash: 2a9f80324581
+  check:
+    script: viewer.territory_page
+- id: territory.blocked
+  page: usuario/manual/administrador/territorios.md
+  section: Territorios
+  since: 1.3.1
+  claim: A blocked territory is not listed, its configuration, layers and tasks are denied; new ones start blocked
+  quote: '- **Territorio bloqueado**: un territorio bloqueado no apare'
+  hash: 182d35a94dbb
+  check:
+    script: viewer.blocked_territory
+- id: user.territory-type
+  page: usuario/manual/administrador/usuarios.md
+  section: Usuarios
+  since: 1.3.1
+  claim: Roles por Territorio has Tipo de territorio, sortable and filterable
+  quote: '- **Roles por Territorio**: definir la relación con los otro'
+  hash: 9ac019068a2a
+  check:
+    script: admin.user_roles

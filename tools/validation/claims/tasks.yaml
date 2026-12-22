@@ -1,0 +1,540 @@
+- id: dataloader.drag
+  page: usuario/manual/administrador/tareas/basicas/capas.md
+  section: Cargador de datos (Data Loader)
+  since: 1.3.1
+  claim: Arrastrar y soltar archivos lets users drop files on the map
+  quote: '- **Arrastrar y soltar archivos**: los usuarios pueden solta'
+  hash: c4ba526e9e61
+  check:
+    script: tasks.data_loader
+- id: dataloader.suggestions
+  page: usuario/manual/administrador/tareas/basicas/capas.md
+  section: Cargador de datos (Data Loader)
+  since: 1.3.1
+  claim: Suggested WMS rows, their order and groups in «Añadir mapas»; drag to reorder; typed addresses still work
+  quote: '- **Servicios WMS sugeridos**: una fila por sugerencia, con'
+  hash: af00dde23703
+  check:
+    script: tasks.data_loader
+- id: dataloader.left-out
+  page: usuario/manual/administrador/tareas/basicas/capas.md
+  section: Cargador de datos (Data Loader)
+  since: 1.3.1
+  claim: Proxied and blocked services are not sent and choosing one shows a warning; typed ones appear as not sent
+  quote: 'El visor no recibe un servicio con proxy ni uno bloqueado: e'
+  hash: 24e536e3b72d
+  check:
+    script: tasks.data_loader
+- id: legend.panel
+  page: usuario/manual/administrador/tareas/basicas/capas.md
+  section: Leyenda (Legend)
+  since: 1.3.1
+  claim: The legend follows loaded and visible layers, the legend type and the requested style
+  quote: Permite visualizar la leyenda de las capas cargadas. La leye
+  hash: 7840edc2b950
+  check:
+    script: styles.legend
+- id: legend.old-image
+  page: usuario/manual/administrador/tareas/basicas/capas.md
+  section: Leyenda (Legend)
+  since: 1.3.1
+  claim: The legend image is from an older version
+  quote: '*Captura de una versión anterior de SITMUN.*'
+  hash: e0c4c7ed9f72
+  check:
+    script: docs.old_images
+- id: draw.elevation
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Dibujar, Medir y Modificar (Draw, Measure and Modify)
+  since: 1.3.1
+  claim: Elevación choices, custom services and order, elevation of points and profile of lines
+  quote: 'La pestaña de opciones de la tarea tiene **Elevación**: **Va'
+  hash: ac67012bef8c
+  check:
+    script: tasks.elevation
+- id: measure.elevation
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Medir (Measure)
+  since: 1.3.1
+  claim: Medir has the same Elevación
+  quote: La pestaña de opciones de la tarea tiene **Elevación**, como
+  hash: fea72843d9f2
+  check:
+    script: tasks.elevation
+- id: print.div
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Imprimir mapa (Print Map)
+  since: 1.3.1
+  claim: Id del elemento
+  quote: '- **Id del elemento**: id del elemento de la página donde SI'
+  hash: 3bcf3171c1c9
+  check:
+    script: tasks.print_options
+- id: print.logo
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Imprimir mapa (Print Map)
+  since: 1.3.1
+  claim: Four logo choices and what each prints
+  quote: '- **Logotipo**: la imagen impresa en la hoja: **Por defecto'
+  hash: 47e830fbbedc
+  check:
+    script: tasks.print_options
+- id: print.legend-page
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Imprimir mapa (Print Map)
+  since: 1.3.1
+  claim: Legend page orientation; printed when a visible layer has a legend
+  quote: '- **Página de leyenda**, **Orientación**: **Vertical** u **H'
+  hash: a9b08feb13bb
+  check:
+    e2e: e2e/viewer/task-ui-schema-profile.spec.ts
+- id: search.box
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  fixes:
+  - 352
+  claim: The user types, picks a suggestion and the map draws and centres it
+  quote: Permite visualizar la función de búsqueda general en el mapa
+  hash: fd2aeab92eaf
+  check:
+    script: tasks.search
+- id: search.texts
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: Placeholder, instructions and minimum characters, 3 when empty
+  quote: '- **Texto de ejemplo**, **Instrucciones** y **Mínimo de cara'
+  hash: beed3d406516
+  check:
+    script: tasks.search
+- id: search.coordinates
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: Typed coordinates take the map there
+  quote: '- **Buscar coordenadas**: unas coordenadas escritas llevan e'
+  hash: 5efb8b1dbfca
+  check:
+    script: tasks.search
+- id: search.cartociudad
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: Spain through CartoCiudad in one group; only the text and the chosen id are sent
+  quote: '- **Buscar en España con IGN CartoCiudad**: municipios, núcl'
+  hash: 7da43ece1fb7
+  check:
+    script: tasks.search
+- id: search.types-table
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: A table with three states and custom types that need a pattern
+  quote: '- **Tipos de búsqueda**: una tabla con un estado por tipo, *'
+  hash: ec3829db2c09
+  check:
+    script: tasks.search_types
+- id: search.defaults
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: 'With no stored types: coordinates and CartoCiudad; IDENA off'
+  quote: Una tarea sin tipos de búsqueda guardados busca coordenadas
+  hash: 16b6cfded439
+  check:
+    script: tasks.search
+- id: search.dialog
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: The dialog picks a WFS layer, loads fields and has the listed settings; an INSPIRE WFS works
+  quote: '**Sí** abre un diálogo para elegir una **Capa WFS**, es deci'
+  hash: edf1159dfb5d
+  check:
+    script: tasks.search_types
+- id: search.proxied-layer
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: A proxied layer is searched through the proxy; only shown fields offered
+  quote: '- Si el servicio de la capa pasa por el proxy, el visor busc'
+  hash: 95ce764744cd
+  check:
+    e2e: e2e/viewer/search-proxy.spec.ts
+- id: search.blocked-layer
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: A blocked service or a layer outside the profile leaves the type out
+  quote: '- Si el servicio de la capa está bloqueado, o el perfil del'
+  hash: 7340f3563071
+  check:
+    e2e: e2e/viewer/search-layer.spec.ts
+- id: search.check-column
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: Comprobación says sent or left out with the reason, in the table and the dialog
+  quote: '- La columna **Comprobación** de la tabla dice si el tipo ll'
+  hash: 3b574f60263f
+  check:
+    script: tasks.search_types
+- id: search.old-name
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: A 1.2 name shows its mark and the button Usar el nombre actual
+  quote: '- Un tipo guardado con su nombre de la 1.2, como `placename`'
+  hash: 240124d6b6ba
+  check:
+    script: tasks.search_types
+- id: search.check-states
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: Three states, how it is checked, Cambiar and Comprobar de nuevo; reasons in English; still saves
+  quote: La columna **Comprobación** de la tabla dice si el visor rec
+  hash: 6124360dae79
+  check:
+    script: tasks.search_types
+- id: search.refused-message
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Buscar (Search)
+  since: 1.3.1
+  claim: A denied or refused search says so instead of no results
+  quote: Si el proxy deniega o rechaza una búsqueda, la lista de resu
+  hash: 9acc204c3746
+  check:
+    e2e: e2e/viewer/search-proxy.spec.ts
+- id: share.3d
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Compartir (Share)
+  since: 1.3.1
+  claim: A link made in 3D opens in 3D with the same camera; a flat one in 2D
+  quote: Un enlace creado en la vista 3D abre el mapa en 3D, con la m
+  hash: aa0be735a697
+  check:
+    e2e: e2e/viewer/share-3d-camera.spec.ts
+- id: wfsquery.what
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Consulta WFS (WFS Query)
+  since: 1.3.1
+  claim: Query a loaded WFS layer by attributes and see a table
+  quote: Permite consultar por atributos una capa WFS cargada en el m
+  hash: dd483631483b
+  check:
+    script: wfs.query
+- id: wfsquery.control
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Consulta WFS (WFS Query)
+  since: 1.3.1
+  claim: The control is sitna.WFSQuery
+  quote: '- Control API SITNA: `sitna.WFSQuery`'
+  hash: 83eaebe93c1d
+  check:
+    script: wfs.query
+- id: wfsquery.elevation
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Consulta WFS (WFS Query)
+  since: 1.3.1
+  claim: Elevación en descargas; the default offers none
+  quote: La pestaña de opciones de la tarea tiene **Elevación en desc
+  hash: 20bab969f656
+  check:
+    script: wfs.query
+- id: wfsquery.fields
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Consulta WFS (WFS Query)
+  since: 1.3.1
+  claim: Only shown fields, with labels, in the form and the table; numbers and dates aligned by type
+  quote: Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], l
+  hash: 93bda7dc4c7f
+  check:
+    script: wfs.query
+- id: wfsedit.what
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Edición WFS (WFSEdit)
+  since: 1.3.1
+  claim: Add, change and delete features and save them in the service
+  quote: Permite añadir, modificar y borrar entidades de una capa WFS
+  hash: d7254ef822f9
+  check:
+    script: wfs.edit
+- id: wfsedit.layers
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Edición WFS (WFSEdit)
+  since: 1.3.1
+  claim: No layer in the task; the list has only loaded layers with read and write access
+  quote: La tarea no elige capa. La lista de capas de la herramienta
+  hash: d19beffb871e
+  check:
+    script: wfs.edit
+- id: wfsedit.form
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Edición WFS (WFSEdit)
+  since: 1.3.1
+  claim: Fields, order, labels and read only; sync through the proxy with its needs; without proxy only the list
+    limits
+  quote: Al dibujar una entidad se abre su formulario de atributos. S
+  hash: a92845313a63
+  check:
+    script: wfs.edit
+- id: wfsedit.options
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Edición WFS (WFSEdit)
+  since: 1.3.1
+  claim: Four options of the task
+  quote: En la tarea se pueden configurar **Elevación en descargas**
+  hash: 20ac1bc6d6c9
+  check:
+    script: tasks.wfsedit_options
+- id: wfsedit.new-vs-existing
+  page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  section: Edición WFS (WFSEdit)
+  since: 1.3.1
+  claim: 'New features hide read-only fields, existing ones show them; no rows: each schema field once, no GML;
+    no field can be removed'
+  quote: En una entidad nueva, el formulario no muestra los campos de
+  hash: 899cb1201519
+  check:
+    script: wfs.edit
+- id: tasks.need-parameters
+  page: usuario/manual/administrador/tareas/basicas/index.md
+  section: Tareas básicas
+  since: 1.3.1
+  claim: Street View needs a parameter, set in the options tab
+  quote: La mayoría de las tareas básicas no necesitan nada más. Algu
+  hash: 47f01f143d8a
+  check:
+    script: tasks.street_view
+- id: tasks.options-tab
+  page: usuario/manual/administrador/tareas/basicas/index.md
+  section: Parámetros
+  since: 1.3.1
+  claim: The options tab replaces Parámetros, shows defaults, marks bad values and lists rows not sent, which must
+    go before saving
+  quote: Si el control de la tarea declara sus opciones, una pestaña
+  hash: 5afb3c7c1218
+  check:
+    script: tasks.options_tab
+- id: tasks.declaring-controls
+  page: usuario/manual/administrador/tareas/basicas/index.md
+  section: Parámetros
+  since: 1.3.1
+  claim: The list of controls that declare options
+  quote: Declaran sus opciones Vista 3D, Selector de mapa base, Coord
+  hash: 87d1faf16c41
+  check:
+    script: tasks.declaring_controls
+- id: featureinfo.options
+  page: usuario/manual/administrador/tareas/basicas/informacion.md
+  section: Información de entidad (Feature Info)
+  since: 1.3.1
+  claim: Four options and what they do
+  quote: La pestaña de opciones de la tarea (ver [Parámetros][admin-b
+  hash: 01a08dc70377
+  check:
+    script: tasks.feature_info_options
+- id: featureinfo.node
+  page: usuario/manual/administrador/tareas/basicas/informacion.md
+  section: Información de entidad (Feature Info)
+  since: 1.3.1
+  fixes:
+  - 377
+  claim: A node that is not queryable is not asked; the user can also turn a layer off in Capas
+  quote: Si el nodo no es consultable, el visor no consulta la capa a
+  hash: 3de66861be93
+  check:
+    e2e: e2e/viewer/gfi-node-consultable.spec.ts
+- id: multifeatureinfo.modes
+  page: usuario/manual/administrador/tareas/basicas/informacion.md
+  section: Información múltiple de entidades (Multi Feature Info)
+  since: 1.3.1
+  claim: The same options plus three selection modes; unset means offered
+  quote: La pestaña de opciones de la tarea tiene las mismas opciones
+  hash: d0b44205c937
+  check:
+    script: tasks.feature_info_options
+- id: threed.base-layer
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista 3D (3D View)
+  since: 1.3.1
+  claim: 3D base layer, its projection warning, and who gets it
+  quote: '- **Capa del mapa base 3D**: una capa WMS o WMTS registrada'
+  hash: b81d35cc810a
+  check:
+    script: tasks.threed_options
+- id: threed.terrain
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista 3D (3D View)
+  since: 1.3.1
+  claim: Terrain address and attribution; default IGN terrain
+  quote: '- **Terreno**: el servidor de elevaciones de la vista 3D (la'
+  hash: 3651c4ea2b10
+  check:
+    e2e: e2e/viewer/threed-view.spec.ts
+- id: threed.fallbacks
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista 3D (3D View)
+  since: 1.3.1
+  claim: Fallback terrains asked in order; none by default
+  quote: '- **Terrenos alternativos**: terrenos de malla cuantizada a'
+  hash: e431e8455bea
+  check:
+    e2e: e2e/viewer/threed-view.spec.ts
+- id: threed.scenes
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista 3D (3D View)
+  since: 1.3.1
+  claim: Scenes with title, address and height offset; a panel at the end of the layers panel
+  quote: '- **Escenas**: conjuntos 3D Tiles, como edificios o nubes de'
+  hash: b31749e55247
+  check:
+    e2e: e2e/viewer/threed-view.spec.ts
+- id: threed.reorder
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista 3D (3D View)
+  since: 1.3.1
+  claim: Terrains and scenes reorder by dragging; a deleted base layer shows its name and a warning and still saves
+  quote: Los terrenos alternativos y las escenas se reordenan arrastr
+  hash: 048a36735a16
+  check:
+    script: tasks.threed_options
+- id: navbar.history
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Barra de navegación (Navigation Bar)
+  since: 1.3.1
+  claim: Vista anterior and Vista siguiente under Home; up to 50 moves; gone when home is false
+  quote: Con esta tarea, la barra de herramientas de la izquierda tie
+  hash: 9518bef03902
+  check:
+    script: viewer.extent_history
+- id: overview.layer
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Mapa de situación (Overview Map)
+  since: 1.3.1
+  claim: Capa del mapa de situación, who gets it, and the fallback
+  quote: La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene **Capa del map
+  hash: ae8f0e52ab64
+  check:
+    script: tasks.overview
+- id: scalebar.stacked
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Barra de escala (Scale Bar)
+  since: 1.3.1
+  fixes:
+  - 374
+  claim: The scale bar stacks above the scale and the scale selector
+  quote: Permite visualizar la escala en formato de barra. Se muestra
+  hash: be31ef3eceab
+  check:
+    script: viewer.scale_controls
+- id: streetview.key
+  page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  section: Vista de calle (Street View)
+  since: 1.3.1
+  claim: Clave de Google Maps, width and height options, default 25vh
+  quote: Es necesario disponer de una clave (*key*) de Google Maps pa
+  hash: b52b57346fb4
+  check:
+    script: tasks.street_view
+- id: title.fields
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: Every task has name and display title, both translatable; users see the title
+  quote: Todas las tareas tienen un **Nombre** y un **Título visible*
+  hash: 6e8a6033593a
+  check:
+    script: tasks.title
+- id: title.locator
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: In the locator's drop-down
+  quote: '- en el desplegable del [localizador](localizador.md);'
+  hash: cb850ba04ae0
+  check:
+    script: tasks.title
+- id: title.more-info
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: In the row and link of a more-info task
+  quote: '- en la fila y el enlace de una tarea de más información, de'
+  hash: 3ed330566941
+  check:
+    script: tasks.title
+- id: title.mia-tabs
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: In the MIA tabs when an element has several
+  quote: '- en las pestañas de [más información avanzada](mas-informac'
+  hash: b97bdae967af
+  check:
+    script: tasks.title
+- id: title.export
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: In the Exportar menu
+  quote: '- en las opciones del menú **Exportar** de una exportación d'
+  hash: 9d649da23fbd
+  check:
+    script: tasks.title
+- id: title.empty
+  page: usuario/manual/administrador/tareas/index.md
+  section: Nombre y título visible
+  since: 1.3.1
+  claim: Empty title shows the name; templates call it Título; queries ignore it
+  quote: Si el título visible está vacío, el visor muestra el nombre.
+  hash: 852bbcce6885
+  check:
+    script: tasks.title
+- id: locator.general
+  page: usuario/manual/administrador/tareas/localizador.md
+  section: Tarea de localizador
+  since: 1.3.1
+  claim: Name, group and display title of a locator
+  quote: Para crear un nuevo localizador, en primer lugar se deben de
+  hash: da10b2712e48
+  check:
+    script: tasks.title
+- id: locator.keys
+  page: usuario/manual/administrador/tareas/localizador.md
+  section: Tarea de localizador
+  since: 1.3.1
+  claim: Claves que envía el visor lists text and filters; saved on Guarda; the proxy refuses others
+  quote: La lista **Claves que envía el visor** muestra los parámetro
+  hash: 4c00d6020d88
+  check:
+    script: tasks.locator_keys
+- id: mia.general
+  page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
+  section: 'Paso 1: información general'
+  since: 1.3.1
+  claim: Several MIA on an element become tabs with their titles
+  quote: El primer paso es la configuración general de la tarea MIA.
+  hash: 96f52ae5cf01
+  check:
+    script: tasks.title
+- id: mia.click-coordinates
+  page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
+  section: 'Paso 3: vincular la fuente de información al MIA'
+  since: 1.3.1
+  claim: clickX and clickY give the clicked point in the map's CRS and win over a field of that name
+  quote: 'En **Campo** también se puede poner `clickX` o `clickY`: la'
+  hash: b258e0372eaa
+  check:
+    script: tasks.mia_coordinates
+- id: mia.mapping
+  page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
+  section: 'Paso 3: vincular la fuente de información al MIA'
+  since: 1.3.1
+  claim: Parámetro MIA and Parámetro de tarea hija under Mapeo de parámetros
+  quote: 3. Ahora es necesario asociar el parámetro que se acaba de c
+  hash: 10dcf70d804d
+  check:
+    script: tasks.mia_coordinates

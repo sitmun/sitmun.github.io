@@ -1,0 +1,105 @@
+- id: edition.register-instance
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: The instance address is registered with Registrar; closing the dialog discards the change
+  quote: Antes de iniciar sesión se registra la dirección del backend
+  hash: 85a1030c53d3
+  check:
+    manual: 'Edition app, login: open the instance dialog, type an address, close it without Registrar and reopen
+      it; then register it'
+- id: edition.https-only
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: The app refuses a non-URL and http:// except localhost, 127.0.0.1 and 10.0.2.2, with a message; a stored
+    http:// instance never gets the password
+  quote: '- La dirección debe usar `https://`. La app rechaza una dire'
+  hash: bd0348fdb1d7
+  check:
+    manual: 'Edition app: register "abc", http://example.org and http://10.0.2.2:PORT/backend; read each message'
+- id: edition.shows-instance
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: 'The login screen shows «Instancia: host»'
+  quote: '- La pantalla de inicio de sesión muestra la instancia a la'
+  hash: 454aed77955e
+  check:
+    manual: 'Edition app: read the login screen after registering'
+- id: edition.login-button-busy
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: The login button is off and shows a spinner while the login runs
+  quote: '- Mientras se inicia la sesión, el botón de acceso queda des'
+  hash: 77148558ed54
+  check:
+    manual: 'Edition app: log in with a slow backend and tap twice; one authenticate request in the backend log'
+- id: edition.login-limit-message
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: The app shows the attempt-limit message on a 429
+  quote: '- Si se agota el [límite de intentos fallidos][api-de-autent'
+  hash: 1d557c39de50
+  check:
+    manual: 'Edition app: spend a username''s limit and log in again'
+- id: edition.android-back
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: Android back on the login screen asks «¿Salir de la aplicación?» in the chosen language; Salir closes the
+    app
+  quote: '- En la pantalla de inicio de sesión, el botón «atrás» de An'
+  hash: b81a842e31d4
+  check:
+    manual: 'Edition app: press back on the login screen in es and ca'
+- id: edition.offline-asks-password
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Sin conexión
+  since: 1.3.1
+  claim: Offline the app asks for user and password; Acceder is off until both are filled
+  quote: Sin conexión, la app también pide el usuario y la contraseña
+  hash: 228e3d4774c0
+  check:
+    manual: 'Edition app: airplane mode, open the login screen'
+- id: edition.offline-last-online-password
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Sin conexión
+  since: 1.3.1
+  claim: Each user needs one online login on the phone; the password that works offline is the one of the last online
+    login
+  quote: '- Cada usuario debe haber iniciado sesión con conexión en es'
+  hash: a272e98b16dd
+  check:
+    manual: 'Edition app: log in online, change the password in the admin, go offline and try both passwords'
+- id: edition.offline-wrong-password
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Sin conexión
+  since: 1.3.1
+  claim: A wrong password or a user new to the phone opens nothing and shows the documented message
+  quote: '- Si la contraseña no coincide, o el usuario aún no ha entra'
+  hash: 8ce3a89b58ec
+  check:
+    manual: 'Edition app offline: wrong password, then an unknown user'
+- id: edition.offline-after-update
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Sin conexión
+  since: 1.3.1
+  claim: After updating from 1.3.0 each user must log in online once before offline login; the old user list is
+    gone
+  quote: Cada usuario debe iniciar sesión una vez con conexión despué
+  hash: f470f0fb0455
+  check:
+    manual: Install edition 1.3.0, log in, install 1.3.1 over it, go offline, open the login
+- id: touristic.list-header
+  page: que-es-sitmun/plataforma/clientes/app-turistica.md
+  section: Páginas de lista
+  since: 1.3.1
+  claim: A list page shows the parent node's image, title and description above its children; empty parts and the
+    first level have none
+  quote: Una página de lista muestra, encima de los nodos hijos, la i
+  hash: a8e80e1af316
+  check:
+    manual: 'Touristic app: open an application, then a list node with and without image and description'

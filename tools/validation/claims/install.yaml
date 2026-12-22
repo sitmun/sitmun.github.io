@@ -1,0 +1,170 @@
+- id: install.ports
+  page: usuario/instalacion/instalacion.md
+  section: Pasos de instalación (producción)
+  since: 1.3.1
+  claim: Compose publishes 9000 and the database ports only; backend and proxy are reached through front
+  quote: '- <a id="cerrar-puertos"></a>se cierran al exterior los puer'
+  hash: 698150e71366
+  check:
+    script: install.ports
+- id: install.setup-secrets
+  page: usuario/instalacion/instalacion.md
+  section: Pasos de instalación (producción)
+  since: 1.3.1
+  fixes:
+  - 390
+  claim: setup.sh adds the three secrets, also after a last line without newline; Compose does not start without
+    them
+  quote: '`setup.sh` y `setup.ps1` añaden a `.env` los tres secretos q'
+  hash: 068e0d880018
+  check:
+    script: install.setup_secrets
+- id: install.health
+  page: usuario/instalacion/instalacion.md
+  section: Pasos de instalación (producción)
+  since: 1.3.1
+  claim: /backend/api/dashboard/health answers through front
+  quote: '```bash curl http://localhost:9000/backend/api/dashboard/hea'
+  hash: 3f7054747d50
+  check:
+    script: install.urls
+- id: install.addresses
+  page: usuario/instalacion/instalacion.md
+  section: Pasos de instalación (producción)
+  since: 1.3.1
+  claim: Admin and viewer addresses; Swagger UI on 9001 with the development profiles
+  quote: 5. El administrador está en <http://localhost:9000/admin/> y
+  hash: 44da1a74deef
+  check:
+    script: install.urls
+- id: install.first-run
+  page: usuario/instalacion/instalacion.md
+  section: Primer acceso al administrador
+  since: 1.3.1
+  claim: 'admin has no password on a production database: wizard or bootstrap variables; /api/setup/status says
+    firstRun'
+  quote: En una base de datos de producción (y en el *showcase*) el u
+  hash: 8077a3c700d3
+  check:
+    script: install.first_run
+- id: install.forwarded-address
+  page: usuario/instalacion/instalacion.md
+  section: Publicar con HTTPS detrás de un proxy inverso
+  since: 1.3.1
+  claim: A reverse proxy must set the client address; front passes it on; without it all failures share one address
+  quote: El proxy inverso debe enviar la dirección del cliente en `X-
+  hash: 07c974df1709
+  check:
+    script: login.behind_nginx
+- id: install.local-port
+  page: usuario/instalacion/instalacion.md
+  section: Publicar con HTTPS detrás de un proxy inverso
+  since: 1.3.1
+  claim: LOCAL_PORT=127.0.0.1:9000 publishes only on the machine and does not change the database ports
+  quote: '`LOCAL_PORT=127.0.0.1:9000` publica el puerto 9000 solo en l'
+  hash: e51bad4ea2ee
+  check:
+    script: install.local_port
+- id: install.nginx-example
+  page: usuario/instalacion/instalacion.md
+  section: Publicar con HTTPS detrás de un proxy inverso
+  since: 1.3.1
+  claim: The nginx example works in front of SITMUN
+  quote: '```nginx server { listen 443 ssl; server_name sitmun.ejemplo'
+  hash: c41da91e7fdd
+  check:
+    script: login.behind_nginx
+- id: install.backend-service
+  page: usuario/instalacion/instalacion.md
+  section: Servicios
+  since: 1.3.1
+  claim: backend publishes no port; 9001 with the development profiles
+  quote: '- `backend`: API de Autenticación, autorización, configuraci'
+  hash: e5d9f5577594
+  check:
+    script: install.ports
+- id: install.proxy-service
+  page: usuario/instalacion/instalacion.md
+  section: Servicios
+  since: 1.3.1
+  claim: proxy publishes no port; 9002 with the development profiles
+  quote: '- `proxy`: SITMUN Proxy Middleware (la API de Proxy), que se'
+  hash: 08349b06943b
+  check:
+    script: install.ports
+- id: install.unsafe-hosts
+  page: usuario/instalacion/instalacion.md
+  section: Configuración
+  since: 1.3.1
+  fixes:
+  - 378
+  claim: SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS reaches backend and proxy, * turns the check off, empty checks all
+  quote: '- `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`: servidores externos,'
+  hash: fd6e941e9391
+  check:
+    script: install.unsafe_hosts
+- id: install.own-webserver
+  page: usuario/instalacion/instalacion.md
+  section: Publicar en un servidor web (desde el código fuente)
+  since: 1.3.1
+  claim: X-Forwarded headers a hand-made web server must send, and what the session cookie loses without them
+  quote: '- enviar al backend y al proxy las cabeceras `X-Forwarded-Pr'
+  hash: ae6e03ef5336
+  check:
+    script: install.forwarded_cookie
+- id: install.own-webserver-address
+  page: usuario/instalacion/instalacion.md
+  section: Publicar en un servidor web (desde el código fuente)
+  since: 1.3.1
+  claim: The web server must set X-Forwarded-For and drop Forwarded, or a client avoids the limit
+  quote: '- enviar al backend `X-Forwarded-For` con la dirección del c'
+  hash: dc385b0b0dc9
+  check:
+    script: login.behind_nginx
+- id: install.fixed-ports
+  page: usuario/instalacion/solucion-problemas.md
+  section: Puerto ya en uso
+  since: 1.3.1
+  claim: Database ports are fixed in compose.yaml; 9001 and 9002 only with development profiles; !override replaces
+    a port
+  quote: Los puertos 9003 a 9005 de las bases de datos están fijos en
+  hash: 22ab6e1e4846
+  check:
+    script: install.ports
+- id: install.port-override
+  page: usuario/instalacion/solucion-problemas.md
+  section: Puerto ya en uso
+  since: 1.3.1
+  claim: The sample override publishes 9003 on 127.0.0.1 only
+  quote: '```yaml services: postgres: ports: !override - "127.0.0.1:90'
+  hash: f8d3fe35f72f
+  check:
+    script: install.local_port
+- id: login.limit-message
+  page: usuario/instalacion/solucion-problemas.md
+  section: No se puede iniciar sesión en el administrador
+  since: 1.3.1
+  claim: Viewer and admin show the attempt-limit message on 429, even with the right password; refill 90 s and 18
+    s; a restart empties the counters
+  quote: Un 429 indica que se han superado los intentos fallidos perm
+  hash: 23b7e6f137d3
+  check:
+    script: login.message
+- id: login.shared-address
+  page: usuario/instalacion/solucion-problemas.md
+  section: No se puede iniciar sesión en el administrador
+  since: 1.3.1
+  claim: A 429 for everyone at once means that nobody sends the client address
+  quote: Si el 429 aparece a la vez para todos los usuarios, el backe
+  hash: abde8325a993
+  check:
+    script: login.behind_nginx
+- id: install.check-commands
+  page: usuario/instalacion/solucion-problemas.md
+  section: No se puede iniciar sesión en el administrador
+  since: 1.3.1
+  claim: The commands to check the backend and the setup status answer
+  quote: '```bash # Comprobar que el backend está en marcha curl http:'
+  hash: b6a79c7bed45
+  check:
+    script: install.urls
