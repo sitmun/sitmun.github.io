@@ -254,9 +254,8 @@
   page: usuario/manual/administrador/arboles.md
   section: Estructura del árbol
   since: 1.3.1
-  claim: Load from service adds nodes for the registered layers of a WMS service; in 1.3.0 they are saved without
-    their layer
-  quote: El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS,
-  hash: 2014a35ccd1c
+  claim: Load from service adds nodes for the registered layers of a WMS or WFS service, linked to their layers
+  quote: El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS o WFS
+  hash: 75bec9456f06
   check:
     e2e: e2e/admin/forms/tree-load-from-service.spec.ts
