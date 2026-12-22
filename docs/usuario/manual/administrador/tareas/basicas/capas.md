@@ -47,8 +47,6 @@ Permite visualizar la leyenda de las capas cargadas. La leyenda que se muestra s
 
 ![Leyenda del visor](../../img/basicas-legend.webp){ loading=lazy }
 
-*Captura de una versión anterior de SITMUN.*
-
 ## Gestor de capas de trabajo (Work Layer Manager) { #work-layer-manager }
 
 Permite gestionar las capas activadas: quitarlas, ocultarlas, cambiar el orden, la transparencia, etc.

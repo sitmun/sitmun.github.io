@@ -36,6 +36,8 @@ Ejemplo de inserción en otra web:
 <iframe src="https://<servidor>/viewer/#/embedded-map/1/1/es" width="1000" height="700"></iframe>
 ```
 
+![Mapa de SITMUN incrustado en la web de un ayuntamiento](img/visor-mapa-incrustado.webp){ loading=lazy }
+
 Ni SITMUN ni el contenedor `front` de la [instalación con Docker][instalacion-sitmun] envían `X-Frame-Options` o `Content-Security-Policy: frame-ancestors` para `/viewer/`, así que cualquier web puede incrustar el visor. Si el servidor web o el proxy inverso de la instalación añade una de esas cabeceras, debe permitir el origen de la web que incrusta el mapa, por ejemplo `Content-Security-Policy: frame-ancestors 'self' https://www.ejemplo.org`. Si no lo permite, el navegador deja el `iframe` vacío.
 
 ## Requisitos originales

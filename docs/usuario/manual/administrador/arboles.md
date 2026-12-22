@@ -26,6 +26,8 @@ El diseño del contenido se define en la segunda pestaña, **Estructura del árb
 
 Para empezar es necesario crear una carpeta, ya que toda la información tiene que estar siempre incluida en una de ellas.
 
+Si el árbol tiene una sola carpeta en el primer nivel, el visor no la muestra: enseña directamente su contenido. Con dos o más carpetas en el primer nivel, las muestra todas.
+
 ![Crear una carpeta en la estructura del árbol](img/arboles-crear-carpeta.webp){ loading=lazy }
 
 Para que cada nuevo elemento se cargue en la estructura, se debe guardar previamente la carpeta.
@@ -46,6 +48,8 @@ El campo **Nombre** del nodo es obligatorio y es el texto que el visor muestra e
 
 [](){ #admin-arboles-estilo }
 En un nodo de una capa WMS o WMTS, el campo **Estilo**, junto a **Cartografía**, elige uno de los [estilos de la capa](capas.md#admin-capas-estilos), y el visor lo pide (en GetMap o en GetTile) en lugar del estilo por defecto de la capa. Con **Por defecto**, el nodo usa el estilo por defecto de la capa. Al abrir un árbol, el administrador avisa de los nodos cuyo estilo ya no está en su capa y los nombra; el visor los dibuja con el estilo por defecto de la capa hasta que se les elige otro.
+
+![Campo Estilo en el nodo de una capa](img/arboles-nodo-estilo.webp){ loading=lazy }
 
 Cada nodo tiene además estas opciones, dentro del panel plegado **Opciones de visualización**:
 

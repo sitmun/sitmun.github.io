@@ -48,6 +48,8 @@ Al seleccionar la opción de autenticación se deben facilitar el usuario y la c
 
 Debajo de la autenticación hay tres opciones más. Solo tienen efecto en un servicio que usa el proxy.
 
+![Opciones Aceptar POST y Permitir Transaction de un servicio WFS](img/servicios-peticiones-proxy.webp){ loading=lazy }
+
 - **Aceptar POST** (solo WFS): quién puede enviar una consulta WFS con un cuerpo XML: **No**, **Usuarios autenticados** o **Todos** (incluye al usuario público). Las peticiones `GetCapabilities` y las de WMS y WMTS nunca llevan cuerpo. El visor envía GetFeature como POST cuando la dirección pasa de 2048 caracteres o cuando el servidor solo anuncia POST. En una capa con filtro, un cuerpo pasa solo si el filtro es una fila `FILTER` **Restringido por el administrador** (ver [Parámetros de configuración](#admin-servicios-parametros)).
 - **Permitir Transaction** (solo WFS): deja editar entidades con una transacción WFS (`Transaction`). Además, el usuario tiene que entrar con su usuario y contraseña y tener un rol con acceso de **Lectura y escritura** a la capa (ver [Permisos sobre las capas](permisos-capas.md#admin-permisos-capas-acceso)), y la transacción tiene que ir por la dirección de la capa. **Aceptar POST** no se aplica a las transacciones.
 - **Enviar las peticiones de formulario como POST**: un cliente puede enviar una petición WMS, WMTS o WFS como formulario (`application/x-www-form-urlencoded`). El proxy la comprueba igual que la misma petición enviada con GET. Activada, llega al servidor como un formulario construido con los parámetros ya comprobados; desactivada, llega como GET, para los servidores que no aceptan formularios.
@@ -102,6 +104,8 @@ La pestaña **Parámetros de configuración** añade parámetros a las peticione
     - **Denegado**: el proxy quita el parámetro de la petición.
     - **Restringido por el administrador**: solo en filas `FILTER`, `ENV` y `VIEWPARAMS`. En `FILTER` (solo WFS), el proxy une el filtro de la fila al del cliente con `And`, o lo envía solo si el cliente no manda ninguno. En `ENV` y `VIEWPARAMS`, envía los pares `clave:valor` de la fila tal cual y añade los del cliente solo para las claves permitidas.
 - **Valores permitidos al cliente**: **Cualquier valor**, **Uno de** una lista, un **Rango numérico** o un **Patrón** (expresión regular).
+
+![Parámetros de un servicio WMS: dos fijados por el administrador y un formato de imagen que el cliente puede cambiar](img/servicios-parametros.webp){ loading=lazy }
 
 Una fila sin uso ni regla aparece como **Inactivo** y no hace nada. Una fila `STYLES` o `STYLE` lleva el símbolo ⚠: sustituye a los estilos de la capa (ver [Estilos](capas.md#admin-capas-estilos)).
 

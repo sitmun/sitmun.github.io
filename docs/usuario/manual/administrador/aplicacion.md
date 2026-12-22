@@ -48,6 +48,8 @@ Se ofrecen diversas opciones de activación y desactivación para personalizar d
   contraseña, su correo electrónico principal y sus datos en cada territorio.
 - **Mostrar el botón de desconexión**
 
+![Aviso del visor antes de cambiar el idioma de un mapa abierto](img/aplicacion-cambio-idioma.webp){ loading=lazy }
+
 En la misma pestaña se pueden añadir logotipos, por ejemplo el de la institución. Cada logotipo es una fila con **Nombre**, **Url** (la dirección de la imagen), **Posición** (**Izquierda** o **Derecha** del encabezado) y **Mostrar**.
 
 ## Parámetros

@@ -27,6 +27,8 @@ Todas las tareas tienen un **Nombre** y un **Título visible**, y los dos se pue
 
 Si el título visible está vacío, el visor muestra el nombre. En las [plantillas](plantillas.md) este campo se llama **Título**. En las tareas que el visor no muestra, como las consultas, el título visible no tiene efecto.
 
+![Campos Nombre y Título visible de una tarea de localizador](../img/tareas-titulo-visible.webp){ loading=lazy }
+
 Estos tipos de tarea también existen y aparecen en el menú **Tarea** del administrador,
 pero su documentación todavía no está escrita. Lo esencial de cada una:
 

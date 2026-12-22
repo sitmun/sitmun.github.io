@@ -34,6 +34,8 @@ Complementariamente, existe la opción de definir también otros parámetros de 
 - **Logo**
 - **Observaciones**
 
+![Formulario de un territorio, con la opción Territorio bloqueado](img/territorios-formulario.webp){ loading=lazy }
+
 En otras pestañas se detallan las relaciones con los otros elementos existentes en la plataforma:
 
 - **Usuarios con rol**: los usuarios y roles que tienen acceso a este territorio. En esta relación se puede detallar si se desea transmitir los permisos entre las relaciones jerárquicas creadas entre padres e hijos.

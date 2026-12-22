@@ -130,6 +130,10 @@ La pestaña de opciones de la tarea tiene **Elevación en descargas**, con los m
 
 Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], la consulta ofrece solo los campos con **Mostrar**, con su etiqueta, y la tabla de resultados muestra solo esos campos, con la etiqueta como encabezado. Las columnas de números y fechas se alinean según su tipo.
 
+![Condición de una consulta WFS: altura igual a 13](../../img/basicas-wfs-query-condiciones.webp){ loading=lazy }
+
+![Resultados de una consulta WFS en el mapa y en una tabla](../../img/basicas-wfs-query-resultado.webp){ loading=lazy }
+
 ## Edición WFS (WFSEdit) { #wfsedit }
 
 Permite añadir, modificar y borrar entidades de una capa WFS cargada en el mapa, con sus atributos, y guardar los cambios en el servicio.
@@ -139,6 +143,8 @@ Permite añadir, modificar y borrar entidades de una capa WFS cargada en el mapa
 La tarea no elige capa. La lista de capas de la herramienta muestra solo las capas cargadas que el usuario puede editar, las que le llegan con acceso de **Lectura y escritura** (ver [Permisos sobre las capas][admin-permisos-capas-acceso]). Las demás capas no aparecen en la lista.
 
 Al dibujar una entidad se abre su formulario de atributos. Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], el formulario muestra los campos con **Mostrar** o **Editar**, en su orden y con su etiqueta, y un campo sin **Editar** es de solo lectura. Al sincronizar los cambios, el visor los envía al servicio. Si el servicio usa el proxy, el proxy comprueba el acceso y los campos (ver [Capas][admin-capas]), y el servicio necesita **Permitir Transaction** y una fila `NAMESPACES` con el prefijo de sus capas (ver [Peticiones a través del proxy][admin-servicios-peticiones-proxy]); si no, solo la lista de la herramienta limita qué capas se editan, y el servicio aplica su propio control de acceso.
+
+![Edición de los atributos de una entidad en el visor](../../img/basicas-wfs-edit.webp){ loading=lazy }
 
 En la tarea se pueden configurar **Elevación en descargas** (con los mismos valores que **Elevación** en [Dibujar, Medir y Modificar](#draw-measure-and-modify)), **Resaltar cambios**, **Mostrar entidades originales** y **Ajuste a vértices**.
 

@@ -20,6 +20,8 @@ Es indispensable indicar como parámetros mínimos:
 - **Servicio**: servicio del que proviene.
 - **Capa o capas del servicio utilizadas**: nombre de una o varias capas separadas por comas. Es importante tener en cuenta que el nombre o código de la capa debe estar escrito exactamente igual que como viene en el servicio. En una capa WMS, el administrador avisa bajo el campo de los nombres que el GetCapabilities del servicio no publica, porque el visor no los dibujará: dibuja los demás nombres de la capa y muestra un aviso con los que faltan. El aviso del administrador no impide guardar, y si el servicio no responde no se muestra ningún aviso.
 
+![Aviso de un nombre de capa que el servicio no publica](img/capas-nombre-no-publicado.webp){ loading=lazy }
+
 Complementariamente, se pueden detallar otros parámetros para definir su comportamiento:
 
 - **Escala mínima y máxima** de visualización.
@@ -39,6 +41,8 @@ Cada fila es un campo de la capa, con su **Nombre**, su **Etiqueta** y su **Orde
 
 Marcar **Editar** marca **Mostrar**, y desmarcar **Mostrar** desmarca **Editar**. Las filas nuevas empiezan con **Mostrar** marcado, salvo la geometría. La pestaña muestra también el espacio de nombres del tipo de entidad, y la columna **Opciones de formato** recoge las opciones de formato de cada campo.
 
+![Campos de una capa con las casillas Mostrar y Editar](img/capas-campos.webp){ loading=lazy }
+
 Si la capa tiene al menos una fila, el proxy aplica estas reglas:
 
 - Las lecturas (GetFeature y GetFeatureInfo) devuelven solo los campos con **Mostrar** y la geometría. Se rechaza una petición que filtra u ordena por otro campo. GetFeatureInfo debe pedir JSON o GML.
@@ -51,6 +55,8 @@ Sin proxy, el visor oculta los campos sin **Mostrar**, pero la respuesta del ser
 
 La pestaña **Estilos** lista los estilos de la capa con su **Nombre**, **Estilo por defecto**, **Título** y **Descripción**. El título y la descripción se traducen con el símbolo de traducciones, como los demás textos (ver [Multiidioma](index.md#multiidioma)). Al registrar una capa desde su [servicio](servicios.md#capas), la tabla se rellena con los estilos que anuncia el servicio: en una capa WMS, sin ninguno marcado como **Estilo por defecto**; en una capa WMTS, con el que el servicio marca `isDefault` como **Estilo por defecto**.
 
+![Pestaña Estilos de una capa, con un estilo por defecto](img/capas-estilos.webp){ loading=lazy }
+
 En una capa WMS, el visor envía en GetMap el nombre del estilo marcado como **Estilo por defecto** como parámetro `STYLES`, una vez por cada nombre de **Capa o capas del servicio utilizadas**. Sin estilo por defecto, `STYLES` lleva una entrada vacía por cada nombre de capa (`STYLES=,,` con tres nombres, `STYLES=` con uno), la forma de WMS 1.3.0 para pedir el estilo por defecto del servidor. Algunos servidores no la aceptan con un solo nombre: el WMS de topografía del AMB (ArcGIS Server) responde entonces `StylesNotDefined`, y esa capa necesita un **Estilo por defecto**. Un nodo del árbol puede pedir otro estilo de la capa con su campo [Estilo](arboles.md#admin-arboles-estilo).
 
 En un servicio con proxy, una fila `STYLES` en la pestaña **Parámetros de servicio** de la capa, o en los parámetros del servicio, sustituye a ese valor. En las capas WFS la pestaña no tiene efecto. El visor no recibe los títulos, las descripciones ni los demás estilos.
@@ -61,6 +67,12 @@ En una capa WMS, el estilo que se pide en GetMap es el primero de esta lista que
 2. El **Estilo** del nodo del árbol, si la capa todavía tiene ese estilo.
 3. El **Estilo por defecto** de la capa.
 4. Ninguno: `STYLES` lleva una entrada vacía por cada nombre de capa y el servidor aplica su propio estilo por defecto.
+
+La misma capa con su estilo por defecto y con el estilo que elige un nodo del árbol:
+
+![Capa dibujada con su estilo por defecto: zonas rellenas y con etiqueta](img/capas-estilo-por-defecto.webp){ loading=lazy }
+
+![La misma capa con el estilo de un nodo del árbol: solo el contorno](img/capas-estilo-nodo.webp){ loading=lazy }
 
 El estilo elegido se repite una vez por cada nombre de **Capa o capas del servicio utilizadas**: una capa `1,2,3` con el estilo `default` envía `STYLES=default,default,default`.
 
