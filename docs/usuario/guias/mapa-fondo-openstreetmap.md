@@ -114,8 +114,8 @@ Debe mostrarse un documento XML que empieza por `<Capabilities`. Esta dirección
 El orden de los mapas de fondo de cada aplicación se cambia en la propia aplicación: menú **Aplicación**, pestaña **Mapas de fondo**.
 
 !!! warning "OpenStreetMap no puede ser el primer mapa de fondo"
-    El visor abre el mapa con el primer mapa de fondo. Si la aplicación no usa EPSG:3857 y OpenStreetMap queda el primero, aparece
-    «Error al inicializar el mapa». Al añadirlo desde la pestaña **Aplicaciones** recibe el orden 0, el mismo que el primer mapa de fondo, así que
+    El visor abre el mapa con el primer mapa de fondo. Si la aplicación no usa EPSG:3857 y OpenStreetMap queda el primero, el visor
+    avisa de que no ha podido cargarlo, lo omite y abre el mapa con el siguiente. Si es el único, el mapa se abre sin fondo. Al añadirlo desde la pestaña **Aplicaciones** recibe el orden 0, el mismo que el primer mapa de fondo, así que
     revisa el orden (en esa pestaña o en **Aplicación** → **Mapas de fondo**) y deja primero un mapa de fondo de la aplicación.
 
 ## Paso 4: comprobarlo en el visor

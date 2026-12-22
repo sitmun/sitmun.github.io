@@ -94,10 +94,10 @@ Se puede quitar una capa ya registrada seleccionándola de la lista y pulsando e
 
 La pestaña **Parámetros de configuración** añade parámetros a las peticiones al servicio o al visor. Cada fila tiene un nombre, un tipo, un valor de hasta 4000 caracteres y tres columnas más:
 
-- **Usado por**: **Petición** (el proxy la envía al servidor), **Control del visor** (el visor la recibe y nunca llega al servidor) o **Ambos**. En un servicio sin proxy, el visor recibe también las filas de **Petición**, porque llama él mismo al servidor.
+- **Usado por**: **Petición** (el proxy la envía al servidor), **Control del visor** (el visor la recibe y nunca llega al servidor) o **Ambos**. En un servicio sin proxy, el visor llama él mismo al servidor y recibe también las filas de **Petición**, pero no las añade a la petición GetMap: una fila que tiene que llegar al servidor necesita el proxy.
 - **Quién lo fija**: qué hace el proxy con el valor que envía el cliente para ese parámetro.
     - **Fijado por el administrador**: el proxy envía siempre el valor de la fila.
-    - **Valor por defecto, el cliente puede cambiarlo**: el proxy envía el valor de la fila, salvo que el cliente envíe uno de los permitidos.
+    - **Valor por defecto, el cliente puede cambiarlo**: el proxy envía el valor de la fila si el cliente no envía ninguno, o el del cliente si es uno de los permitidos. Si no lo es, rechaza la petición.
     - **Cliente, dentro de límites**: el valor es del cliente, y el proxy rechaza el que queda fuera de los valores permitidos.
     - **Denegado**: el proxy quita el parámetro de la petición.
     - **Restringido por el administrador**: solo en filas `FILTER`, `ENV` y `VIEWPARAMS`. En `FILTER` (solo WFS), el proxy une el filtro de la fila al del cliente con `And`, o lo envía solo si el cliente no manda ninguno. En `ENV` y `VIEWPARAMS`, envía los pares `clave:valor` de la fila tal cual y añade los del cliente solo para las claves permitidas.
