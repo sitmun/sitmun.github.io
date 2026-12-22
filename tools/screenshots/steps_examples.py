@@ -38,7 +38,7 @@ def link(c: Ctx, path: str, id_: int, relation: str, *targets: str) -> None:
 
 
 def made_before(c: Ctx) -> bool:
-    """Read the ids of the records of an earlier run, and give the user this run's password."""
+    """Read the ids of the records of an earlier run, and give the user and the services this run's passwords."""
     names = {"wms": ("services", "name", "Señales marítimas (WMS)"), "wfs": ("services", "name", "Señales marítimas (WFS)"),
              "role": ("roles", "name", "Mantenimiento de señales marítimas"), "user": ("users", "username", USER["name"]),
              "group": ("cartography-groups", "name", "Señales marítimas"), "tree": ("trees", "name", "Señales marítimas"),
@@ -51,6 +51,8 @@ def made_before(c: Ctx) -> bool:
             return False
         ID[key] = found[0].get("id") or int(found[0]["_links"]["self"]["href"].split("{")[0].rsplit("/", 1)[1])
     api(c, "PATCH", f"users/{ID['user']}", {"password": USER["password"]}, "application/merge-patch+json")
+    for key in ("wms", "wfs"):  # GeoServer may have a new password too
+        api(c, "PATCH", f"services/{ID[key]}", {"password": c.geoserver_password}, "application/merge-patch+json")
     return True
 
 

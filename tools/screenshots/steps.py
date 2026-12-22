@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from lib import CLIENT_IMG, DRAWN, GUIDE_IMG, INSTALL_IMG, Abort, Ctx, serve, shot
+from lib import CLIENT_IMG, DRAWN, GUIDE_IMG, INSTALL_IMG, VIEWPORT, Abort, Ctx, serve, shot
 
 def before_login(c: Ctx) -> None:
     """Runs before the script logs in.
@@ -48,6 +48,13 @@ def before_login(c: Ctx) -> None:
     Ctx(login, c.base, c.password, c.only).save(
         "primera-entrada-login", login.locator("mat-card").first, pad=40, folder=GUIDE_IMG)
     context.close()
+
+
+@shot
+def cuadro_de_mando(c: Ctx) -> None:
+    """The dashboard of a new installation, before other steps add services."""
+    c.admin("dashboard")
+    c.save("primera-entrada-cuadro-mando", folder=GUIDE_IMG)
 
 
 # Example records created through the admin interface.
@@ -669,7 +676,7 @@ def visor_controles(c: Ctx) -> None:
         save_form(c)
 
 
-LEFT_BAR = {"x": 0, "y": 116, "width": 420, "height": 510}
+LEFT_BAR = {"x": 0, "y": 116, "width": 420, "height": 620}
 PALMA = (2.6502, 39.5696)
 BOTTOM_RIGHT = {"x": 1000, "y": 780, "width": 440, "height": 220}
 
@@ -696,7 +703,7 @@ def visor_basicas(c: Ctx) -> None:
     c.map(SDI_APP, SDI_TERRITORY)
     c.center(*PALMA, 20)
 
-    c.mark(p.locator(".tc-ctl-nav").first)
+    c.mark(p.locator(".tc-ctl-nav-home-btn"), p.locator(".tc-ctl-nav-btn-zoomout"), span=True)
     c.save("basicas-navigation-bar", clip=LEFT_BAR)
     c.mark(p.locator(".tc-ctl-fscreen-btn").first)
     c.save("basicas-full-screen", clip=LEFT_BAR)
@@ -1056,14 +1063,24 @@ def tareas_titulo(c: Ctx) -> None:
 @shot
 def guia_primer_proyecto(c: Ctx) -> None:
     p = c.page
-    c.admin("dashboard")
-    c.save("primera-entrada-cuadro-mando", folder=GUIDE_IMG)
-
     c.admin("territory/-1/territoryForm")
     type_in(c, "name", "Ayuntamiento de ejemplo")
     type_in(c, "code", "99999")
     choose(c, "typeId", "Ayuntamiento")
+    p.locator("mat-slide-toggle[formcontrolname=blocked] button").click()
+    for control, value in (("extentMinX", "564669"), ("extentMaxX", "628044"), ("extentMinY", "4405298"),
+                           ("extentMaxY", "4439292"), ("srs", "EPSG:25831")):
+        field = p.locator(f"mat-sidenav-content [formcontrolname={control}]").first
+        field.focus()  # its label covers the field, so a click misses it
+        field.press_sequentially(value)
+    # The extension is at the end of a long form.
+    p.set_viewport_size({**VIEWPORT, "height": 1140})
+    field.blur()
+    p.locator("mat-sidenav-content [formcontrolname=name]").first.scroll_into_view_if_needed()
+    p.locator("mat-sidenav-content").evaluate("e => e.scrollTo(0, 0)")
+    p.wait_for_timeout(600)
     c.save("paso-1-territorio", c.content, folder=GUIDE_IMG)
+    p.set_viewport_size(VIEWPORT)
 
     c.admin("role/-1/roleForm")
     type_in(c, "name", "Visor público")

@@ -138,12 +138,17 @@ class Ctx:
                 HIGHLIGHT,
             )
 
-    def mark(self, *targets: Locator, pad: int = 3) -> None:
+    def mark(self, *targets: Locator, pad: int = 3, span: bool = False) -> None:
         """Highlight with a box drawn over the page, for elements an outline can't
-        show (the viewer's SITNA controls, custom elements, clipped panels)."""
-        for t in targets:
-            box = t.first.bounding_box()
-            assert box, "mark: target not visible"
+        show (the viewer's SITNA controls, custom elements, clipped panels). With
+        `span`, one box covers all the targets."""
+        boxes = [t.first.bounding_box() for t in targets]
+        assert all(boxes), "mark: target not visible"
+        if span:
+            x, y = min(b["x"] for b in boxes), min(b["y"] for b in boxes)
+            boxes = [{"x": x, "y": y, "width": max(b["x"] + b["width"] for b in boxes) - x,
+                      "height": max(b["y"] + b["height"] for b in boxes) - y}]
+        for box in boxes:
             self.page.evaluate(
                 """([b, s, pad]) => {
                   const d = document.createElement('div');

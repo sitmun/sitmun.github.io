@@ -193,7 +193,7 @@ def first_project(s: Stack) -> str:
     assert abs(centre[0] - 591000) < 3000 and abs(centre[1] - 4422500) < 3000, f"the map opens at {centre}"
     assert "Carpeta A" in toc and "Carpeta B" in toc, toc
     assert any("IGNBaseTodo" in url for url in asked) and any("zones" in url for url in asked), f"drawn: {asked[:4]}"
-    for control in ("navbar", "nav-home", "bms", "ovmap"):
+    for control in ("nav", "nav-home-btn", "bms", "ovmap"):
         if not page.locator(f".tc-ctl-{control}").count():
             raise AssertionError(f"no {control} control in the map")
     return f"application {app} on territory {territory} opens at {centre} with its background, tree and layer; {shot}"
