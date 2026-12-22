@@ -92,6 +92,9 @@ alimenta la barra de anuncio (`overrides/main.html`) y `check_ui_labels.py`, que
 6. **Etiquetas nuevas.** Una etiqueta de la interfaz que solo existe en `dev` hace fallar `check_ui_labels.py` hasta
    que se cambia `sitmun_version`. Se deja fallar en el borrador, o se añade a `.github/label-allowlist.txt` con un
    comentario y se quita al cambiar la versión.
-7. **Día de la versión.** Con la etiqueta `v<versión>` ya publicada en `sitmun/sitmun`, se comprueba que
+7. **Validación.** Antes de publicar, se pasan las comprobaciones de [`tools/validation`](tools/validation/README.md) sobre
+   una instalación nueva y otra actualizada desde la versión anterior. Se corrigen los textos que no se cumplen y se
+   informa de los errores de SITMUN.
+8. **Día de la versión.** Con la etiqueta `v<versión>` ya publicada en `sitmun/sitmun`, se comprueba que
    `check_pending_claims.py --release docs` no encuentra marcas, se hace el *commit* que cambia la versión, se marca
    el *pull request* como listo, se espera a que pasen las comprobaciones, se fusiona y se borra la rama.

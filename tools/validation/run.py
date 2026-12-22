@@ -43,6 +43,7 @@ def main() -> int:
     ap.add_argument("--area", nargs="*", default=[])
     ap.add_argument("--id", nargs="*", default=[])
     ap.add_argument("--since", default="")
+    ap.add_argument("--before", action="store_true", help="on the old release: make the data the upgrade checks compare")
     ap.add_argument("--record", nargs=3, metavar=("ID", "STATE", "EVIDENCE"))
     args = ap.parse_args()
 
@@ -68,11 +69,17 @@ def main() -> int:
               and (not args.since or c["since"] == args.since)]
     checks: dict[str, list[str]] = {}
     for c in chosen:
-        if "script" in c["check"]:
+        script = c["check"].get("script", "")
+        # The upgrade checks compare with data made on the old release, which only that stack has.
+        if script and script.startswith("upgrade.") <= (args.stack == "upgrade"):
             checks.setdefault(c["check"]["script"], []).append(c["id"])
 
     from checks.stack import Stack, Unavailable
     with Stack(args.stack, args.results) as stack:
+        if args.before:
+            from checks import upgrade
+            upgrade.before(stack)
+            return 0
         for name, ids in checks.items():
             module, _, function = name.partition(".")
             try:

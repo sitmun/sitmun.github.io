@@ -102,7 +102,7 @@
   quote: '- `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`: servidores externos,'
   hash: fd6e941e9391
   check:
-    script: install.unsafe_hosts
+    manual: "Register an https service with a self-signed certificate; it fails with the variable empty and with another host, and works with its host and with *. install.unsafe_hosts covers how the variable reaches both containers"
 - id: install.own-webserver
   page: usuario/instalacion/instalacion.md
   section: Publicar en un servidor web (desde el código fuente)

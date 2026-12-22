@@ -86,7 +86,7 @@
   quote: Pasan por el proxy los servicios con «Usar proxy SITMUN» y l
   hash: e6891d89ce0a
   check:
-    script: install.no_force_proxy
+    manual: "Open an application with a proxied and a direct layer and a proxied task; the network tab shows /middleware only for the proxied ones. install.no_force_proxy covers the removed variable"
 - id: api.post-and-put-ids
   page: que-es-sitmun/plataforma/arquitectura/api.md
   section: Funcionalidades
