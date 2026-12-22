@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from lib import GUIDE_IMG, INSTALL_IMG, Abort, Ctx, shot
+from lib import CLIENT_IMG, DRAWN, GUIDE_IMG, INSTALL_IMG, Abort, Ctx, serve, shot
 
 def before_login(c: Ctx) -> None:
     """Runs before the script logs in.
@@ -704,14 +704,10 @@ def visor_basicas(c: Ctx) -> None:
     c.save("basicas-3d", clip=LEFT_BAR)
     c.mark(p.locator(".tc-ctl-scl").first)
     c.save("basicas-scale", clip=BOTTOM_RIGHT)
-    # In 1.3.0 the scale covers the scale bar when an app has both controls;
-    # hide the scale to show what an app with only the scale bar displays.
-    p.evaluate("document.querySelector('.tc-ctl-scl').style.visibility = 'hidden'")
     c.mark(p.locator(".tc-ctl-sb").first)
     c.save("basicas-scale-bar", clip=BOTTOM_RIGHT)
-    p.evaluate("document.querySelector('.tc-ctl-scl').style.visibility = ''")
 
-    c.center(2.95, 39.62, 150)
+    c.center(2.95, 39.62, 40)
     p.locator("h1[title='Mapa situación']").click()
     p.wait_for_timeout(8000)
     c.mark(p.locator(".tc-ctl-ovmap").first)
@@ -769,7 +765,13 @@ def visor_capas(c: Ctx) -> None:
     c.mark(p.locator(".tc-right-panel .tc-ctl-tctr-datldr").first)
     c.save("basicas-data-loader", clip={"x": 900, "y": 740, "width": 540, "height": 260})
 
-    # basicas-legend: not retaken; the 1.3.0 legend panel stays empty (sitmun/sitmun#375).
+    p.locator("h1.tc-panel-tab[title='Capas']").click()
+    p.locator("#legend-tab").click()
+    legend = p.locator(".tc-ctl-legend:visible").first
+    legend.locator("img, canvas").first.wait_for()
+    p.wait_for_timeout(1500)
+    c.mark(legend)
+    c.save("basicas-legend", clip={"x": 0, "y": 64, "width": 900, "height": 560})
 
 
 LEFT_PANEL = {"x": 0, "y": 64, "width": 620, "height": 560}
@@ -831,7 +833,6 @@ def visor_herramientas(c: Ctx) -> None:
 
 @shot
 def visor_informacion(c: Ctx) -> None:
-    # basicas-search: not retaken; search finds nothing in 1.3.0 (sitmun/sitmun#352).
     p = c.page
     c.map(SDI_APP, SDI_TERRITORY)
     p.locator("h1.tc-panel-tab[title='Capas']").click()
@@ -871,6 +872,21 @@ def click_monument(c: Ctx) -> None:
     point = c.center(*TORRE_GALMES, 2)
     p.mouse.click(point["x"], point["y"])
     p.wait_for_timeout(8000)
+
+
+@shot
+def visor_buscar(c: Ctx) -> None:
+    """Search a town and show its suggestions over the map."""
+    p = c.page
+    c.map(SDI_APP, SDI_TERRITORY)
+    c.center(*PALMA, 20)
+    box = p.locator(".tc-ctl-search-txt:visible").first
+    box.click()
+    box.press_sequentially("Inca", delay=80)
+    p.locator("li:visible", has_text="Illes Balears").first.wait_for(timeout=30000)
+    p.wait_for_timeout(1500)
+    c.mark(p.locator(".tc-ctl-search-box:visible").first)
+    c.save("basicas-search", clip={"x": 0, "y": 0, "width": 900, "height": 560})
 
 
 MIA_PANEL = ".sitmun-mia-popup-overlay.sitmun-mia-popup-visible"
@@ -975,6 +991,65 @@ def aplicacion_mantenimiento(c: Ctx) -> None:
         set_maintenance(False)
 
 
+@shot
+def aplicacion_cambio_idioma(c: Ctx) -> None:
+    """The question before the language changes on an open map."""
+    p = c.page
+    c.map(SDI_APP, SDI_TERRITORY)
+    c.center(*PALMA, 20)
+    p.locator("button.language-toolbar-button").first.click()
+    p.get_by_role("menuitem", name="Catalán").click()
+    p.get_by_role("dialog").wait_for()
+    p.wait_for_timeout(600)
+    c.save("aplicacion-cambio-idioma", clip={"x": 0, "y": 0, "width": 1440, "height": 720})
+    p.get_by_role("dialog").get_by_role("button").first.click()
+
+
+@shot
+def visor_incrustado(c: Ctx) -> None:
+    """A municipal web page with the map in an iframe."""
+    page = c.page.context.new_page()
+    page.goto(serve(f"""<!doctype html><html lang="es"><meta charset="utf-8">
+      <style>body {{ font: 17px/1.5 Georgia, serif; margin: 0; color: #222 }} header {{ background: #24506b; color: #fff; padding: 18px 60px; font-size: 24px }}
+      main {{ padding: 20px 60px }} iframe {{ border: 1px solid #999 }}</style>
+      <header>Ayuntamiento de ejemplo</header><main><h1>Mapa del municipio</h1><p>Consulte el territorio en el mapa interactivo.</p>
+      <iframe src="{c.base}/viewer/#/embedded-map/{SDI_APP}/{SDI_TERRITORY}/es" width="1000" height="600"></iframe></main></html>"""))
+    frame = next(f for f in page.frames if "/viewer/" in f.url)
+    frame.wait_for_function("() => { const m = window.TC && TC.Map.get(document.querySelector('.tc-map')); return m && m.isLoaded; }", timeout=90000)
+    frame.evaluate(DRAWN)
+    frame.evaluate("""() => { const m = TC.Map.get(document.querySelector('.tc-map'));
+      const v = m.wrap.map.getView(); v.setCenter(TC.Util.reproject([2.95, 39.62], 'EPSG:4326', m.crs)); v.setResolution(100); }""")
+    frame.evaluate(DRAWN)
+    page.wait_for_timeout(1500)
+    outer = Ctx(page, c.base, c.password, c.only)
+    outer.written = c.written
+    outer.save("visor-mapa-incrustado", clip={"x": 0, "y": 0, "width": 1120, "height": 860}, folder=CLIENT_IMG)
+    page.close()
+
+
+@shot
+def territorios(c: Ctx) -> None:
+    p = c.page
+    c.admin(f"territory/{MIA_APP_TERRITORY}/territoryForm")
+    blocked = p.locator("mat-slide-toggle[formcontrolname=blocked]")
+    blocked.scroll_into_view_if_needed()
+    c.highlight(blocked)
+    c.save("territorios-formulario", c.content)
+
+
+@shot
+def tareas_titulo(c: Ctx) -> None:
+    """A locator's name, for the administrator, and its visible title, for the viewer."""
+    p = c.page
+    c.admin("tasksLocator")
+    search(c, LOCATOR)
+    p.locator("mat-sidenav-content [role=row]").get_by_role("link", name=LOCATOR, exact=True).last.click()
+    c.settle()
+    type_in(c, "title", "Patrimonio de la Humanidad")
+    c.highlight(p.locator("mat-form-field:has([formcontrolname=name])"), p.locator("mat-form-field:has([formcontrolname=title])"))
+    c.save("tareas-titulo-visible", p.locator("mat-sidenav-content mat-card").first)
+
+
 # --- Guía "Primer proyecto" ---------------------------------------------------------------
 # Steps that only show existing forms reuse the manual's images; these are the rest.
 
@@ -1012,6 +1087,7 @@ def guia_primer_proyecto(c: Ctx) -> None:
     c.save("paso-7-aplicacion-fondos", c.content, folder=GUIDE_IMG)
 
     c.map(SDI_APP, SDI_TERRITORY)
+    c.center(2.95, 39.62, 60)
     c.save("paso-8-visor", folder=GUIDE_IMG)
 
 

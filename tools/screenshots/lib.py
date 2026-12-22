@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import io
 import re
+import threading
+from collections import Counter
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
@@ -13,11 +16,25 @@ ROOT = Path(__file__).resolve().parents[2]
 MANUAL_IMG = ROOT / "docs/usuario/manual/administrador/img"
 GUIDE_IMG = ROOT / "docs/usuario/guias/primer-proyecto/img"
 INSTALL_IMG = ROOT / "docs/usuario/instalacion/img"
+CLIENT_IMG = ROOT / "docs/que-es-sitmun/plataforma/clientes/img"
 
 VIEWPORT = {"width": 1440, "height": 1000}
 HIGHLIGHT = "3px dashed #e53935"
 
 SHOTS: dict[str, Callable[["Ctx"], None]] = {}
+
+
+# Share of a map one exact colour may fill: little when it is white, the colour of tiles that
+# did not arrive, and more for the sea or a pale base map.
+WHITE_LIMIT, COLOUR_LIMIT = 0.3, 0.9
+
+# Waits until the map has drawn its tiles and images, and gives those that failed.
+DRAWN = """async () => {
+  const map = TC.Map.get(document.querySelector('.tc-map')).wrap.map;
+  const drawn = new Promise(done => { map.once('rendercomplete', done); map.render(); });
+  const late = new Promise((_, fail) => setTimeout(() => fail(new Error('the map is still loading')), 60000));
+  await Promise.race([drawn, late]);
+}"""
 
 
 class Abort(Exception):
@@ -74,11 +91,17 @@ class Ctx:
             timeout=90000,
         )
         self.page.wait_for_load_state("networkidle")
-        self.page.wait_for_timeout(2500)
+        self.drawn()
+
+    def drawn(self) -> None:
+        """Wait until the map has its tiles and layer images."""
+        self.page.wait_for_timeout(1000)
+        self.page.evaluate(DRAWN)
+        self.page.wait_for_timeout(1000)
 
     def center(self, lon: float, lat: float, resolution: float) -> dict:
         """Center the map on a WGS84 point; return its pixel position on the page."""
-        return self.page.evaluate(
+        place = self.page.evaluate(
             """async ([lon, lat, res]) => {
               const m = TC.Map.get(document.querySelector('.tc-map'));
               const c = TC.Util.reproject([lon, lat], 'EPSG:4326', m.crs);
@@ -91,6 +114,8 @@ class Ctx:
             }""",
             [lon, lat, resolution],
         )
+        self.drawn()
+        return place
 
     def settle(self, ms: int = 800) -> None:
         self.page.wait_for_load_state("networkidle")
@@ -162,6 +187,8 @@ class Ctx:
             png = self.page.screenshot(clip=clip, full_page=True)
         else:
             png = target.first.screenshot()
+            clip = target.first.bounding_box()
+        self._refuse_blank_map(name)
         folder.mkdir(parents=True, exist_ok=True)
         out = folder / f"{name}.webp"
         trim_bottom(Image.open(io.BytesIO(png)).convert("RGB")).save(out, "WEBP", quality=85, method=6)
@@ -172,6 +199,47 @@ class Ctx:
             ".forEach(e => e.style.visibility = '')"
         )
         print(f"  wrote {out.relative_to(ROOT)}")
+
+
+    def _refuse_blank_map(self, name: str) -> None:
+        """Fail when one flat colour fills most of the map on the page, measured where nothing covers it."""
+        if not self.page.locator(".tc-map canvas").count():
+            return
+        image = Image.open(io.BytesIO(self.page.screenshot())).convert("RGB")
+        points = self.page.evaluate("""([width, height]) => {
+          const seen = [];
+          for (let i = 2; i < width; i += 5) for (let j = 2; j < height; j += 5) {
+            const e = document.elementFromPoint(i, j);
+            if (e?.closest('.tc-map') && !e.closest('.tc-ctl, .tc-modal, [class*="-panel"]')) seen.push([i, j]);
+          }
+          return seen;
+        }""", [image.width, image.height])
+        if len(points) < 500:  # a dialog covers the map
+            return
+        colours = Counter(image.getpixel((i, j)) for i, j in points)
+        colour, count = colours.most_common(1)[0]
+        share, limit = count / len(points), WHITE_LIMIT if min(colour) > 250 else COLOUR_LIMIT
+        print(f"  {name}: colour {colour} fills {share:.0%} of the map")
+        if share > limit:
+            raise RuntimeError(f"{name}: colour {colour} fills {share:.0%} of the map; the background or the layer is missing")
+
+
+def serve(html: str) -> str:
+    """The address of a page of another origin, to embed the viewer in. The browser does not let a
+    page made with page.route load localhost."""
+    class Page(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(html.encode())
+
+        def log_message(self, *_) -> None:
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Page)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{server.server_port}/"
 
 
 def trim_bottom(img: Image.Image, margin: int = 16) -> Image.Image:

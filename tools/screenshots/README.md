@@ -61,6 +61,10 @@ Put the admin password (8 to 50 characters) in a file outside the repository:
     --password-file ~/sitmun-admin-password
 ```
 
+- `--geoserver URL --geoserver-password-file FILE` also takes the images of styles,
+  field rows, WFS Query and WFS Edit, which no public service can show. They need
+  the GeoServer that `tools/validation/stack.sh` starts, and run on that stack.
+  Without these options, those steps are skipped.
 - `--list` prints the steps in the order they run.
 - `--only STEP ...` runs some steps. Later steps use records created by earlier
   ones, so use it to retake images while working on the script, not on a fresh
@@ -74,8 +78,10 @@ Then check the images (`git diff --stat docs/`), build the site
 (`zensical build --strict`), and stop the showcase
 (`docker compose down -v`).
 
-## Images the script does not take
+## Maps must show data
 
-- `basicas-search` and `basicas-legend`: in 1.3.0 the search finds nothing
-  (sitmun/sitmun#352) and the legend stays empty (sitmun/sitmun#375). Take them
-  again once a release fixes those issues.
+Before each map image the script waits until the tiles and layer images are
+drawn. Then it measures the most common colour of the map and fails the step when
+white fills over 30% of it, or another colour over 90%: the background is missing,
+or the map shows only sea. Look at every map image as well before committing it,
+because the check cannot tell which layer is drawn.
