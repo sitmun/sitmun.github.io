@@ -103,7 +103,7 @@
   claim: Petición reaches the server, Control del visor only the viewer, Ambos both; without proxy the viewer gets
     Petición rows
   quote: '- **Usado por**: **Petición** (el proxy la envía al servidor'
-  hash: 6c1fe0b360fa
+  hash: db466aca5a81
   check:
     script: params.use
 - id: params.rule
@@ -130,7 +130,7 @@
   since: 1.3.1
   claim: 'DEFAULT: the row''s value unless the client sends an allowed one'
   quote: '- **Valor por defecto, el cliente puede cambiarlo**: el prox'
-  hash: 38db36fdc4fd
+  hash: c33e03e60beb
   check:
     script: params.rules
 - id: params.client

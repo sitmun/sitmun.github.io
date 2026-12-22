@@ -1,14 +1,17 @@
 """Claims on the parameter rows of services and layers. The oracle is the request GeoServer received."""
 from __future__ import annotations
 
+import random
 import re
 import time
 from urllib.parse import parse_qsl, urlsplit
 
 from .stack import Stack
 
+# The width marks the requests of this run in the log.
+WIDTH = str(random.randint(200, 1999))
 GETMAP = {"SERVICE": "WMS", "VERSION": "1.3.0", "REQUEST": "GetMap", "LAYERS": "menorca:zones", "STYLES": "", "CRS": "EPSG:25831",
-          "BBOX": "564669,4405298,628044,4439292", "WIDTH": "256", "HEIGHT": "137", "FORMAT": "image/png"}
+          "BBOX": "564669,4405298,628044,4439292", "WIDTH": WIDTH, "HEIGHT": "137", "FORMAT": "image/png"}
 GETFEATURE = {"SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": "menorca:faros", "OUTPUTFORMAT": "application/json"}
 FES = 'xmlns:fes="http://www.opengis.net/fes/2.0"'
 
@@ -22,7 +25,7 @@ def sent(s: Stack, call) -> tuple[object, dict[str, str]]:
     """The proxy's answer, and the parameters of the last request that reached GeoServer because of it."""
     since = time.time()
     answer = call()
-    asked = s.asked(since)
+    asked = s.asked(since, f"WIDTH={WIDTH}")
     return answer, {k.upper(): v for k, v in parse_qsl(urlsplit(asked[-1]["uri"]).query, keep_blank_values=True)} if asked else {}
 
 

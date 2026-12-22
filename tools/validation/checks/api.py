@@ -22,8 +22,9 @@ def delete_translations(s: Stack) -> str:
     language = s.api("GET", "languages").json()["_embedded"]["languages"][0]["_links"]["self"]["href"].rsplit("/", 1)[1]
     service = s.service("Validación traducciones")
     layer = s.create("cartographies", name="Validación traducciones", layers=["menorca:zones"], blocked=False,
+                     queryableFeatureAvailable=False, queryableFeatureEnabled=False,
                      service=s.ref("services", service))
-    style = s.create("cartography-styles", name="border", title="Contorno", cartography=s.ref("cartographies", layer))
+    style = s.create("cartography-styles", name="border", title="Contorno", defaultStyle=False, cartography=s.ref("cartographies", layer))
     for column, element in (("Cartography.name", layer), ("CartographyStyle.title", style)):
         s.create("translations", element=element, column=column, language=s.ref("languages", int(language)), translation="traducido")
     count = f"SELECT count(*) FROM stm_translation WHERE tra_eleid IN ({layer}, {style}) AND tra_name = 'traducido'"

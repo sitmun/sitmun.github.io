@@ -149,7 +149,7 @@ def main() -> None:
         gs.ensure(f"namespaces/{ws}", "namespaces", {"namespace": {"prefix": ws, "uri": uri}})
         gs.ensure(f"workspaces/{ws}/datastores/{ws}", f"workspaces/{ws}/datastores", {"dataStore": {
             "name": ws, "connectionParameters": {"entry": [{"@key": "dbtype", "$": "geopkg"}, {"@key": "namespace", "$": uri},
-                                                           {"@key": "database", "$": f"file:data/{ws}.gpkg"}]}}})
+                                                           {"@key": "database", "$": f"file:{ws}.gpkg"}]}}})
     for name, (title, symbols) in STYLES.items():
         gs.ensure(f"styles/{name}", f"styles?name={name}", sld(name, title, symbols), "application/vnd.ogc.sld+xml")
     for ws, name, kind, fields, rows in TYPES:

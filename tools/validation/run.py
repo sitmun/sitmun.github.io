@@ -43,6 +43,7 @@ def main() -> int:
     ap.add_argument("--area", nargs="*", default=[])
     ap.add_argument("--id", nargs="*", default=[])
     ap.add_argument("--since", default="")
+    ap.add_argument("--check", nargs="*", default=[], help="only checks whose name starts with one of these, such as proxy.")
     ap.add_argument("--before", action="store_true", help="on the old release: make the data the upgrade checks compare")
     ap.add_argument("--record", nargs=3, metavar=("ID", "STATE", "EVIDENCE"))
     args = ap.parse_args()
@@ -71,7 +72,7 @@ def main() -> int:
     for c in chosen:
         script = c["check"].get("script", "")
         # The upgrade checks compare with data made on the old release, which only that stack has.
-        if script and script.startswith("upgrade.") <= (args.stack == "upgrade"):
+        if script and script.startswith(tuple(args.check) or "") and script.startswith("upgrade.") <= (args.stack == "upgrade"):
             checks.setdefault(c["check"]["script"], []).append(c["id"])
 
     from checks.stack import Stack, Unavailable
@@ -95,7 +96,7 @@ def main() -> int:
                     state, evidence = "bug", f"to classify: {failure}"
                 except Exception:
                     state, evidence = "not verified", "the check broke: " + traceback.format_exc(limit=-2)
-            print(f"{state:13} {name}: {evidence.splitlines()[-1][:160]}")
+            print(f"{state:13} {name}: {evidence.strip().splitlines()[-1][:400]}")
             for i in ids:
                 results[i] = entry(state, evidence, name)
             save()

@@ -69,9 +69,21 @@ services:
     environment: {GEOSERVER_PORT: "$((front + 80))"}
     volumes: ["$HERE/geoserver/edge.conf:/etc/nginx/templates/default.conf.template:ro"]
     networks: {default: {aliases: [geoserver.localhost]}}
+    depends_on: [front, geoserver]
 volumes:
   geoserver_data:
 YAML
+}
+
+# Stop before a build that would leave the disk or Docker short. $1: MiB of memory the build needs.
+room() {
+  local disk used total
+  disk=$(df -g / | awk 'NR==2 {print $4}')
+  used=$(docker stats --no-stream --format '{{.MemUsage}}' | awk '{v=$1; if (v ~ /GiB/) s+=v*1024; else if (v ~ /MiB/) s+=v+0} END {print int(s)}')
+  total=$(($(docker info --format '{{.MemTotal}}') / 1048576))
+  echo "free disk ${disk} GB; Docker uses ${used} of ${total} MiB"
+  if [ "$disk" -lt "${SITMUN_MIN_DISK_GB:-30}" ]; then echo "not enough disk" >&2; exit 1; fi
+  if [ $((total - used)) -lt "$1" ]; then echo "not enough Docker memory: the build needs $1 MiB" >&2; exit 1; fi
 }
 
 configure() {
@@ -93,8 +105,9 @@ run() {
   . "$dir.env.sh"
   if [[ $version = val-* ]]; then
     for image in backend proxy front; do
-      docker image inspect "ghcr.io/sitmun/$image:$version" > /dev/null 2>&1 ||
-        (cd "$dir" && lockf -k "$LOCK" docker compose -p "$project" build "$image")
+      docker image inspect "ghcr.io/sitmun/$image:$version" > /dev/null 2>&1 && continue
+      if [ "$image" = front ]; then room 5000; else room 2500; fi
+      (cd "$dir" && lockf -k "$LOCK" docker compose -p "$project" build "$image")
     done
   else
     compose pull -q front backend proxy

@@ -130,7 +130,7 @@ def first_run(s: Stack) -> str:
     assert no_password.status_code == 401, f"admin/admin on a new installation: {no_password.status_code}"
     page = s.page()
     page.goto(f"{s.base}/admin/")
-    page.wait_for_selector("input[type=password]")
+    page.wait_for_selector("input[type=password]", state="attached")
     shot = s.evidence(page, "first-run")
     assert s.admin and requests.get(f"{s.base}/backend/api/setup/status").json()["firstRun"] is False
     again = requests.post(f"{s.base}/backend/api/setup/first-run", json={"language": "es", "password": s.secrets["ADMIN_PASSWORD"]})
@@ -139,13 +139,16 @@ def first_run(s: Stack) -> str:
 
 
 def forwarded_cookie(s: Stack) -> str:
+    """Asked of the backend itself, because front replaces these headers with its own public address."""
     assert s.admin
-    credentials = {"username": "admin", "password": s.secrets["ADMIN_PASSWORD"]}
+    credentials = json.dumps({"username": "admin", "password": s.secrets["ADMIN_PASSWORD"]})
     seen = {}
     for proto in ("https", "http", ""):
-        headers = {"X-Forwarded-Proto": proto, "X-Forwarded-Host": "sitmun.test"} if proto else {}
-        answer = requests.post(f"{s.base}/backend/api/authenticate/admin", json=credentials, headers=headers)
-        assert answer.ok, f"{proto}: {answer.status_code}"
-        seen[proto or "none"] = "secure" in answer.headers.get("Set-Cookie", "").lower()
+        headers = ["-H", f"X-Forwarded-Proto: {proto}"] if proto else []
+        answer = s.docker("exec", "-i", s.container("front"), "curl", "-s", "-D", "-", "-o", "/dev/null", "-H", "Content-Type: application/json",
+                          *headers, "--data-binary", "@-", "http://backend:8080/api/authenticate/admin", stdin=credentials)
+        cookie = [line for line in answer.splitlines() if line.lower().startswith("set-cookie: admin_access_token=")]
+        assert cookie, f"{proto or 'no header'}: {answer[:200]}"
+        seen[proto or "none"] = "; secure" in cookie[0].lower()
     assert seen == {"https": True, "http": False, "none": False}, f"Secure in the session cookie: {seen}"
-    return "the session cookie is Secure only when X-Forwarded-Proto says https"
+    return "the backend marks the session cookie Secure only when X-Forwarded-Proto says https"

@@ -25,7 +25,7 @@
   quote: 2. Se detiene la instalación 1.2.x, porque publica puertos q
   hash: abbdc8a13ec9
   check:
-    manual: "Read the ports in the Compose file of sitmun-application-stack 1.2.x and compare them with install.ports"
+    manual: Read the ports in the Compose file of sitmun-application-stack 1.2.x and compare them with install.ports
 - id: upgrade.env-copy
   page: usuario/instalacion/instalacion.md
   section: Actualizar desde 1.2.x

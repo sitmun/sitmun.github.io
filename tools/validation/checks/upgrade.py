@@ -95,11 +95,18 @@ def layer_styles(s: Stack) -> str:
     listed = s.sql("SELECT g.geo_id, g.geo_name, g.geo_layers, s.sgi_name FROM stm_geoinfo g JOIN stm_sty_gi s ON s.sgi_giid = g.geo_id"
                    " WHERE s.sgi_default = true")
     assert {str(made["layer"]), str(made["gone"])} <= {r[0] for r in listed}, f"the documented query lists {listed}"
-    from .styles import drawn
-    page = s.viewer()
-    seen = {title: drawn(s, page, title)[1] for title in ("Con estilo", "Con estilo retirado")}
+    page, since = s.viewer(), time.time()
+    from .styles import tick
+    seen = set()
+    for title in ("Con estilo", "Con estilo retirado"):
+        tick(page, title)
+    for _ in range(40):
+        page.wait_for_timeout(300)
+        seen = {word for word in ("label", "retirado") for a in s.asked(since, f"STYLES={word}") if "getmap" in a["uri"].lower()}
+        if len(seen) == 2:
+            break
     shot = s.evidence(page, "upgrade-styles")
-    assert seen == {"Con estilo": "label", "Con estilo retirado": "retirado"}, f"STYLES received: {seen}"
+    assert seen == {"label", "retirado"}, f"STYLES received: {seen}"
     return f"the default style is asked for after the upgrade, the removed one too; {shot}"
 
 

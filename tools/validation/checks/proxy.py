@@ -5,7 +5,7 @@ import re
 import time
 import uuid
 
-from .params import GETFEATURE, GETMAP, equals, saved
+from .params import GETFEATURE, GETMAP, WIDTH, equals, saved
 from .stack import NS, Client, Stack
 
 WFS2 = f'service="WFS" version="2.0.0" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:menorca="{NS}"'
@@ -59,12 +59,7 @@ def transaction(s: Stack) -> str:
         "read access": (transact(s, reader, on, layer, action).status_code, REFUSED),
         "the service's address": (transact(s, writer, on, None, action).status_code, REFUSED),
         "switch off": (transact(s, writer, off, closed, action).status_code, REFUSED),
-        "no login": (transact(s, Client(s.base), on, layer, action).status_code if public_token(s) else 401, REFUSED)})
-
-
-def public_token(s: Stack) -> str:
-    answer = Client(s.base).post(f"{s.base}/backend/api/authenticate/proxy")
-    return answer.json().get("proxy_token", "") if answer.ok else ""
+        "no login": (transact(s, Client(s.base), on, layer, action).status_code, REFUSED)})
 
 
 def accept_post(s: Stack) -> str:
@@ -76,7 +71,7 @@ def accept_post(s: Stack) -> str:
         # The public user signs in to nothing; its roles come from the seed, so the layer joins their permission too.
         public_group(s, layer)
         seen[f"{value} signed in"] = (w.ask(signed, "WFS", service, layer, "POST", data=BODY, headers=XML).status_code, REFUSED if value == "OFF" else {200})
-        anonymous = w.ask(Client(s.base), "WFS", service, layer, "POST", token=public_token(s) or "none", data=BODY, headers=XML)
+        anonymous = w.ask(Client(s.base), "WFS", service, layer, "POST", data=BODY, headers=XML)
         seen[f"{value} public"] = (anonymous.status_code, {200} if value == "EVERYONE" else REFUSED)
     capabilities = f'<wfs:GetCapabilities {WFS2}/>'
     seen["GetCapabilities body"] = (w.ask(signed, "WFS", service, layer, "POST", data=capabilities, headers=XML).status_code, REFUSED)
@@ -111,7 +106,7 @@ def form_post(s: Stack) -> str:
         since = time.time()
         answer = w.ask(client, "WMS", service, layer, "POST", data=GETMAP)
         assert answer.ok, f"form: {answer.status_code} {answer.text[:300]}"
-        asked = s.asked(since)[-1]
+        asked = s.asked(since, f"WIDTH={WIDTH}")[-1]
         assert asked["method"] == ("POST" if upstream else "GET"), f"formPostUpstream={upstream}: {asked['method']}"
         assert not upstream or "x-www-form-urlencoded" in asked["type"], asked["type"]
         for method, where in (("GET", "params"), ("POST", "data")):
@@ -152,7 +147,7 @@ def fields(s: Stack) -> str:
     listed = set(re.findall(r'element[^>]*name="(\w+)"', described.text))
     assert {"codi", "nom", "geom"} <= listed and not {"alcada", "secret", "revisat"} & listed, f"DescribeFeatureType: {described.status_code} {listed}"
     wms = s.service("Validación campos WMS")
-    drawn = s.layer(w, "Validación campos WMS", wms, ["menorca:faros"])
+    drawn = s.layer(w, "Validación campos WMS", wms, ["menorca:faros"], "write")
     s.fields(drawn, codi={"show": True})
     info = GETMAP | {"REQUEST": "GetFeatureInfo", "LAYERS": "menorca:faros", "QUERY_LAYERS": "menorca:faros", "BBOX": "568500,4419400,569300,4420200",
                      "WIDTH": "101", "HEIGHT": "101", "I": "50", "J": "50"}
@@ -175,19 +170,17 @@ def fields(s: Stack) -> str:
 
 
 def password_change(s: Stack) -> str:
-    name, old, new = f"val-{uuid.uuid4().hex[:8]}", s.secrets["USER_PASSWORD"], uuid.uuid4().hex
-    user = s.create("users", username=name, password=old, administrator=False, blocked=False)
-    session = Client(s.base, "", name, old)
-    token = session.proxy_token()
-    time.sleep(1.1)
-    s.patch("users", user, password=new)
-    account = session.get(f"{s.base}/backend/api/account").status_code
-    fresh = session.post(f"{s.base}/backend/api/authenticate/proxy").status_code
+    """The recovery flow needs mail, so the date it stores is set in the database."""
+    w = s.world
     service = s.service("Validación contraseña")
-    layer = s.layer(s.world, "Validación contraseña", service, ["menorca:zones"])
-    proxied = s.world.ask(session, "WMS", service, layer, token=token, params=GETMAP).status_code
-    assert Client(s.base, "", name, new), "the new password does not sign in"
-    return codes({"session": (account, {401, 403}), "new proxy token": (fresh, {401, 403}), "old proxy token": (proxied, {401, 403})})
+    layer = s.layer(w, "Validación contraseña", service, ["menorca:zones"], "write")
+    client = w.client("write")
+    token = client.proxy_token()
+    first = w.ask(client, "WMS", service, layer, token=token, params=GETMAP).status_code
+    s.sql(f"UPDATE stm_user SET use_last_password_change = now() WHERE use_user = '{w.users['write']}'")
+    then = w.ask(client, "WMS", service, layer, token=token, params=GETMAP).status_code
+    again = w.ask(w.client("write"), "WMS", service, layer, params=GETMAP).status_code
+    return codes({"token before the change": (first, {200}), "the same token after it": (then, {401}), "after signing in again": (again, {200})})
 
 
 def admin_token(s: Stack) -> str:

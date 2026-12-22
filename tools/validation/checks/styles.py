@@ -14,6 +14,8 @@ def styled(s: Stack, title: str, layers: list[str], styles: dict[str, bool] | No
            proxied: bool = True) -> tuple[int, int]:
     """A layer in the tree, with its Estilos table ({name: default}), its node's style and its STYLES row."""
     service = s.service(title, isProxied=proxied)
+    # Other runs share GeoServer's log: this parameter marks the requests of this layer.
+    saved(s.row("service", service, "TRAZA", f"t{service}t", "WMS"))
     layer = s.layer(s.world, title, service, layers)
     for name, default in (styles or {}).items():
         s.create("cartography-styles", name=name, title=f"Título {name}", description=f"Descripción {name}", defaultStyle=default,
@@ -25,38 +27,35 @@ def styled(s: Stack, title: str, layers: list[str], styles: dict[str, bool] | No
 
 
 def tick(page, title: str) -> None:
-    """Load a tree leaf, opening the folders above it."""
-    page.wait_for_selector("#tc-slot-toc li", state="attached", timeout=90_000)
-    page.evaluate("document.querySelectorAll('.tc-tools-panel').forEach(p => p.classList.remove('tc-collapsed-right'))")
-    leaf = page.locator("#tc-slot-toc li").filter(has_text=title).last
-    for button in page.get_by_role("button", name="Desplegar").or_(page.get_by_role("button", name="Expandir")).all():
-        if leaf.is_visible():
-            break
-        if button.is_visible():
-            button.click()
-    leaf.locator("input.sitmun-lcat-leaf-load").click()
+    """Load a tree leaf. The click goes to its box even inside a closed folder: these checks are not about the tree."""
+    leaf = page.locator("#tc-slot-toc li").filter(has_text=title).last.locator("input.sitmun-lcat-leaf-load")
+    leaf.wait_for(state="attached", timeout=60_000)
+    leaf.evaluate("box => box.click()")
 
 
-def drawn(s: Stack, page, title: str) -> tuple[str, str]:
-    """(STYLES the viewer sent, STYLES GeoServer received) when the leaf is loaded."""
-    page.asked.clear()
+def drawn(s: Stack, page, title: str) -> str:
+    """The STYLES of the first GetMap that asks GeoServer for the leaf when it is loaded."""
+    service = s.sql(f"SELECT max(ser_id) FROM stm_service WHERE ser_name = '{title}'")[0][0]
     since = time.time()
+    page.asked.clear()
     tick(page, title)
-    for _ in range(60):
-        page.wait_for_timeout(500)
-        sent = [parse_qs(urlsplit(u).query, keep_blank_values=True) for _, u, _ in page.asked if "request=getmap" in u.lower() and "styles=" in u.lower()]
-        got = [parse_qs(urlsplit(a["uri"]).query, keep_blank_values=True) for a in s.asked(since) if "getmap" in a["uri"].lower()]
-        if sent and got:
-            upper = [{k.upper(): v[0] for k, v in q.items()} for q in (sent[-1], got[-1])]
-            return upper[0]["STYLES"], upper[1]["STYLES"]
-    raise AssertionError(f"{title}: no GetMap in 30 s (viewer {len(sent)}, GeoServer {len(got)})")
+    for _ in range(100):
+        page.wait_for_timeout(300)
+        # With no proxy the browser calls GeoServer itself and does not send the marker.
+        direct = [url for _, url, _ in page.asked if url.startswith(s.geoserver)]
+        for url in [line["uri"] for line in s.asked(since, f"TRAZA=t{service}t")] + direct:
+            query = {k.upper(): v[0] for k, v in parse_qs(urlsplit(url).query, keep_blank_values=True).items()}
+            if query.get("REQUEST", "").lower() == "getmap":
+                assert "STYLES" in query, f"{title}: GetMap has no STYLES: {url[:300]}"
+                return query["STYLES"]
+    raise AssertionError(f"{title}: GeoServer received no GetMap")
 
 
 def table(s: Stack, cases: dict[str, tuple[dict, str]]) -> str:
     for title, (options, _) in cases.items():
         styled(s, title, **options)
     page = s.viewer()
-    seen = {title: drawn(s, page, title)[1] for title in cases}
+    seen = {title: drawn(s, page, title) for title in cases}
     page.context.close()
     wrong = {t: (seen[t], want) for t, (_, want) in cases.items() if seen[t] != want}
     assert not wrong, f"STYLES received and wanted: {wrong}"
@@ -82,7 +81,15 @@ def row(s: Stack) -> str:
 
 def node(s: Stack) -> str:
     options = dict(layers=["menorca:zones"], styles={"border": False, "label": True})
-    return table(s, {"Nodo gana": (options | {"node": "border"}, "border"), "Nodo sin ese estilo": (options | {"node": "blau"}, "label")})
+    text = table(s, {"Nodo gana": (options | {"node": "border"}, "border")})
+    # The API refuses to save such a node or to delete a style in use, so an old one is made by hand.
+    _, layer = styled(s, "Nodo sin ese estilo", node="border", **options)
+    s.sql(f"DELETE FROM stm_sty_gi WHERE sgi_giid = {layer} AND sgi_name = 'border'")
+    page = s.viewer()
+    got = drawn(s, page, "Nodo sin ese estilo")
+    page.context.close()
+    assert got == "label", f"a node whose style the layer lost: STYLES={got}"
+    return f"{text}; a node whose style the layer lost: STYLES={got}"
 
 
 def composite(s: Stack) -> str:
@@ -102,15 +109,17 @@ def legend(s: Stack) -> str:
     styled(s, "Leyenda marcada", ["menorca:zones"], {"border": False, "label": True})
     styled(s, "Leyenda sin estilo", ["menorca:zones"])
     seen = {}
-    for title, want in (("Leyenda marcada", "label"), ("Leyenda sin estilo", "border")):
+    # GeoServer names the style in a LegendURL only when it is not its own default, here border, which it also lists first.
+    for title, want in (("Leyenda marcada", ["label"]), ("Leyenda sin estilo", [])):
         page = s.viewer()
         drawn(s, page, title)
         item = page.locator("#tc-slot-wlm li.tc-ctl-wlm-elm[data-layer-id]").first
-        item.locator("sitna-toggle.tc-ctl-wlm-cb-info").click()
+        item.locator("sitna-toggle.tc-ctl-wlm-cb-info").evaluate("toggle => toggle.click()")
         swatch = item.locator(".tc-ctl-wlm-legend img").first
         swatch.wait_for(state="attached")
         seen[title] = swatch.get_attribute("data-img") or swatch.get_attribute("src") or ""
-        s.evidence(page, f"legend-{want}")
+        s.evidence(page, f"legend-{title.split()[-1]}")
         page.context.close()
-        assert want in seen[title].lower(), f"{title}: legend {seen[title][:200]}"
+        asked = parse_qs(urlsplit(seen[title]).query)
+        assert asked.get("layer") == ["zones"] and asked.get("style", []) == want, f"{title}: legend {seen[title]}"
     return "WMS legend of the style asked for, and of the first one listed when there is none (WMTS is checked by hand)"
