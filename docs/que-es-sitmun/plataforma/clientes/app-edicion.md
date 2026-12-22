@@ -25,6 +25,10 @@ La app no se publica con la instalación de SITMUN. Se compila desde su carpeta 
 Antes de iniciar sesión se registra la dirección del backend de la instalación (la instancia), por ejemplo
 `https://sitmun.example.org/backend`, y se confirma con «Registrar». Cerrar el diálogo sin registrarla descarta el cambio.
 
+El diálogo se abre con el botón de la rueda dentada, arriba a la derecha:
+
+![A la izquierda, el diálogo con la dirección del backend y el botón «Registrar»; a la derecha, el inicio de sesión con la instancia registrada](img/app-edicion-inicio-sesion.webp){ loading=lazy }
+
 - La dirección debe usar `https://`. La app rechaza una dirección que no es una URL y una `http://`, salvo `localhost`,
   `127.0.0.1` y `10.0.2.2` (el equipo anfitrión visto desde el emulador de Android). Una instancia `http://` guardada
   antes no recibe la contraseña: la pantalla de inicio de sesión muestra el mismo mensaje.
