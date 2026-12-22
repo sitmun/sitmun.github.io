@@ -149,7 +149,7 @@ def fields(s: Stack) -> str:
     wms = s.service("Validación campos WMS")
     drawn = s.layer(w, "Validación campos WMS", wms, ["menorca:faros"], "write")
     s.fields(drawn, codi={"show": True})
-    info = GETMAP | {"REQUEST": "GetFeatureInfo", "LAYERS": "menorca:faros", "QUERY_LAYERS": "menorca:faros", "BBOX": "568500,4419400,569300,4420200",
+    info = GETMAP | {"REQUEST": "GetFeatureInfo", "LAYERS": "menorca:faros", "QUERY_LAYERS": "menorca:faros", "BBOX": "570042,4419092,570842,4419892",
                      "WIDTH": "101", "HEIGHT": "101", "I": "50", "J": "50"}
     json_info = w.ask(writer, "WMS", wms, drawn, params=info | {"INFO_FORMAT": "application/json"})
     found = json_info.json()["features"] if json_info.ok else []

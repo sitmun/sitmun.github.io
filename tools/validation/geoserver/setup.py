@@ -33,14 +33,14 @@ def square(x: float, y: float, side: float) -> str:
 
 
 FAROS: Rows = [(f"{x} {y}", dict(codi=c, nom=n, alcada=h, revisat=d, secret=f"intern-{c}")) for c, n, h, d, x, y in [
-    ("F1", "Far de Punta Nati", 13, "2025-03-10", 571500, 4434300),
-    ("F2", "Far de Ciutadella", 13, "2025-04-22", 569300, 4427400),
-    ("F3", "Far d'Artrutx", 34, "2024-11-05", 568900, 4419800),
-    ("F4", "Far de Cavalleria", 15, "2025-06-18", 591900, 4438000),
-    ("F5", "Far de Favàritx", 28, "2025-09-30", 605300, 4427900),
-    ("F6", "Far de Sant Carles", 13, "2024-02-14", 608700, 4413700)]]
+    ("F1", "Far de Punta Nati", 13, "2025-03-10", 570285, 4433654),
+    ("F2", "Far de Ciutadella", 13, "2025-04-22", 570263, 4427704),
+    ("F3", "Far d'Artrutx", 34, "2024-11-05", 570442, 4419492),
+    ("F4", "Far de Cavalleria", 15, "2025-06-18", 593101, 4438229),
+    ("F5", "Far de Favàritx", 28, "2025-09-30", 608131, 4428193),
+    ("F6", "Far de Sant Carles", 13, "2024-02-14", 611744, 4413590)]]
 ZONES: Rows = [(square(x, y, 9000), dict(codi=c, nom=n, superficie=8100.0)) for c, n, x, y in [
-    ("Z1", "Ponent", 567000, 4419000), ("Z2", "Centre", 584000, 4422000), ("Z3", "Llevant", 599500, 4413000)]]
+    ("Z1", "Ponent", 567000, 4419000), ("Z2", "Centre", 584000, 4422000), ("Z3", "Llevant", 604000, 4413000)]]
 CAMINS: Rows = [("569300 4427400 580000 4425000 591000 4424000 608700 4413700", dict(codi="C1", nom="Camí de ponent a llevant"))]
 MUNICIPIS: Rows = [(square(x, y, 4000), dict(codimuni=c, nommuni=n, nomcomar=k, aream5000=a)) for c, n, k, a, x, y in [
     ("080018", "Abrera", "Baix Llobregat", 19.9, 407000, 4594000),
