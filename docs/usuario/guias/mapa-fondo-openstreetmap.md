@@ -137,7 +137,7 @@ El orden de los mapas de fondo de cada aplicación se cambia en la propia aplica
 | Qué pasa | Qué revisar |
 | --- | --- |
 | OpenStreetMap no aparece en la lista de mapas de fondo | El mapa de fondo está **Activo** y tiene la aplicación (paso 3). La capa está marcada como disponible y tiene el **territorio** (paso 2). El mapa de fondo tiene el **rol** del usuario (paso 3). |
-| El mapa no se abre: «Creando mapa...» y, a los 30 segundos, «Error al inicializar el mapa» | El parámetro `matrixSet` del servicio (paso 1). El campo **Capa o capas del servicio utilizadas** de la capa es `osm`, en minúsculas (paso 2). OpenStreetMap no es el primer mapa de fondo de la aplicación (paso 3). |
+| OpenStreetMap no aparece y el visor avisa «No se ha podido cargar el mapa de fondo … y se ha omitido» | El parámetro `matrixSet` del servicio (paso 1). El campo **Capa o capas del servicio utilizadas** de la capa es `osm`, en minúsculas (paso 2). OpenStreetMap no es el primer mapa de fondo de la aplicación (paso 3). |
 | Aparece con otro nombre | El nombre que se muestra es el de la **capa** (paso 2). |
 | Aparece sin miniatura | La dirección del campo **Imagen** del mapa de fondo (paso 3). |
 | El **Endpoint del servicio** no abre el archivo XML | La dirección del visor. Prueba primero la dirección del visor sola. |

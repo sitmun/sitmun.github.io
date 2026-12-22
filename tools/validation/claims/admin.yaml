@@ -33,7 +33,7 @@
   claim: Copies of application, layer, role, user and territory get their own rows, a layer's only from the tabs
     opened before Guarda; the original keeps its rows
   quote: Al duplicar una aplicación, una capa, un rol, un usuario o u
-  hash: 6a02bf1c1f2c
+  hash: e102d0f19046
   check:
     script: admin.duplicate
 - id: admin.duplicate-service
@@ -116,7 +116,7 @@
   quote: Un control que declara sus opciones tiene la pestaña **Esque
   hash: e4534698a034
   check:
-    script: tasks.options_schema
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: territory.description
   page: usuario/manual/administrador/territorios.md
   section: Territorios

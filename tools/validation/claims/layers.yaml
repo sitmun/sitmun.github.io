@@ -2,10 +2,10 @@
   page: usuario/manual/administrador/capas.md
   section: Capas
   since: 1.3.1
-  claim: The admin warns under the field about names a WMS does not publish and still saves; the viewer warns
-    and draws the others without a proxy, none with it; no warning if the service is down
+  claim: The admin warns under the field about names a WMS does not publish and still saves; the viewer warns and
+    draws the others without a proxy, none with it; no warning if the service is down
   quote: '- **Capa o capas del servicio utilizadas**: nombre de una o'
-  hash: ea88af5f52b8
+  hash: e8c01c5e7eb0
   check:
     script: layers.unknown_name
 - id: layers.field-rows
@@ -25,7 +25,7 @@
   quote: '- **Mostrar**: el visor muestra el campo, con su etiqueta, e'
   hash: b793c44f2b99
   check:
-    script: wfs.fields_in_viewer
+    e2e: e2e/viewer/gfi-field-list.spec.ts e2e/viewer/wfs-query-results.spec.ts
 - id: layers.field-edit
   page: usuario/manual/administrador/capas.md
   section: Capas
@@ -34,7 +34,7 @@
   quote: '- **Editar**: los usuarios con acceso de **Lectura y escritu'
   hash: 7c6649bb29f2
   check:
-    script: wfs.fields_in_viewer
+    e2e: e2e/viewer/layer-field-settings.spec.ts
 - id: layers.field-boxes
   page: usuario/manual/administrador/capas.md
   section: Capas
@@ -211,7 +211,7 @@
   quote: En una capa WMTS, el visor envía en GetTile, como parámetro
   hash: bdaccd7256f0
   check:
-    script: styles.gettile
+    e2e: e2e/viewer/layer-styles.spec.ts
 - id: styles.legend
   page: usuario/manual/administrador/capas.md
   section: Estilos
@@ -241,3 +241,12 @@
   hash: ec8587d80c6c
   check:
     script: styles.composite
+- id: tree.load-from-service
+  page: usuario/manual/administrador/arboles.md
+  section: Estructura del árbol
+  since: 1.3.1
+  claim: Load from service adds nodes for the registered layers of a WMS or WFS service, linked to their layers
+  quote: El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS o WFS
+  hash: 75bec9456f06
+  check:
+    e2e: e2e/admin/forms/tree-load-from-service.spec.ts

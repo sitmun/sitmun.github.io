@@ -1,9 +1,12 @@
 """Claims on the tasks and controls of the viewer."""
 from __future__ import annotations
 
+import json
+
 import claims as checklist
 
 from .stack import Stack
+from .viewer import loaded
 
 
 def declaring_controls(s: Stack) -> str:
@@ -20,3 +23,30 @@ def declaring_controls(s: Stack) -> str:
     missing = {c: names.get(c, "no Spanish name") for c in declared if not any(n in sentence for n in names.get(c, ()))}
     assert declared and not missing, f"not listed on the page: {missing}"
     return f"{len(declared)} controls have a schema and the page lists them all"
+
+
+POINTS = '{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"nom":"a"},"geometry":{"type":"Point","coordinates":[4.05,39.95]}}]}'
+
+
+def drop_file(s: Stack) -> str:
+    """A GeoJSON dropped on the map becomes a work layer only when the task allows it."""
+    task, stored = s.sql("SELECT tas_id, coalesce(tas_params::text, '') FROM stm_task JOIN stm_tsk_ui ON tui_id = tas_tuiid"
+                         " WHERE tui_name = 'sitna.dataLoader' ORDER BY tas_id LIMIT 1")[0]
+    seen = {}
+    try:
+        for allowed in (False, True):
+            s.patch("tasks", task, properties={"parameters": [{"name": "enableDragAndDrop", "type": "boolean", "value": allowed}]})
+            page = s.viewer()
+            loaded(page)
+            data = page.evaluate_handle("""text => { const d = new DataTransfer();
+                d.items.add(new File([text], 'puntos.geojson', {type: 'application/geo+json'})); return d; }""", POINTS)
+            for event in ("dragenter", "dragover", "drop"):
+                page.locator(".tc-map").first.dispatch_event(event, {"dataTransfer": data})
+            page.wait_for_timeout(4000)
+            seen[allowed] = page.evaluate("() => TC.Map.get(document.querySelector('.tc-map')).workLayers.map(l => l.title || l.id)")
+            s.evidence(page, f"drop-file-{allowed}")
+    finally:
+        s.patch("tasks", task, properties=json.loads(stored) if stored else None)
+    new = [title for title in seen[True] if title not in seen[False]]
+    assert any("puntos" in title for title in new) and not any("puntos" in title for title in seen[False]), seen
+    return f"work layers without and with the option: {seen}"

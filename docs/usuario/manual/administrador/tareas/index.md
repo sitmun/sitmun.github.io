@@ -27,14 +27,14 @@ Todas las tareas tienen un **Nombre** y un **Título visible**, y los dos se pue
 
 Si el título visible está vacío, el visor muestra el nombre. En las [plantillas](plantillas.md) este campo se llama **Título**. En las tareas que el visor no muestra, como las consultas, el título visible no tiene efecto.
 
-Estos tipos de tarea también existen en SITMUN 1.3.0 y aparecen en el menú **Tarea** del administrador,
+Estos tipos de tarea también existen y aparecen en el menú **Tarea** del administrador,
 pero su documentación todavía no está escrita. Lo esencial de cada una:
 
 - **Tarea de imagen de mapa**: genera una imagen del mapa para usarla en [plantillas](plantillas.md); el visor no la muestra directamente.
 - **Exportación documental**: genera documentos PDF a partir de [plantillas](plantillas.md). Se configuran el motor, la salida,
   el tamaño y la orientación de la página. No es una tarea hija: se asigna a roles y territorios
   como cualquier tarea. Cuando un usuario tiene acceso a ella, el visor muestra el menú **Exportar** en los resultados de plantillas de las ventanas de [más información avanzada](mas-informacion-avanzada.md).
-- **Tarea de edición**: edición de datos, en base de datos o en servicios WFS. En la versión 1.3.0 solo la usa la aplicación
+- **Tarea de edición**: edición de datos, en base de datos o en servicios WFS. Solo la usa la aplicación
   móvil SITMUN Mobile Editor; el visor web no la muestra.
 - **Tarea de más información**: necesita una capa, una tarea de consulta y la correspondencia entre los parámetros de la
   consulta y los campos de la capa. El resultado aparece dentro de la ventana de información (GetFeatureInfo) de esa capa.

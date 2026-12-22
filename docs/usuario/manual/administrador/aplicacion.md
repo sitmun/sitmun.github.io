@@ -54,7 +54,7 @@ En la misma pestaña se pueden añadir logotipos, por ejemplo el de la instituci
 
 La pestaña **Parámetros** guarda pares de nombre y valor. Cada fila tiene **Nombre**, **Valor** y **Tipo**, con tres tipos posibles: «Parámetro de aplicación móvil», «Parámetro de nomenclátor» y «Plantilla de impresión».
 
-En la versión 1.3.0 SITMUN guarda estos parámetros, pero ningún componente los usa: ni el visor, ni el proxy, ni las aplicaciones móviles. Añadirlos no cambia nada en la aplicación.
+SITMUN guarda estos parámetros, pero ningún componente los usa: ni el visor, ni el proxy, ni las aplicaciones móviles. Añadirlos no cambia nada en la aplicación.
 
 ## Roles
 

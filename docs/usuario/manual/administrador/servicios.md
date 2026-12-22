@@ -111,7 +111,7 @@ El administrador rechaza al guardar una fila que solo el proxy puede aplicar en 
 
 Si el servidor rechaza una fila por una regla, el administrador muestra el motivo, por ejemplo `ENV needs a proxied service`.
 
-En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el mapa de la aplicación no se abre. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
+En un servicio WMTS es necesario el parámetro `matrixSet` (y opcionalmente `format`), ambos de tipo WMTS; sin `matrixSet` el visor omite la capa: si es un mapa de fondo, abre el mapa con los demás y muestra un aviso. Su valor es uno de los `TileMatrixSet` que anuncia el GetCapabilities del servicio (`?SERVICE=WMTS&REQUEST=GetCapabilities`), y el nombre técnico de cada capa es su `ows:Identifier`. La guía [Añadir OpenStreetMap como mapa de fondo][mapa-fondo-openstreetmap] tiene un ejemplo completo.
 
 ## Monitorización y uso
 

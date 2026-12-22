@@ -24,7 +24,7 @@ Estos dos elementos van asociados a:
 - **CRS**: el sistema de referencia en el que se expresan las coordenadas anteriores (por ejemplo, EPSG:4326).
 - **Nivel de Zoom por defecto**: el nivel de zoom con el que se abre el mapa.
 
-El CRS del territorio, si está definido, sustituye al de la aplicación. El formulario de la aplicación no tiene campos de extensión ni de zoom; sin embargo, la relación entre una aplicación y un territorio puede guardar su propia extensión inicial, que sustituye a la del territorio. En la versión 1.3.0 el administrador no muestra ese campo: solo puede venir de los datos cargados en la base de datos.
+El CRS del territorio, si está definido, sustituye al de la aplicación. El formulario de la aplicación no tiene campos de extensión ni de zoom; sin embargo, la relación entre una aplicación y un territorio puede guardar su propia extensión inicial, que sustituye a la del territorio. El administrador no muestra ese campo: solo puede venir de los datos cargados en la base de datos.
 
 Complementariamente, existe la opción de definir también otros parámetros de configuración:
 

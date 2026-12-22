@@ -29,6 +29,9 @@ python claims.py --base origin/main          # what changed and has no claim
 python run.py --id install.first-run --results DIR    # first: it needs a database nobody has set up
 python run.py --stack fresh --results DIR
 ./stack.sh stop fresh
+# in a sitmun checkout at the same commit, for each suite the e2e claims name:
+PLAYWRIGHT_JSON_OUTPUT_NAME=DIR/admin.json pnpm run e2e --reporter=line,json
+python run.py --e2e COMMIT DIR/admin.json DIR/viewer.json --results DIR
 
 ./stack.sh up upgrade v1.3.0
 python run.py --stack upgrade --before --results DIR

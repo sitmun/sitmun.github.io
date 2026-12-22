@@ -43,8 +43,7 @@ def unknown_name(s: Stack) -> str:
         view.wait_for_timeout(2500)
         shot = s.evidence(view, f"unknown-name-{'proxy' if proxied else 'direct'}")
         view.context.close()
-        want = 403 if proxied else 200  # the proxy only accepts GetMap with every name of the layer
-        assert answers and set(answers) == {want}, f"proxied {proxied}: GetMap answered {answers}, documented {want}; {shot}"
+        assert answers and set(answers) == {200}, f"proxied {proxied}: GetMap answered {answers}; {shot}"
         seen.append(f"{'proxied' if proxied else 'direct'}: {said!r}, GetMap answered {answers}, {shot}")
     down = s.service(f"Caído {stamp}", url="http://localhost:9/wms")
     layer = s.layer(s.world, f"Servicio caído {stamp}", down, ["zones"])

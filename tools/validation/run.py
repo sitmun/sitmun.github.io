@@ -8,7 +8,13 @@ false, Unavailable means it could not be tried. Several claims can share one
 check, which then runs once.
 
 Results are kept in DIR/results.yaml. A claim that nothing ran for stays
-"not verified". Results of manual and e2e claims are recorded by hand:
+"not verified". The e2e claims name specs of the sitmun repository. Their results
+come from the JSON reports of its Playwright suites; a claim is verified when
+every test of its specs passed:
+
+    run.py --e2e COMMIT REPORT.json ... --results DIR
+
+Results of manual claims are recorded by hand:
 
     run.py --record ID verified "what was seen" --results DIR
 """
@@ -17,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import importlib
+import json
 import sys
 import traceback
 from pathlib import Path
@@ -36,6 +43,26 @@ def entry(state: str, evidence: str, how: str) -> dict:
             "when": datetime.datetime.now().isoformat(timespec="seconds")}
 
 
+def spec_results(reports: list[str]) -> dict[str, list[tuple[str, str]]]:
+    """The title and status of each test, by spec path from the repository root."""
+    out: dict[str, list[tuple[str, str]]] = {}
+
+    def walk(suite: dict, folder: str) -> None:
+        for spec in suite.get("specs", []):
+            for test in spec["tests"]:
+                out.setdefault(f"{folder}/{spec['file']}", []).append((spec["title"], test["status"]))
+        for child in suite.get("suites", []):
+            walk(child, folder)
+
+    for report in reports:
+        data = json.loads(Path(report).read_text())
+        root = Path(data["config"]["rootDir"])
+        folder = str(root)[str(root).rindex("/e2e") + 1:]
+        for suite in data["suites"]:
+            walk(suite, folder)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", required=True, type=Path)
@@ -46,6 +73,7 @@ def main() -> int:
     ap.add_argument("--check", nargs="*", default=[], help="only checks whose name starts with one of these, such as proxy.")
     ap.add_argument("--before", action="store_true", help="on the old release: make the data the upgrade checks compare")
     ap.add_argument("--record", nargs=3, metavar=("ID", "STATE", "EVIDENCE"))
+    ap.add_argument("--e2e", nargs="+", metavar=("COMMIT", "REPORT"), help="read the reports of the sitmun suites run on this commit")
     args = ap.parse_args()
 
     args.results.mkdir(parents=True, exist_ok=True)
@@ -63,6 +91,25 @@ def main() -> int:
         if claim not in results or state not in STATES:
             sys.exit(f"unknown claim, or a state that is not one of {STATES}")
         results[claim] = entry(state, evidence, "by hand")
+        save()
+        return 0
+
+    if args.e2e:
+        commit, *reports = args.e2e
+        tests = spec_results(reports)
+        for _, c in every:
+            specs = [word for word in c["check"].get("e2e", "").split() if word.endswith(".spec.ts")]
+            if not specs:
+                continue
+            ran = {spec: tests.get(spec, []) for spec in specs}
+            absent = [spec for spec, found in ran.items() if not any(status == "expected" for _, status in found)]
+            bad = [f"{spec}: {title} ({status})" for spec, found in ran.items() for title, status in found
+                   if status not in ("expected", "skipped")]
+            passed = sum(status == "expected" for found in ran.values() for _, status in found)
+            state = "bug" if bad else "not verified" if absent else "verified"
+            said = f"to classify: {bad}" if bad else f"no passing test in {absent}" if absent else f"{passed} tests of {' '.join(specs)} pass"
+            results[c["id"]] = entry(state, f"{said}, on {commit}", "e2e")
+            print(f"{state:13} {c['id']}: {said[:300]}")
         save()
         return 0
 

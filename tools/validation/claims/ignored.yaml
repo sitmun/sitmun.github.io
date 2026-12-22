@@ -55,3 +55,36 @@
 - page: usuario/manual/administrador/tareas/basicas/navegacion.md
   quote: 'La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:'
   why: title, table header or lead-in; the claims on what follows cover it
+- page: que-es-sitmun/plataforma/arquitectura/diseno.md
+  quote: 'Los campos `exp` y `vary` de la respuesta no los usa el proxy:'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/arquitectura/index.md
+  quote: '```plantuml alt="Diagrama de secuencia del acceso a un WMS privado'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/hoja-de-ruta/index.md
+  quote: Todas las funcionalidades de esta tabla están disponibles
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/aplicacion.md
+  quote: SITMUN guarda estos parámetros, pero ningún componente
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/sistema.md
+  quote: '- `srs.default.identifier`, `srs.default.x`'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '!!! warning "Desactivada en el visor"'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: El visor desactiva este control en su configuración
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/index.md
+  quote: Estos tipos de tarea también existen y aparecen
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/index.md
+  quote: '- **Tarea de edición**: edición de datos'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/territorios.md
+  quote: El CRS del territorio, si está definido, sustituye
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/hoja-de-ruta/index.md
+  quote: '| **Edición gráfica y alfanumérica**'
+  why: The WFS Edit claims check that the viewer edits

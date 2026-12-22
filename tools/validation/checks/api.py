@@ -1,7 +1,7 @@
 """Claims on the administration API."""
 from __future__ import annotations
 
-from .stack import Stack
+from .stack import MENORCA, Stack
 
 
 def ids(s: Stack) -> str:
@@ -33,3 +33,26 @@ def delete_translations(s: Stack) -> str:
     left = s.sql(count)
     assert left == [["0"]], f"{left[0][0]} translations left after deleting the layer"
     return "deleting a layer deleted its translation and its style's"
+
+
+def proxy_parameter(s: Stack) -> str:
+    """The `proxy` system parameter replaces the public proxy address of the layers' services, and not that of tasks."""
+    service = s.service("Dirección del proxy")
+    s.layer(s.world, "Dirección del proxy", service, ["zones"])
+    reader, other = s.world.client("read"), "https://proxy.example.org/middleware"
+
+    def addresses() -> tuple[set[str], set[str]]:
+        profile = reader.get(f"{s.base}/backend/api/config/client/profile/{s.world.app}/{MENORCA}").json()
+        host = lambda url: url.split("/proxy/")[0]
+        return ({host(x["url"]) for x in profile["services"] if "/proxy/" in (x.get("url") or "")},
+                {host(x["url"]) for x in profile["tasks"] if "/proxy/" in (x.get("url") or "")})
+
+    before = addresses()
+    row = s.create("configuration-parameters", name="proxy", value=other)
+    try:
+        after = addresses()
+    finally:
+        s.api("DELETE", f"configuration-parameters/{row}")
+    assert before[0] == {f"{s.base}/middleware"} and after[0] == {other}, f"services before {before[0]}, after {after[0]}"
+    assert after[1] == before[1], f"tasks before {before[1]}, after {after[1]}"
+    return f"services {before[0]} -> {after[0]}; tasks {before[1]} stay"

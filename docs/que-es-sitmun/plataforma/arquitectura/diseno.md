@@ -271,7 +271,7 @@ El campo `parameters` contiene todos los parámetros que el proxy envía al serv
 fijos que añada el backend (por ejemplo, un filtro por territorio). En este ejemplo no hay parámetros fijos, así que
 coincide con los de la petición.
 
-Los campos `exp` y `vary` de la respuesta no los usa el proxy de la versión 1.3.0: pide la configuración al backend en cada petición.
+Los campos `exp` y `vary` de la respuesta no los usa el proxy: pide la configuración al backend en cada petición.
 
 Es decir:
 

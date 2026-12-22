@@ -6,7 +6,7 @@
   quote: '- **Arrastrar y soltar archivos**: los usuarios pueden solta'
   hash: c4ba526e9e61
   check:
-    script: tasks.data_loader
+    script: tasks.drop_file
 - id: dataloader.suggestions
   page: usuario/manual/administrador/tareas/basicas/capas.md
   section: Cargador de datos (Data Loader)
@@ -15,7 +15,7 @@
   quote: '- **Servicios WMS sugeridos**: una fila por sugerencia, con'
   hash: af00dde23703
   check:
-    script: tasks.data_loader
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/data-loader-suggestions.spec.ts
 - id: dataloader.left-out
   page: usuario/manual/administrador/tareas/basicas/capas.md
   section: Cargador de datos (Data Loader)
@@ -24,7 +24,7 @@
   quote: 'El visor no recibe un servicio con proxy ni uno bloqueado: e'
   hash: 24e536e3b72d
   check:
-    script: tasks.data_loader
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/data-loader-suggestions.spec.ts
 - id: legend.panel
   page: usuario/manual/administrador/tareas/basicas/capas.md
   section: Leyenda (Legend)
@@ -42,7 +42,7 @@
   quote: '*Captura de una versión anterior de SITMUN.*'
   hash: e0c4c7ed9f72
   check:
-    script: docs.old_images
+    manual: Compare the legend picture with the viewer
 - id: draw.elevation
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Dibujar, Medir y Modificar (Draw, Measure and Modify)
@@ -51,7 +51,7 @@
   quote: 'La pestaña de opciones de la tarea tiene **Elevación**: **Va'
   hash: ac67012bef8c
   check:
-    script: tasks.elevation
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/elevation-services.spec.ts
 - id: measure.elevation
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Medir (Measure)
@@ -60,7 +60,7 @@
   quote: La pestaña de opciones de la tarea tiene **Elevación**, como
   hash: fea72843d9f2
   check:
-    script: tasks.elevation
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: print.div
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Imprimir mapa (Print Map)
@@ -69,7 +69,7 @@
   quote: '- **Id del elemento**: id del elemento de la página donde SI'
   hash: 3bcf3171c1c9
   check:
-    script: tasks.print_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: print.logo
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Imprimir mapa (Print Map)
@@ -78,7 +78,7 @@
   quote: '- **Logotipo**: la imagen impresa en la hoja: **Por defecto'
   hash: 47e830fbbedc
   check:
-    script: tasks.print_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/task-ui-schema-profile.spec.ts
 - id: print.legend-page
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Imprimir mapa (Print Map)
@@ -98,7 +98,7 @@
   quote: Permite visualizar la función de búsqueda general en el mapa
   hash: fd2aeab92eaf
   check:
-    script: tasks.search
+    e2e: e2e/viewer/search-ign.spec.ts
 - id: search.texts
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -107,7 +107,7 @@
   quote: '- **Texto de ejemplo**, **Instrucciones** y **Mínimo de cara'
   hash: beed3d406516
   check:
-    script: tasks.search
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: search.coordinates
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -116,7 +116,7 @@
   quote: '- **Buscar coordenadas**: unas coordenadas escritas llevan e'
   hash: 5efb8b1dbfca
   check:
-    script: tasks.search
+    e2e: e2e/viewer/search-ign.spec.ts
 - id: search.cartociudad
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -125,7 +125,7 @@
   quote: '- **Buscar en España con IGN CartoCiudad**: municipios, núcl'
   hash: 7da43ece1fb7
   check:
-    script: tasks.search
+    e2e: e2e/viewer/search-ign.spec.ts
 - id: search.types-table
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -134,7 +134,7 @@
   quote: '- **Tipos de búsqueda**: una tabla con un estado por tipo, *'
   hash: ec3829db2c09
   check:
-    script: tasks.search_types
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/admin/forms/search-types-editor.spec.ts
 - id: search.defaults
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -143,7 +143,7 @@
   quote: Una tarea sin tipos de búsqueda guardados busca coordenadas
   hash: 16b6cfded439
   check:
-    script: tasks.search
+    e2e: e2e/viewer/search-ign.spec.ts
 - id: search.dialog
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -152,7 +152,7 @@
   quote: '**Sí** abre un diálogo para elegir una **Capa WFS**, es deci'
   hash: edf1159dfb5d
   check:
-    script: tasks.search_types
+    e2e: e2e/admin/forms/search-types-editor.spec.ts e2e/viewer/search-ign-inspire.spec.ts e2e/viewer/search-layer.spec.ts
 - id: search.proxied-layer
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -171,15 +171,6 @@
   hash: 7340f3563071
   check:
     e2e: e2e/viewer/search-layer.spec.ts
-- id: search.check-column
-  page: usuario/manual/administrador/tareas/basicas/herramientas.md
-  section: Buscar (Search)
-  since: 1.3.1
-  claim: Comprobación says sent or left out with the reason, in the table and the dialog
-  quote: '- La columna **Comprobación** de la tabla dice si el tipo ll'
-  hash: 3b574f60263f
-  check:
-    script: tasks.search_types
 - id: search.old-name
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -188,7 +179,7 @@
   quote: '- Un tipo guardado con su nombre de la 1.2, como `placename`'
   hash: 240124d6b6ba
   check:
-    script: tasks.search_types
+    e2e: e2e/admin/forms/search-types-editor.spec.ts
 - id: search.check-states
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -197,7 +188,7 @@
   quote: La columna **Comprobación** de la tabla dice si el visor rec
   hash: 6124360dae79
   check:
-    script: tasks.search_types
+    e2e: e2e/admin/forms/search-types-editor.spec.ts
 - id: search.refused-message
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Buscar (Search)
@@ -224,7 +215,7 @@
   quote: Permite consultar por atributos una capa WFS cargada en el m
   hash: dd483631483b
   check:
-    script: wfs.query
+    e2e: e2e/viewer/wfs-query-results.spec.ts
 - id: wfsquery.control
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Consulta WFS (WFS Query)
@@ -233,7 +224,7 @@
   quote: '- Control API SITNA: `sitna.WFSQuery`'
   hash: 83eaebe93c1d
   check:
-    script: wfs.query
+    e2e: e2e/viewer/wfs-query-results.spec.ts
 - id: wfsquery.elevation
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Consulta WFS (WFS Query)
@@ -242,7 +233,7 @@
   quote: La pestaña de opciones de la tarea tiene **Elevación en desc
   hash: 20bab969f656
   check:
-    script: wfs.query
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/wfs-query-results.spec.ts
 - id: wfsquery.fields
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Consulta WFS (WFS Query)
@@ -251,7 +242,7 @@
   quote: Si la capa tiene filas en la pestaña [Información de la feature][admin-capas], l
   hash: 93bda7dc4c7f
   check:
-    script: wfs.query
+    e2e: e2e/viewer/wfs-query-results.spec.ts
 - id: wfsedit.what
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Edición WFS (WFSEdit)
@@ -260,7 +251,7 @@
   quote: Permite añadir, modificar y borrar entidades de una capa WFS
   hash: d7254ef822f9
   check:
-    script: wfs.edit
+    e2e: e2e/viewer/wfs-edit-write-access.spec.ts e2e/viewer/layer-field-settings.spec.ts
 - id: wfsedit.layers
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Edición WFS (WFSEdit)
@@ -269,7 +260,7 @@
   quote: La tarea no elige capa. La lista de capas de la herramienta
   hash: d19beffb871e
   check:
-    script: wfs.edit
+    e2e: e2e/viewer/wfs-edit-write-access.spec.ts
 - id: wfsedit.form
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Edición WFS (WFSEdit)
@@ -279,7 +270,7 @@
   quote: Al dibujar una entidad se abre su formulario de atributos. S
   hash: a92845313a63
   check:
-    script: wfs.edit
+    e2e: e2e/viewer/wfs-edit-write-access.spec.ts e2e/viewer/layer-field-settings.spec.ts
 - id: wfsedit.options
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Edición WFS (WFSEdit)
@@ -288,7 +279,7 @@
   quote: En la tarea se pueden configurar **Elevación en descargas**
   hash: 20ac1bc6d6c9
   check:
-    script: tasks.wfsedit_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: wfsedit.new-vs-existing
   page: usuario/manual/administrador/tareas/basicas/herramientas.md
   section: Edición WFS (WFSEdit)
@@ -298,7 +289,7 @@
   quote: En una entidad nueva, el formulario no muestra los campos de
   hash: 899cb1201519
   check:
-    script: wfs.edit
+    e2e: e2e/viewer/wfs-edit-write-access.spec.ts e2e/viewer/layer-field-settings.spec.ts
 - id: tasks.need-parameters
   page: usuario/manual/administrador/tareas/basicas/index.md
   section: Tareas básicas
@@ -307,7 +298,7 @@
   quote: La mayoría de las tareas básicas no necesitan nada más. Algu
   hash: 47f01f143d8a
   check:
-    script: tasks.street_view
+    e2e: e2e/viewer/street-view-key.spec.ts
 - id: tasks.options-tab
   page: usuario/manual/administrador/tareas/basicas/index.md
   section: Parámetros
@@ -317,7 +308,7 @@
   quote: Si el control de la tarea declara sus opciones, una pestaña
   hash: 5afb3c7c1218
   check:
-    script: tasks.options_tab
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: tasks.declaring-controls
   page: usuario/manual/administrador/tareas/basicas/index.md
   section: Parámetros
@@ -335,7 +326,7 @@
   quote: La pestaña de opciones de la tarea (ver [Parámetros][admin-b
   hash: 01a08dc70377
   check:
-    script: tasks.feature_info_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: featureinfo.node
   page: usuario/manual/administrador/tareas/basicas/informacion.md
   section: Información de entidad (Feature Info)
@@ -355,7 +346,7 @@
   quote: La pestaña de opciones de la tarea tiene las mismas opciones
   hash: d0b44205c937
   check:
-    script: tasks.feature_info_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: threed.base-layer
   page: usuario/manual/administrador/tareas/basicas/navegacion.md
   section: Vista 3D (3D View)
@@ -364,7 +355,7 @@
   quote: '- **Capa del mapa base 3D**: una capa WMS o WMTS registrada'
   hash: b81d35cc810a
   check:
-    script: tasks.threed_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/threed-view.spec.ts
 - id: threed.terrain
   page: usuario/manual/administrador/tareas/basicas/navegacion.md
   section: Vista 3D (3D View)
@@ -400,7 +391,7 @@
   quote: Los terrenos alternativos y las escenas se reordenan arrastr
   hash: 048a36735a16
   check:
-    script: tasks.threed_options
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts
 - id: navbar.history
   page: usuario/manual/administrador/tareas/basicas/navegacion.md
   section: Barra de navegación (Navigation Bar)
@@ -418,7 +409,7 @@
   quote: La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene **Capa del map
   hash: ae8f0e52ab64
   check:
-    script: tasks.overview
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/overview-map-layer.spec.ts
 - id: scalebar.stacked
   page: usuario/manual/administrador/tareas/basicas/navegacion.md
   section: Barra de escala (Scale Bar)
@@ -438,7 +429,7 @@
   quote: Es necesario disponer de una clave (*key*) de Google Maps pa
   hash: b52b57346fb4
   check:
-    script: tasks.street_view
+    e2e: e2e/admin/forms/task-basic-ui-schema.spec.ts e2e/viewer/street-view-key.spec.ts
 - id: title.fields
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -447,7 +438,7 @@
   quote: Todas las tareas tienen un **Nombre** y un **Título visible*
   hash: 6e8a6033593a
   check:
-    script: tasks.title
+    e2e: e2e/admin/forms/task-title.spec.ts
 - id: title.locator
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -456,7 +447,7 @@
   quote: '- en el desplegable del [localizador](localizador.md);'
   hash: cb850ba04ae0
   check:
-    script: tasks.title
+    e2e: e2e/viewer/task-title.spec.ts
 - id: title.more-info
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -465,7 +456,7 @@
   quote: '- en la fila y el enlace de una tarea de más información, de'
   hash: 3ed330566941
   check:
-    script: tasks.title
+    manual: Click a layer with a titled more-info task in the viewer; its row and link show the title
 - id: title.mia-tabs
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -474,7 +465,7 @@
   quote: '- en las pestañas de [más información avanzada](mas-informac'
   hash: b97bdae967af
   check:
-    script: tasks.title
+    manual: Click an element with two titled MIA tasks; the tabs show the titles
 - id: title.export
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -483,7 +474,7 @@
   quote: '- en las opciones del menú **Exportar** de una exportación d'
   hash: 9d649da23fbd
   check:
-    script: tasks.title
+    manual: Open Exportar of a MIA whose export task has a title
 - id: title.empty
   page: usuario/manual/administrador/tareas/index.md
   section: Nombre y título visible
@@ -492,7 +483,7 @@
   quote: Si el título visible está vacío, el visor muestra el nombre.
   hash: 852bbcce6885
   check:
-    script: tasks.title
+    manual: Clear the title of a locator; the viewer shows its name
 - id: locator.general
   page: usuario/manual/administrador/tareas/localizador.md
   section: Tarea de localizador
@@ -501,7 +492,7 @@
   quote: Para crear un nuevo localizador, en primer lugar se deben de
   hash: da10b2712e48
   check:
-    script: tasks.title
+    manual: Open a new locator form
 - id: locator.keys
   page: usuario/manual/administrador/tareas/localizador.md
   section: Tarea de localizador
@@ -510,7 +501,7 @@
   quote: La lista **Claves que envía el visor** muestra los parámetro
   hash: 4c00d6020d88
   check:
-    script: tasks.locator_keys
+    e2e: e2e/admin/forms/locator-request-keys.spec.ts e2e/viewer/locator-api-search.spec.ts
 - id: mia.general
   page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
   section: 'Paso 1: información general'
@@ -519,7 +510,7 @@
   quote: El primer paso es la configuración general de la tarea MIA.
   hash: 96f52ae5cf01
   check:
-    script: tasks.title
+    manual: Click an element with two titled MIA tasks
 - id: mia.click-coordinates
   page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
   section: 'Paso 3: vincular la fuente de información al MIA'
@@ -528,7 +519,7 @@
   quote: 'En **Campo** también se puede poner `clickX` o `clickY`: la'
   hash: b258e0372eaa
   check:
-    script: tasks.mia_coordinates
+    e2e: e2e/viewer/mia-sql-coordinates.spec.ts
 - id: mia.mapping
   page: usuario/manual/administrador/tareas/mas-informacion-avanzada.md
   section: 'Paso 3: vincular la fuente de información al MIA'
@@ -537,4 +528,4 @@
   quote: 3. Ahora es necesario asociar el parámetro que se acaba de c
   hash: 10dcf70d804d
   check:
-    script: tasks.mia_coordinates
+    e2e: e2e/admin/forms/mia-form.spec.ts

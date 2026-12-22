@@ -630,8 +630,8 @@ end note
     que añade el backend (aquí, COD_INE). LAYERS repite las capas
     pedidas; el backend no lo reescribe.
     "exp" y "vary" forman parte de la respuesta, pero el proxy
-    de la versión 1.3.0 no los usa: no guarda la configuración
-    y la pide al backend en cada petición.
+    no los usa: no guarda la configuración y la pide al backend
+    en cada petición.
 
   end note
 

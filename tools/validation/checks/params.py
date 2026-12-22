@@ -148,3 +148,25 @@ def need_proxy(s: Stack) -> str:
     saved(s.row("service", proxied, "ENV", "a:1", "WMS"))
     refused(s.api("PATCH", f"services/{proxied}", json={"isProxied": False}))
     return f"{', '.join(keys)}, FILTER and #{{…}} refused with the documented reason; the proxy cannot be turned off (the text on screen is checked by hand)"
+
+
+def rows_in_admin(s: Stack) -> str:
+    """The table of a service's rows, a row with no use and no rule, and the length of a value."""
+    from .admin import columns, signed_in, text
+    service = s.service("Filas en el formulario")
+    for name in ("FORMAT", "STYLES"):
+        saved(s.row("service", service, name, "x", "WMS"))
+    s.sql(f"UPDATE stm_par_ser SET pse_use = NULL, pse_rule = NULL WHERE pse_serid = {service} AND pse_name = 'FORMAT'")
+    lengths = [s.row("service", service, name, "x" * size, "WMS").status_code for name, size in (("A", 4000), ("B", 4001))]
+    page, ctx = signed_in(s)
+    ctx.admin(f"service/{service}/serviceForm")
+    ctx.tab("Parámetros de configuración")
+    rows = {name: text(page.locator(".ag-center-cols-container .ag-row:visible", has=page.get_by_text(name, exact=True)).first)
+            for name in ("FORMAT", "STYLES")}
+    shot = s.evidence(page, "parameter-rows")
+    assert lengths[0] == 201 and lengths[1] in (400, 422), f"4000 and 4001 characters: {lengths}"
+    assert "Inactivo" in rows["FORMAT"] and "Inactivo" not in rows["STYLES"], rows
+    assert "⚠" in rows["STYLES"] or "warning" in rows["STYLES"], rows
+    asked = s.world.client("read").get(f"{s.base}/backend/api/config/client/profile/{s.world.app}/3")
+    assert asked.ok
+    return f"{columns(page)}; {rows}; {shot}"

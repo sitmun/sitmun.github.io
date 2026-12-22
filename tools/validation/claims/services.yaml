@@ -95,7 +95,7 @@
   quote: La pestaña **Parámetros de configuración** añade parámetros
   hash: b0184236e753
   check:
-    script: params.rows_in_admin
+    e2e: e2e/admin/forms/service-parameter-rules.spec.ts
 - id: params.use
   page: usuario/manual/administrador/servicios.md
   section: Parámetros de configuración
@@ -214,6 +214,6 @@
   claim: matrixSet and format of type WMTS are needed; what happens without matrixSet; its value comes from the
     capabilities
   quote: En un servicio WMTS es necesario el parámetro `matrixSet` (y
-  hash: 28f433c50518
+  hash: 4a208781a9bb
   check:
     script: viewer.broken_background

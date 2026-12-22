@@ -66,7 +66,7 @@ def duplicate(s: Stack) -> str:
     elements = [
         ("service", f"Dup servicio {stamp}", service, "stm_service", "ser_id", "ser_name", [("stm_par_ser", "pse_serid", 1), ("stm_geoinfo", "geo_serid", 0)]),
         ("layers", f"Dup capa {stamp}", layer, "stm_geoinfo", "geo_id", "geo_name",
-         [("stm_par_gi", "pgi_giid", 1), ("stm_sty_gi", "sgi_giid", 1), ("stm_avail_gi", "agi_giid", 1)]),
+         [("stm_par_gi", "pgi_giid", 1), ("stm_sty_gi", "sgi_giid", 1), ("stm_avail_gi", "agi_giid", 1), ("stm_ggi_gi", "ggg_giid", 1)]),
         ("role", f"Dup rol {stamp}", role, "stm_role", "rol_id", "rol_name", [("stm_usr_conf", "uco_roleid", 1), ("stm_rol_tsk", "rts_roleid", 1), ("stm_app_rol", "aro_roleid", 1)]),
         ("user", f"dup-{stamp}", user, "stm_user", "use_id", "use_user", [("stm_usr_conf", "uco_userid", 1)]),
         ("application", f"Dup aplicación {stamp}", app, "stm_app", "app_id", "app_name", [("stm_par_app", "pap_appid", 1), ("stm_app_rol", "aro_appid", 1)]),
@@ -85,10 +85,6 @@ def duplicate(s: Stack) -> str:
             icon(page, "content_copy").click()
             page.wait_for_url(re.compile(rf"/-1/.*/{id_}$"))
             ctx.settle()
-            if route == "layers":  # only the rows of the opened tabs are copied, as the page says
-                for tab in ("Territorios", "Información de la feature", "Estilos"):
-                    ctx.tab(tab)
-                    page.locator(".mat-mdc-tab-body-active .ag-center-cols-container .ag-row").first.wait_for()
             assert not s.sql(f"SELECT 1 FROM {table} WHERE {label} LIKE '%{name}' AND {key} <> {id_}"), "the copy exists before Guarda"
             if route == "user":
                 page.locator("[formcontrolname=newPassword]").first.fill(w.password)
