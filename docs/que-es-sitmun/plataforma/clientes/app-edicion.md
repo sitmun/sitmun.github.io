@@ -36,6 +36,20 @@ Antes de iniciar sesión se registra la dirección del backend de la instalació
 - En la pantalla de inicio de sesión, el botón «atrás» de Android pregunta «¿Salir de la aplicación?» en el idioma
   elegido, y «Salir» cierra la app.
 
+### Sin conexión { #inicio-de-sesion-sin-conexion }
+
+Sin conexión, la app también pide el usuario y la contraseña. «Acceder» sigue desactivado hasta que se rellenan los dos.
+
+- Cada usuario debe haber iniciado sesión con conexión en ese teléfono al menos una vez. La contraseña válida es la de su
+  último inicio de sesión con conexión en él.
+- Si la contraseña no coincide, o el usuario aún no ha entrado con conexión en ese teléfono, la app no abre sus datos y
+  muestra «Usuario o contraseña incorrectos, o este usuario aún no ha iniciado sesión con conexión en este teléfono».
+
+!!! warning "Al actualizar desde la 1.3.0"
+    Cada usuario debe iniciar sesión una vez con conexión después de actualizar la app y antes de salir a campo. Hasta
+    entonces no puede entrar sin conexión, aunque ya lo hiciera con la versión anterior. La lista de usuarios anteriores
+    que la app mostraba sin conexión ya no aparece.
+
 ## Qué aplicaciones muestra
 
 Solo muestra las aplicaciones de tipo «Edition application» (código `ED`) a las que el usuario tiene acceso. Si no tiene ninguna, el inicio de sesión responde 403.
