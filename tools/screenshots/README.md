@@ -85,3 +85,15 @@ drawn. Then it measures the most common colour of the map and fails the step whe
 white fills over 30% of it, or another colour over 90%: the background is missing,
 or the map shows only sea. Look at every map image as well before committing it,
 because the check cannot tell which layer is drawn.
+
+## Image of the edition app
+
+`app-edicion-inicio-sesion.webp` comes from an Android emulator (API 36). It needs no
+server. `shots.py` does not take it:
+
+1. Build the debug APK of `sitmun-mobile/sitmun-edition` as its README says, and
+   install it with `adb install`.
+2. Run `maestro test tools/screenshots/edition-login.yaml`. It clears the app's data,
+   chooses Castellano, and takes `instance` and `login`.
+3. Crop both to the rows from 11% to 84% of the height, put them side by side with a
+   white gap of 60 pixels, and scale the result to 1000 pixels wide.

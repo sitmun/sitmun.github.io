@@ -88,3 +88,65 @@
 - page: que-es-sitmun/plataforma/hoja-de-ruta/index.md
   quote: '| **Edición gráfica y alfanumérica**'
   why: The WFS Edit claims check that the viewer edits
+- page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  quote: '![A la izquierda, el diálogo con la dirección del backend y el botón «Registrar»; a la derecha, el inicio
+    de sesión con la instancia registrada](img/app-edicion-inicio-sesion.webp)'
+  why: picture
+- page: que-es-sitmun/plataforma/clientes/visor-web.md
+  quote: '![Mapa de SITMUN incrustado en la web de un ayuntamiento](img/visor-mapa-incrustado.webp)'
+  why: picture
+- page: usuario/manual/administrador/aplicacion.md
+  quote: '![Aviso del visor antes de cambiar el idioma de un mapa abierto](img/aplicacion-cambio-idioma.webp)'
+  why: picture
+- page: usuario/manual/administrador/arboles.md
+  quote: '![Campo Estilo en el nodo de una capa](img/arboles-nodo-estilo.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Aviso de un nombre de capa que el servicio no publica](img/capas-nombre-no-publicado.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Campos de una capa con las casillas Mostrar y Editar](img/capas-campos.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Pestaña Estilos de una capa, con un estilo por defecto](img/capas-estilos.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: 'La misma capa con su estilo por defecto y con el estilo que elige un nodo del árbol:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: '![Capa dibujada con su estilo por defecto: zonas rellenas y con etiqueta](img/capas-estilo-por-defecto.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![La misma capa con el estilo de un nodo del árbol: solo el contorno](img/capas-estilo-nodo.webp)'
+  why: picture
+- page: usuario/manual/administrador/index.md
+  quote: '![Botón Duplicar con una capa seleccionada en la lista](img/general-duplicar.webp)'
+  why: picture
+- page: usuario/manual/administrador/permisos-capas.md
+  quote: '![Pestaña Roles de un grupo de permisos, con un rol de lectura y otro de lectura y escritura](img/permisos-roles.webp)'
+  why: picture
+- page: usuario/manual/administrador/servicios.md
+  quote: '![Opciones Aceptar POST y Permitir Transaction de un servicio WFS](img/servicios-peticiones-proxy.webp)'
+  why: picture
+- page: usuario/manual/administrador/servicios.md
+  quote: '![Parámetros de un servicio WMS: dos fijados por el administrador y un formato de imagen que el cliente
+    puede cambiar](img/servicios-parametros.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Condición de una consulta WFS: altura igual a 13](../../img/basicas-wfs-query-condiciones.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Resultados de una consulta WFS en el mapa y en una tabla](../../img/basicas-wfs-query-resultado.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Edición de los atributos de una entidad en el visor](../../img/basicas-wfs-edit.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/index.md
+  quote: '![Campos Nombre y Título visible de una tarea de localizador](../img/tareas-titulo-visible.webp)'
+  why: picture
+- page: usuario/manual/administrador/territorios.md
+  quote: '![Formulario de un territorio, con la opción Territorio bloqueado](img/territorios-formulario.webp)'
+  why: picture
+- page: usuario/manual/administrador/usuarios.md
+  quote: '![Pestaña Roles por Territorio de un usuario](img/usuarios-roles-territorio.webp)'
+  why: picture

@@ -8,6 +8,15 @@
   check:
     manual: 'Edition app, login: open the instance dialog, type an address, close it without Registrar and reopen
       it; then register it'
+- id: edition.instance-button
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Inicio de sesión
+  since: 1.3.1
+  claim: The cog button at the top right opens the instance dialog
+  quote: El diálogo se abre con el botón de la rueda dentada
+  hash: c51f4a404507
+  check:
+    manual: 'Edition app, login: tap the cog. tools/screenshots/edition-login.yaml does it'
 - id: edition.https-only
   page: que-es-sitmun/plataforma/clientes/app-edicion.md
   section: Inicio de sesión
