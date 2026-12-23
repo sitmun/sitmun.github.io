@@ -170,3 +170,12 @@
   hash: b6a79c7bed45
   check:
     script: install.urls
+- id: install.update-edition-app
+  page: usuario/instalacion/instalacion.md
+  section: Actualizar a otra versión 1.3.x
+  since: 1.3.1
+  claim: The edition app is updated together with the server, and each user logs in online once before working offline
+  quote: La app se actualiza en todos los teléfonos a la vez que el s
+  hash: 32da9eb1c9a5
+  check:
+    manual: Same steps as edition.update-with-server; then log in offline before and after one online login

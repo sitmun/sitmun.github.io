@@ -112,3 +112,14 @@
   hash: a8e80e1af316
   check:
     manual: 'Touristic app: open an application, then a list node with and without image and description'
+- id: edition.update-with-server
+  page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  section: Sin conexión
+  since: 1.3.1
+  claim: The 1.3.0 app cannot upload through the 1.3.1 proxy and shows the permission message; the edits stay on
+    the phone and the 1.3.1 app uploads them
+  quote: La app se actualiza en todos los teléfonos a la vez que el s
+  hash: 0c54ef002831
+  check:
+    manual: 'Edition app 1.3.0 against 1.3.1: draw a point and upload it, read the message; install 1.3.1 over it,
+      log in and upload the same point'

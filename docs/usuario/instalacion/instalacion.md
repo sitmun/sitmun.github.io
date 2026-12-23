@@ -415,6 +415,10 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         la fila `NAMESPACES` con el prefijo de las capas. En los servicios WFS que el visor consulta con un cuerpo XML,
         se pone **Aceptar POST** en **Usuarios autenticados**, o en **Todos** para un visor público.
 
+    !!! warning "Al actualizar desde 1.3.0: app móvil de edición"
+        La app se actualiza en todos los teléfonos a la vez que el servidor, y cada usuario inicia sesión una vez con
+        conexión antes de trabajar sin ella (ver [App móvil de edición][inicio-de-sesion-sin-conexion]).
+
     !!! warning "Al actualizar desde 1.3.0: aplicaciones en mantenimiento"
         Desde la 1.3.1, el mapa, los servicios y las tareas de una aplicación en **Modo mantenimiento** se deniegan a
         todos (ver [Aplicación][admin-aplicacion]). Antes de actualizar se listan con

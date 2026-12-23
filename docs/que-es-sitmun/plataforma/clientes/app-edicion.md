@@ -50,6 +50,10 @@ Sin conexión, la app también pide el usuario y la contraseña. «Acceder» sig
   muestra «Usuario o contraseña incorrectos, o este usuario aún no ha iniciado sesión con conexión en este teléfono».
 
 !!! warning "Al actualizar desde la 1.3.0"
+    La app se actualiza en todos los teléfonos a la vez que el servidor: la app 1.3.0 no puede enviar ediciones a través
+    del proxy de la 1.3.1 y muestra «No tiene permiso para cambiar esta capa». Las ediciones pendientes siguen en el
+    teléfono y se envían con la app 1.3.1.
+
     Cada usuario debe iniciar sesión una vez con conexión después de actualizar la app y antes de salir a campo. Hasta
     entonces no puede entrar sin conexión, aunque ya lo hiciera con la versión anterior. La lista de usuarios anteriores
     que la app mostraba sin conexión ya no aparece.
