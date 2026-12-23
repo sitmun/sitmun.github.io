@@ -6,7 +6,7 @@ description: "Diseño de los servicios de SITMUN 3: autenticación, configuraci�
 
 Cada servicio expone la API del mismo nombre: el Servicio de Autenticación, la [API de Autenticación](api.md#api-de-autenticacion); el de Configuración y Autorización, la API de Configuración y Autorización; y el Servicio de Proxy, la API de Proxy.
 
-## Servicio de Autenticación
+## Servicio de Autenticación { #servicio-de-autenticacion }
 
 El **Servicio de Autenticación** permite que los usuarios se identifiquen en la plataforma SITMUN.
 Tras la identificación, este servicio devuelve un token de acceso [JSON web token](https://jwt.io/) (JWT)

@@ -170,6 +170,17 @@
   hash: b6a79c7bed45
   check:
     script: install.urls
+- id: login.password-closes-sessions
+  page: usuario/instalacion/solucion-problemas.md
+  section: La sesión se cierra o el token deja de ser válido
+  since: 1.3.1
+  claim: A changed password closes the open sessions, also in the browser where it was changed
+  quote: '- Si la contraseña del usuario ha cambiado, sus sesiones'
+  hash: 4674392f25be
+  check:
+    manual: Sign in to the viewer in two browsers. Change the password in the profile of one, then set another as
+      administrator; each time both browsers have to sign in again. Then edit only the name as administrator; the
+      session stays open
 - id: install.update-edition-app
   page: usuario/instalacion/instalacion.md
   section: Actualizar a otra versión 1.3.x
