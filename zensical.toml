@@ -54,6 +54,7 @@ nav = [
     { "Instalar SITMUN" = [
       "usuario/instalacion/requisitos.md",
       { "Instalación" = "usuario/instalacion/instalacion.md" },
+      { "Inicio de sesión: LDAP, Active Directory y CAS" = "usuario/instalacion/acceso-ldap-cas.md" },
       "usuario/instalacion/solucion-problemas.md",
     ] },
     { "Guías de usuario" = [
@@ -71,6 +72,7 @@ nav = [
         { "Problemas frecuentes" = "usuario/guias/primer-proyecto/problemas-frecuentes.md" },
         { "Glosario" = "usuario/guias/primer-proyecto/glosario.md" },
       ] },
+      { "Crear usuarios según la forma de acceso" = "usuario/guias/crear-usuarios.md" },
       { "Añadir OpenStreetMap como mapa de fondo" = "usuario/guias/mapa-fondo-openstreetmap.md" },
     ] },
     { "Manual de usuario" = [

@@ -11,7 +11,7 @@ Con la combinación de los tres elementos, [territorios](territorios.md), [roles
 Para que un usuario pueda entrar en la plataforma hacen falta estos parámetros:
 
 - **Nombre de usuario**: identificador con el que el usuario accede a la plataforma con los privilegios asignados. El formulario no lo marca como obligatorio y permite guardar sin él, pero sin nombre de usuario no se puede iniciar sesión.
-- **Contraseña**: no es obligatoria. Hace falta para entrar con usuario y contraseña de SITMUN. Un usuario que entra con [LDAP, Active Directory u OpenID Connect][servicio-de-autenticacion] no la necesita: basta con que su **Nombre de usuario** en SITMUN sea el mismo. Si además tiene una contraseña de SITMUN, también puede entrar con ella. El usuario público no tiene contraseña. Al guardar una contraseña nueva se cierran las sesiones abiertas del usuario, que tiene que volver a entrar con ella. Guardar otros datos del usuario no cierra sus sesiones.
+- **Contraseña**: hace falta para entrar con una contraseña de SITMUN. Quien entra con LDAP, Active Directory o CAS no la necesita: ver [Crear usuarios según la forma de acceso][crear-usuarios]. El usuario público no tiene contraseña. Al guardar una contraseña nueva se cierran las sesiones abiertas del usuario, que tiene que volver a entrar con ella. Guardar otros datos del usuario no cierra sus sesiones.
 
 Además, hay disponible una variedad de parámetros para describir al usuario y los privilegios que se le otorgan.
 

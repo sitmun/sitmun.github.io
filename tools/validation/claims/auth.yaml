@@ -1,0 +1,445 @@
+- id: guide-users.must-exist
+  page: usuario/guias/crear-usuarios.md
+  section: Crear usuarios según la forma de acceso
+  since: 1.3.1
+  claim: Users are not created on first login; roles come from SITMUN
+  quote: Una persona entra en SITMUN con una contraseña de SITMUN, co
+  hash: 90cdb747b92a
+  check:
+    script: auth.must_exist
+- id: guide-users.sitmun-password
+  page: usuario/guias/crear-usuarios.md
+  section: Qué hay que rellenar
+  since: 1.3.1
+  claim: With a SITMUN password only that password opens the door
+  quote: '| Contraseña de SITMUN | El que se elija | Obligatoria |'
+  hash: 504852f01540
+  check:
+    script: auth.sitmun_password
+- id: guide-users.directory-password
+  page: usuario/guias/crear-usuarios.md
+  section: Qué hay que rellenar
+  since: 1.3.1
+  claim: A directory or CAS user needs no SITMUN password
+  quote: '| LDAP | El mismo que en el directorio | Vacía |'
+  hash: 1237086a5a49
+  check:
+    script: auth.directory_password
+- id: guide-users.directory-password-2
+  page: usuario/guias/crear-usuarios.md
+  section: Qué hay que rellenar
+  since: 1.3.1
+  claim: A directory or CAS user needs no SITMUN password
+  quote: '| Active Directory | El nombre de inicio de sesión de Window'
+  hash: 72c2b501b5bf
+  check:
+    script: auth.directory_password
+- id: guide-users.directory-password-3
+  page: usuario/guias/crear-usuarios.md
+  section: Qué hay que rellenar
+  since: 1.3.1
+  claim: A directory or CAS user needs no SITMUN password
+  quote: '| Apereo CAS u otro proveedor OpenID Connect | El que envía'
+  hash: 13feb8cab0b7
+  check:
+    script: auth.directory_password
+- id: guide-users.letter-case
+  page: usuario/guias/crear-usuarios.md
+  section: Qué hay que rellenar
+  since: 1.3.1
+  claim: The user name is compared with its capitals
+  quote: El nombre tiene que coincidir también en mayúsculas y minúsc
+  hash: 68d202ddf019
+  check:
+    script: auth.letter_case
+- id: guide-users.administrator
+  page: usuario/guias/crear-usuarios.md
+  section: Pasos
+  since: 1.3.1
+  claim: Only an administrator uses the admin API
+  quote: 4. Activa **Usuario administrador de SITMUN** solo para quie
+  hash: 2836a37b3538
+  check:
+    script: auth.administrator
+- id: guide-users.roles-from-sitmun
+  page: usuario/guias/crear-usuarios.md
+  section: Pasos
+  since: 1.3.1
+  claim: With no role no private application is listed
+  quote: 5. Guarda y, en **Roles por Territorio**, añade al menos un
+  hash: 78149243f185
+  check:
+    script: auth.roles_from_sitmun
+- id: guide-users.edition-app
+  page: usuario/guias/crear-usuarios.md
+  section: Dónde funciona cada forma de acceso
+  since: 1.3.1
+  claim: CAS does not open the edition app; a directory password does
+  quote: '| Contraseña de SITMUN | Sí | Sí | Sí |'
+  hash: 292215324d9c
+  check:
+    script: auth.edition_app
+- id: guide-users.edition-app-2
+  page: usuario/guias/crear-usuarios.md
+  section: Dónde funciona cada forma de acceso
+  since: 1.3.1
+  claim: CAS does not open the edition app; a directory password does
+  quote: '| LDAP o Active Directory | Sí | Sí | Sí |'
+  hash: 0cbfc7b06fc9
+  check:
+    script: auth.edition_app
+- id: guide-users.edition-app-3
+  page: usuario/guias/crear-usuarios.md
+  section: Dónde funciona cada forma de acceso
+  since: 1.3.1
+  claim: CAS does not open the edition app; a directory password does
+  quote: '| Apereo CAS u otro proveedor OpenID Connect | Sí, con su bo'
+  hash: 9d918d57675d
+  check:
+    script: auth.edition_app
+- id: guide-users.edition-app-4
+  page: usuario/guias/crear-usuarios.md
+  section: Dónde funciona cada forma de acceso
+  since: 1.3.1
+  claim: CAS does not open the edition app; a directory password does
+  quote: La app de edición solo pide usuario y contraseña. Quien solo
+  hash: 04a85bc5add7
+  check:
+    script: auth.edition_app
+- id: guide-users.both-passwords
+  page: usuario/guias/crear-usuarios.md
+  section: Usuarios con dos contraseñas
+  since: 1.3.1
+  claim: Both passwords open the door
+  quote: Si un usuario del directorio o de CAS tiene además una contr
+  hash: f4b41e0b65de
+  check:
+    script: auth.both_passwords
+- id: guide-users.block
+  page: usuario/guias/crear-usuarios.md
+  section: Dar de baja a una persona
+  since: 1.3.1
+  claim: A blocked user is refused with every way of signing in
+  quote: Activa **Cuenta bloqueada** en su usuario de SITMUN. Deja de
+  hash: cf1c1c66f4e1
+  check:
+    script: auth.blocking_closes_sessions
+- id: guide-users.cas-refused-in-browser
+  page: usuario/guias/crear-usuarios.md
+  section: Si alguien no puede entrar
+  since: 1.3.1
+  claim: What a refused person sees after CAS
+  quote: '| CAS acepta la contraseña, pero SITMUN muestra «Datos de ac'
+  hash: a76a03cb9933
+  check:
+    script: auth.cas_refused_in_browser
+- id: guide-users.cas-refused-in-browser-2
+  page: usuario/guias/crear-usuarios.md
+  section: Si alguien no puede entrar
+  since: 1.3.1
+  claim: What a refused person sees after CAS
+  quote: '| La contraseña del directorio se rechaza | Lo mismo, o la c'
+  hash: 4f86fdfb7764
+  check:
+    script: auth.cas_refused_in_browser
+- id: guide-users.roles-from-sitmun-2
+  page: usuario/guias/crear-usuarios.md
+  section: Si alguien no puede entrar
+  since: 1.3.1
+  claim: With no role, or an expired position, no application is listed
+  quote: '| Entra, pero no ve sus aplicaciones | No tiene un rol en ni'
+  hash: fdad3b9bead5
+  check:
+    script: auth.roles_from_sitmun
+- id: auth.both-passwords
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: 'Inicio de sesión: LDAP, Active Directory y CAS'
+  since: 1.3.1
+  claim: SITMUN passwords keep working beside the directory
+  quote: SITMUN siempre admite sus propias contraseñas. Además, el ba
+  hash: 9ec4c887dad2
+  check:
+    script: auth.both_passwords
+- id: auth.sitmun-password
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: Without a profile only SITMUN passwords work
+  quote: '| Solo SITMUN | Ninguno | Usuario y contraseña en la pantall'
+  hash: f47c8e58aed2
+  check:
+    script: auth.sitmun_password
+- id: auth.directory-password
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: LDAP signs in on the SITMUN form
+  quote: '| LDAP | `ldap` | La misma pantalla, con la contraseña del d'
+  hash: 7e20fb45c660
+  check:
+    script: auth.directory_password
+- id: auth.directory-password-2
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: AD signs in with the Windows login name
+  quote: '| Active Directory | `ldap` | La misma pantalla, con el nomb'
+  hash: c64856af858b
+  check:
+    script: auth.directory_password
+- id: auth.cas-in-browser
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: The CAS button signs in on the viewer and the admin
+  quote: '| Apereo CAS u otro proveedor OpenID Connect | `oidc` | Un b'
+  hash: 1324b1cb8534
+  check:
+    script: auth.cas_in_browser
+- id: auth.both-ways
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: LDAP and CAS work together
+  quote: '| Directorio y CAS a la vez | `ldap,oidc` | Las dos anterior'
+  hash: f6dde600fbf5
+  check:
+    script: auth.both_ways
+- id: auth.directory-down
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: SITMUN passwords keep working beside the directory
+  quote: Al entrar con usuario y contraseña, SITMUN comprueba primero
+  hash: 4a669353895c
+  check:
+    script: auth.directory_down
+- id: auth.must-exist
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Configuraciones admitidas
+  since: 1.3.1
+  claim: The user must exist in SITMUN
+  quote: 'En todas, el usuario tiene que existir en SITMUN: ver [Crear'
+  hash: f3b12b7d0a4d
+  check:
+    script: auth.must_exist
+- id: auth.both-ways-2
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Dónde se configura
+  since: 1.3.1
+  claim: LDAP and CAS work together
+  quote: === "Con Docker"
+  hash: aef4b67aa441
+  check:
+    script: auth.both_ways
+- id: auth.both-ways-3
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Dónde se configura
+  since: 1.3.1
+  claim: LDAP and CAS work together
+  quote: En un `compose.override.yaml` junto a `compose.yaml`, en `en
+  hash: 1f0c4ce2a4ce
+  check:
+    script: auth.both_ways
+- id: auth.both-ways-4
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Dónde se configura
+  since: 1.3.1
+  claim: LDAP and CAS work together
+  quote: === "Sin Docker"
+  hash: ff835b17a9e7
+  check:
+    script: auth.both_ways
+- id: auth.both-ways-5
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Dónde se configura
+  since: 1.3.1
+  claim: LDAP and CAS work together
+  quote: Las mismas variables, en el entorno del backend. `SPRING_PRO
+  hash: 40c737a12cbc
+  check:
+    script: auth.both_ways
+- id: auth.directory-password-3
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: LDAP
+  since: 1.3.1
+  claim: LDAP with a DN pattern and no service account
+  quote: SITMUN_AUTHENTICATION_LDAP_USER_DN_PATTERN=uid={0},ou=personas
+  hash: 400c7aac378c
+  check:
+    script: auth.directory_password
+- id: auth.directory-password-4
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: LDAP
+  since: 1.3.1
+  claim: LDAP with a DN pattern and no service account
+  quote: '- El patrón se completa con el nombre de usuario (`{0}`) y l'
+  hash: 9c950fdd8cf8
+  check:
+    script: auth.directory_password
+- id: auth.directory-password-5
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: LDAP
+  since: 1.3.1
+  claim: LDAP with a DN pattern and no service account
+  quote: '- El directorio comprueba la contraseña. SITMUN no la lee ni'
+  hash: d43692991798
+  check:
+    script: auth.directory_password
+- id: auth.directory-password-6
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Active Directory
+  since: 1.3.1
+  claim: AD with a search filter and a service account
+  quote: Active Directory nombra cada entrada con el nombre completo
+  hash: 281b59174d32
+  check:
+    script: auth.directory_password
+- id: auth.directory-password-7
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Active Directory
+  since: 1.3.1
+  claim: AD with a search filter and a service account
+  quote: SITMUN_AUTHENTICATION_LDAP_USER_SEARCH_FILTER=(sAMAccountName
+  hash: 2dfc79a600da
+  check:
+    script: auth.directory_password
+- id: auth.cas-in-browser-2
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: SITMUN usa CAS como proveedor OpenID Connect, no con el prot
+  hash: 3ab7e4ad9c46
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-3
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: 'En CAS se registra SITMUN como servicio OpenID Connect:'
+  hash: c00b251de7af
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-4
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: '```json { "@class": "org.apereo.cas.services.OidcRegisteredS'
+  hash: aad201df78d9
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-5
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: En SITMUN se indican las direcciones de CAS y adónde vue
+  hash: b5fa77f7152c
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-6
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_PROVIDERNAME=cas
+  hash: 34fbe9ce8b6d
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-7
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: '- `DISPLAYNAME` es el texto del botón.'
+  hash: 929f8fd059d5
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-8
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: '- La dirección de vuelta (`REDIRECTURI`) tiene que ser igual'
+  hash: a111fad9d2aa
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-9
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: CAS with the documented service and settings signs in
+  quote: '- SITMUN busca al usuario por el dato `preferred_username` q'
+  hash: 345de635b476
+  check:
+    script: auth.cas_in_browser
+- id: auth.cas-in-browser-10
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Comprobar la configuración
+  since: 1.3.1
+  claim: enabled-methods lists the active ways
+  quote: 1. `https://sitmun.example.org/backend/api/auth/enabled-meth
+  hash: 99f665c8009a
+  check:
+    script: auth.cas_in_browser
+- id: guide-users.recovery
+  page: usuario/guias/crear-usuarios.md
+  section: Usuarios con dos contraseñas
+  since: 1.3.1
+  claim: Email recovery gives a directory user a SITMUN password
+  quote: La recuperación de contraseña por correo también crea una co
+  hash: 4c7db3a39993
+  check:
+    manual: With the mail profile and LDAP, recover the password of a directory user who has an email in SITMUN,
+      then sign in with it
+- id: auth.ldap-search
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: LDAP
+  since: 1.3.1
+  claim: A search filter works with LDAP too
+  quote: '- Si las entradas no se llaman como el nombre de usuario, o'
+  hash: 9ab3f19805c2
+  check:
+    manual: Set USER_SEARCH_FILTER=(uid={0}) on the ldap way instead of the pattern and run auth.directory_password
+- id: auth.search-base
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Active Directory
+  since: 1.3.1
+  claim: The search base narrows the search
+  quote: '- `SITMUN_AUTHENTICATION_LDAP_USER_SEARCH_BASE` limita la bú'
+  hash: 854181c32598
+  check:
+    manual: 'Set USER_SEARCH_BASE to a branch without the user: the login is refused. AuthenticationControllerLdapSearchTest
+      covers it'
+- id: auth.ldaps
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Active Directory
+  since: 1.3.1
+  claim: AD may refuse clear passwords; ldaps needs a trusted certificate
+  quote: '- Un dominio puede rechazar las contraseñas que llegan sin c'
+  hash: 070c48330dba
+  check:
+    manual: 'Leave out the strong auth line of auth/ad.yaml: every login is refused. ldaps:// itself needs a domain
+      with a certificate'
+- id: auth.cas-https
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Apereo CAS y OpenID Connect
+  since: 1.3.1
+  claim: Without HTTPS the browser drops a CAS cookie
+  quote: '- CAS se publica con HTTPS. Sin él, el navegador descarta un'
+  hash: 58b4f1e2ff9a
+  check:
+    manual: 'Remove the same-site-policy lines of auth/cas.yaml and run auth.cas_in_browser: it comes back to the
+      login page'
+- id: auth.debug-log
+  page: usuario/instalacion/acceso-ldap-cas.md
+  section: Comprobar la configuración
+  since: 1.3.1
+  claim: The debug log says why a login failed
+  quote: 3. Si no entra, el registro del backend da más detalle con `
+  hash: dcf9d545a9f7
+  check:
+    manual: Set the variable, fail a login and read the backend log

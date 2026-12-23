@@ -153,3 +153,48 @@
 - page: usuario/instalacion/instalacion.md
   quote: '!!! warning "Al actualizar desde 1.3.0: app móvil de edición"'
   why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: 'description: "Cómo crear usuarios en SITMUN 3 según la forma'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: La conexión con el directorio o con CAS la prepara quien ins
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| La persona entra con | Nombre de usuario en SITMUN | Contr'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: 1. En el administrador, abre **Usuario** y pulsa **Nuevo**.
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: 2. Escribe el **Nombre de usuario** de la tabla.
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: 3. Rellena **Contraseña** solo si la persona va a entrar con
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| Forma de acceso | Visor | Administrador | App de edición |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| Qué ocurre | Causa probable |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 'description: "Inicio de sesión en SITMUN 3: configuraciones'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '| Configuración | Perfil que se añade | Cómo entra la person'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '- El backend también llama a CAS, así que tiene que llegar a'
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 2. Entra con un usuario creado en SITMUN sin contraseña. Si
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 'Los demás ajustes están en [sitmun-backend/README.md](https:'
+  why: a step or a link; nothing to check beyond the claims around it
+- page: que-es-sitmun/plataforma/arquitectura/api.md
+  quote: '- **Autenticación LDAP**. SITMUN admite la autenticación'
+  why: a link to the page whose claims cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '![Pantalla de inicio de sesión del visor'
+  why: a picture; auth.cas_in_browser takes the same one

@@ -11,6 +11,7 @@ is the checklist. Each run also repeats the claims of earlier versions.
 | `claims.py` | Finds changed passages with no claim, claims whose text changed or is gone, and removed bug notes |
 | `stack.sh` | Starts, upgrades and removes the `fresh` and `upgrade` stacks |
 | `geoserver/` | The local GeoServer's test layers, and the nginx in front of it, whose log shows what SITMUN sent |
+| `auth/` | OpenLDAP, Samba as Active Directory, and Apereo CAS, for the checks on signing in |
 | `checks/` | The functions that `script` claims name |
 | `run.py` | Runs the checks and writes one result per claim |
 
@@ -42,6 +43,27 @@ python run.py --stack upgrade --area upgrade --results DIR
 
 `SITMUN_SOURCE` names another sitmun checkout for the checks that read files.
 The login checks restart the backend to empty the attempt counters.
+
+## Ways of signing in
+
+`stack.sh auth` moves a running stack to another way of signing in, and `checks/auth.py`
+tries every kind of user with it: known, unknown, blocked, without a role, administrator.
+
+```bash
+for way in ldap ad cas ldap+cas sitmun; do
+  ./stack.sh auth fresh $way
+  python run.py --check auth. --results DIR/$way
+done
+```
+
+A check that does not apply to a way stays `not verified` in that run, so a claim holds
+when some run verifies it and none refutes it. The first `cas` builds CAS with the modules
+its published image lacks, about 80 MB from Maven Central. For another CAS version change
+`auth/cas/gradle.properties`, `auth/cas/Dockerfile` and the image tag in `auth/cas.yaml`
+and `stack.sh`. For another provider copy `auth/cas.yaml`.
+
+CAS and the directories run without encryption on this machine only. `ldaps://` and a real
+Windows domain are not covered.
 
 ## Classify a result
 

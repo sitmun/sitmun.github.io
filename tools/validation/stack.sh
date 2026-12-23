@@ -6,6 +6,7 @@
 #   stack.sh switch upgrade <ref>    move that stack to <ref>, keeping its database
 #   stack.sh stop|start <stack>      pause it to free memory, and resume it
 #   stack.sh down <stack>            remove its containers and volumes
+#   stack.sh auth <stack> <way>      sign in with ldap, ad, cas, ldap+cas or sitmun (its own passwords); see auth/
 #   stack.sh compose <stack> ...     any other docker compose command
 #   stack.sh psql <stack>            a psql session on its SITMUN database
 #
@@ -24,7 +25,37 @@ case $stack in fresh) offset=0 ;; upgrade) offset=100 ;; *) echo "unknown stack 
 front=$((PORT + offset)); project=sitmun-val-$stack; dir=$HOME_DIR/stacks/$stack
 secrets=$HOME_DIR/$stack.secrets
 
-compose() { (cd "$dir" && docker compose -p "$project" "$@"); }
+compose() {
+  local files=(-f compose.yaml -f compose.override.yaml)
+  if [ -f "$dir.auth" ]; then
+    # shellcheck disable=SC1090
+    . "$secrets"
+    # Active Directory refuses a password without a capital letter and a sign.
+    export USER_PASSWORD AD_PASSWORD="Ad-$USER_PASSWORD" FRONT_PORT=$front CAS_PORT=$((front + 84))
+    case $(cat "$dir.auth") in
+      ad) files+=(-f "$HERE/auth/ad.yaml") ;;
+      ldap+cas) files+=(-f "$HERE/auth/openldap.yaml" -f "$HERE/auth/ldap.yaml" -f "$HERE/auth/cas.yaml" -f "$HERE/auth/ldap+cas.yaml") ;;
+      *) files+=(-f "$HERE/auth/openldap.yaml" -f "$HERE/auth/$(cat "$dir.auth").yaml") ;;
+    esac
+  fi
+  (cd "$dir" && docker compose -p "$project" "${files[@]}" "$@")
+}
+
+auth() {
+  if [ "$1" = sitmun ]; then rm -f "$dir.auth"; else
+    [ -f "$HERE/auth/$1.yaml" ] || { echo "no auth/$1.yaml" >&2; exit 2; }
+    # The published CAS image has neither OpenID Connect nor LDAP, so auth/cas adds them.
+    if [[ "$1" = *cas ]] && ! docker image inspect sitmun-val-cas:7.3.0 > /dev/null 2>&1; then
+      "$dir/gradlew" -q -p "$HERE/auth/cas" collect
+      docker build -q -t sitmun-val-cas:7.3.0 "$HERE/auth/cas"
+    fi
+    echo "$1" > "$dir.auth"
+  fi
+  # The directory of the way before is no longer in the files, so it goes.
+  compose up -d --no-build --remove-orphans
+  compose restart front edge  # nginx keeps the address of the backend that was replaced
+  wait_ready
+}
 
 checkout() {
   if [ ! -d "$dir/.git" ]; then git clone -q "$REPO" "$dir"; fi
@@ -136,10 +167,11 @@ case $command in
     if docker volume inspect "${project}_pgdata" > /dev/null 2>&1; then echo "$project has a database: use start, switch or down" >&2; exit 1; fi
     mkdir -p "$HOME_DIR/stacks"; run "${1:?ref}" ;;
   switch) run "${1:?ref}" ;;
+  auth) auth "${1:?ldap, ad, cas, ldap+cas or sitmun}" ;;
   stop) compose stop ;;
   start) compose start; wait_ready ;;
-  down) compose down -v --remove-orphans; rm -f "$dir/.env" "$dir.env.sh" "$secrets" ;;
+  down) compose down -v --remove-orphans; rm -f "$dir/.env" "$dir.env.sh" "$dir.auth" "$secrets" ;;
   compose) compose "$@" ;;
   psql) compose exec -T postgres psql -U sitmun3 -d sitmun3 "$@" ;;
-  *) sed -n '2,17p' "$0"; exit 2 ;;
+  *) sed -n '2,18p' "$0"; exit 2 ;;
 esac

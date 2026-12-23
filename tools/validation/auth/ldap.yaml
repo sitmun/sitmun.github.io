@@ -1,0 +1,8 @@
+# SITMUN with the OpenLDAP directory of openldap.yaml.
+services:
+  backend:
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres,ldap
+      - SITMUN_AUTHENTICATION_LDAP_URL=ldap://openldap:3890
+      - SITMUN_AUTHENTICATION_LDAP_BASE_DN=dc=sitmun,dc=example
+      - SITMUN_AUTHENTICATION_LDAP_USER_DN_PATTERN=uid={0},ou=personas

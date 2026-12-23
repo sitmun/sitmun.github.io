@@ -141,8 +141,8 @@
   since: 1.3.1
   claim: A password is needed only to sign in with a SITMUN password, not with LDAP or OIDC; a new password closes
     the open sessions
-  quote: '- **Contraseña**: no es obligatoria'
-  hash: da6c7cd2b7e1
+  quote: '- **Contraseña**: hace falta para entrar con una contraseña'
+  hash: 8ec5991e2d7e
   check:
     manual: Sign in to the viewer in two browsers. Change the password in the profile of one, then set another as
       administrator; each time both browsers have to sign in again. Then edit only the name as administrator; the

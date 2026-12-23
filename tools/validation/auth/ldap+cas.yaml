@@ -1,0 +1,5 @@
+# Both ways at once, over ldap.yaml and cas.yaml.
+services:
+  backend:
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres,ldap,oidc

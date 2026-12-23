@@ -53,7 +53,8 @@ tras pasar las credenciales del usuario, un token de acceso JSON Web Token (JWT)
 - **Autenticación local**. SITMUN almacena las contraseñas de los usuarios en la base de datos SITMUN usando un hash
   criptográfico ([bcrypt](https://en.wikipedia.org/wiki/Bcrypt)).
 
-- **Autenticación LDAP**. SITMUN admite la autenticación a través de un servidor LDAP (perfil Spring `ldap`).
+- **Autenticación LDAP**. SITMUN admite la autenticación a través de un servidor LDAP (perfil Spring `ldap`),
+  incluido Active Directory: ver [cómo se configura][acceso-ldap-cas].
 
 - **Autenticación OpenID Connect (OIDC)**. SITMUN admite la autenticación con uno o varios proveedores OIDC (perfil Spring `oidc`).
   El cliente consulta los métodos activos en `GET /api/auth/enabled-methods`.
