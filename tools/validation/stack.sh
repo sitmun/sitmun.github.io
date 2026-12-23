@@ -6,7 +6,7 @@
 #   stack.sh switch upgrade <ref>    move that stack to <ref>, keeping its database
 #   stack.sh stop|start <stack>      pause it to free memory, and resume it
 #   stack.sh down <stack>            remove its containers and volumes
-#   stack.sh auth <stack> <way>      sign in with ldap, ad, cas, ldap+cas or sitmun (its own passwords); see auth/
+#   stack.sh auth <stack> <way>      sign in with ldap, ad, cas, ldap+cas, ldap+mail or sitmun (its own passwords); see auth/
 #   stack.sh compose <stack> ...     any other docker compose command
 #   stack.sh psql <stack>            a psql session on its SITMUN database
 #
@@ -31,10 +31,11 @@ compose() {
     # shellcheck disable=SC1090
     . "$secrets"
     # Active Directory refuses a password without a capital letter and a sign.
-    export USER_PASSWORD AD_PASSWORD="Ad-$USER_PASSWORD" FRONT_PORT=$front CAS_PORT=$((front + 84))
+    export USER_PASSWORD AD_PASSWORD="Ad-$USER_PASSWORD" FRONT_PORT=$front CAS_PORT=$((front + 84)) MAIL_PORT=$((front + 25))
     case $(cat "$dir.auth") in
       ad) files+=(-f "$HERE/auth/ad.yaml") ;;
       ldap+cas) files+=(-f "$HERE/auth/openldap.yaml" -f "$HERE/auth/ldap.yaml" -f "$HERE/auth/cas.yaml" -f "$HERE/auth/ldap+cas.yaml") ;;
+      ldap+mail) files+=(-f "$HERE/auth/openldap.yaml" -f "$HERE/auth/ldap.yaml" -f "$HERE/auth/ldap+mail.yaml") ;;
       *) files+=(-f "$HERE/auth/openldap.yaml" -f "$HERE/auth/$(cat "$dir.auth").yaml") ;;
     esac
   fi
@@ -167,7 +168,7 @@ case $command in
     if docker volume inspect "${project}_pgdata" > /dev/null 2>&1; then echo "$project has a database: use start, switch or down" >&2; exit 1; fi
     mkdir -p "$HOME_DIR/stacks"; run "${1:?ref}" ;;
   switch) run "${1:?ref}" ;;
-  auth) auth "${1:?ldap, ad, cas, ldap+cas or sitmun}" ;;
+  auth) auth "${1:?ldap, ad, cas, ldap+cas, ldap+mail or sitmun}" ;;
   stop) compose stop ;;
   start) compose start; wait_ready ;;
   down) compose down -v --remove-orphans; rm -f "$dir/.env" "$dir.env.sh" "$dir.auth" "$secrets" ;;

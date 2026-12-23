@@ -1,9 +1,13 @@
 """Claims on who can sign in, with each way of signing in. `stack.sh auth <stack> <way>` chooses the way."""
 from __future__ import annotations
 
+import contextlib
 import datetime
+import email
 import html
 import re
+import socketserver
+import threading
 import time
 import uuid
 
@@ -266,3 +270,76 @@ def directory_down(s: Stack) -> str:
             if isinstance(p.enter_cas("external", p.directory) if p.way == "cas" else p.enter("external", p.directory), requests.Session):
                 break
             time.sleep(1)
+
+
+@contextlib.contextmanager
+def mailbox(port: int):
+    """An SMTP server that keeps what it receives: (recipient, text)."""
+    received: list[tuple[str, str]] = []
+
+    class Smtp(socketserver.StreamRequestHandler):
+        def handle(self) -> None:
+            def say(line: str) -> None:
+                self.wfile.write(line.encode() + b"\r\n")
+
+            say("220 validation")
+            to = ""
+            for raw in self.rfile:
+                line = raw.decode().strip()
+                verb = line[:4].upper()
+                if verb == "RCPT":
+                    to = re.search(r"<(.*)>", line)[1]
+                if verb == "DATA":
+                    say("354 go on")
+                    lines = []
+                    while (body := self.rfile.readline()) != b".\r\n":
+                        lines.append(body[1:] if body.startswith(b"..") else body)
+                    message = email.message_from_bytes(b"".join(lines))
+                    parts = [part.get_payload(decode=True).decode("utf-8", "replace") for part in message.walk() if not part.is_multipart()]
+                    received.append((to, "\n".join(parts)))
+                say("221 bye" if verb == "QUIT" else "250 ok")
+                if verb == "QUIT":
+                    return
+
+    class Server(socketserver.ThreadingTCPServer):
+        allow_reuse_address = daemon_threads = True
+
+    with Server(("0.0.0.0", port), Smtp) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield received
+        finally:
+            server.shutdown()
+
+
+def recovery(s: Stack) -> str:
+    """A directory user with an email in SITMUN recovers a password: it becomes a SITMUN password, beside the directory's."""
+    p = people(s, "ldap+mail")
+    reset = f"{s.base}/backend/api/password-reset"
+    new = "New-" + s.secrets["USER_PASSWORD"]
+
+    def user(person: str) -> int:
+        return int(s.sql(f"SELECT use_id FROM stm_user WHERE use_user = '{p.name(person)}'")[0][0])
+
+    address = {person: f"{p.name(person)}@sitmun.example" for person in ("external", "blocked", "norole")}
+    for person in ("external", "blocked"):  # norole has an email only in the directory
+        s.patch("users", user(person), email=address[person])
+    open_session = p.enter("external", p.directory)
+    assert isinstance(open_session, requests.Session), f"the directory password gave {open_session}"
+    assert p.enter("external", new) == DENIED, "the new password worked before it was set"
+    with mailbox(s.port + 25) as received:
+        for person in ("blocked", "norole", "external"):
+            asked = requests.post(f"{reset}/request", json={"email": address[person]}, timeout=30)
+            assert asked.ok, f"{person} asks: {asked.status_code} {asked.text[:200]}"
+        time.sleep(2)
+    assert [to for to, _ in received] == [address["external"]], f"mail went to {[to for to, _ in received]}"
+    text = re.sub(r"<style.*?</style>|<[^>]+>", " ", received[0][1], flags=re.S)
+    code = re.search(r"\b\d{8}\b", text)
+    assert code, f"no code in the mail: {' '.join(text.split())[:300]}"
+    done = requests.post(f"{reset}/confirm", json={"email": address["external"], "codeOTP": code[0], "newPassword": new}, timeout=30)
+    assert done.ok, f"confirm: {done.status_code} {done.text[:200]}"
+    after = open_session.get(f"{s.base}/backend/api/account").status_code
+    ways = {which: isinstance(p.enter("external", password), requests.Session) for which, password in (("recovered", new), ("directory", p.directory))}
+    assert ways == {"recovered": True, "directory": True} and after == 401, f"after the recovery: {ways}, the open session answers {after}"
+    return ("the recovered password and the directory password both enter, and the open session was closed; "
+            "a blocked user and one with no email in SITMUN get no mail")

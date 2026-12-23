@@ -41,7 +41,7 @@ La app de edición solo pide usuario y contraseña. Quien solo tiene cuenta en C
 
 Si un usuario del directorio o de CAS tiene además una contraseña en SITMUN, puede entrar con cualquiera de las dos. Conviene dejarla vacía: si no, quien se da de baja solo en el directorio sigue pudiendo entrar con la de SITMUN.
 
-La recuperación de contraseña por correo también crea una contraseña de SITMUN a un usuario del directorio que tenga su correo electrónico en SITMUN.
+La recuperación de contraseña por correo también crea una contraseña de SITMUN a un usuario del directorio que tenga su correo electrónico en SITMUN. La del directorio no cambia y sigue funcionando.
 
 ## Dar de baja a una persona { #crear-usuarios-baja }
 

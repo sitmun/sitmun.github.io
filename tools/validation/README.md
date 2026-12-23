@@ -50,7 +50,7 @@ The login checks restart the backend to empty the attempt counters.
 tries every kind of user with it: known, unknown, blocked, without a role, administrator.
 
 ```bash
-for way in ldap ad cas ldap+cas sitmun; do
+for way in ldap ad cas ldap+cas ldap+mail sitmun; do
   ./stack.sh auth fresh $way
   python run.py --check auth. --results DIR/$way
 done
@@ -61,6 +61,9 @@ when some run verifies it and none refutes it. The first `cas` builds CAS with t
 its published image lacks, about 80 MB from Maven Central. For another CAS version change
 `auth/cas/gradle.properties`, `auth/cas/Dockerfile` and the image tag in `auth/cas.yaml`
 and `stack.sh`. For another provider copy `auth/cas.yaml`.
+
+`ldap+mail` adds password recovery. The check receives the mail itself, on the port of the stack
+plus 25 (9225), so none is sent.
 
 CAS and the directories run without encryption on this machine only. `ldaps://` and a real
 Windows domain are not covered.

@@ -389,12 +389,11 @@
   page: usuario/guias/crear-usuarios.md
   section: Usuarios con dos contraseñas
   since: 1.3.1
-  claim: Email recovery gives a directory user a SITMUN password
+  claim: Email recovery gives a directory user a SITMUN password; the directory password keeps working
   quote: La recuperación de contraseña por correo también crea una co
-  hash: 4c7db3a39993
+  hash: eb284d27dc0f
   check:
-    manual: With the mail profile and LDAP, recover the password of a directory user who has an email in SITMUN,
-      then sign in with it
+    script: auth.recovery
 - id: auth.ldap-search
   page: usuario/instalacion/acceso-ldap-cas.md
   section: LDAP
