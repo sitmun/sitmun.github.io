@@ -129,8 +129,8 @@
   section: Si alguien no puede entrar
   since: 1.3.1
   claim: What a refused person sees after CAS
-  quote: '| CAS acepta la contraseña, pero SITMUN muestra «Datos de ac'
-  hash: a76a03cb9933
+  quote: '| CAS acepta la contraseña, pero SITMUN muestra «No ha podid'
+  hash: 3df3e4aea07a
   check:
     script: auth.cas_refused_in_browser
 - id: guide-users.cas-refused-in-browser-2

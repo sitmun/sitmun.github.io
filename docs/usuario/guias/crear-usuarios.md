@@ -51,7 +51,7 @@ Activa **Cuenta bloqueada** en su usuario de SITMUN. Deja de entrar con cualquie
 
 | Qué ocurre | Causa probable |
 | --- | --- |
-| CAS acepta la contraseña, pero SITMUN muestra «Datos de acceso incorrectos» | La persona no está creada en SITMUN, su nombre no coincide o su cuenta está bloqueada |
+| CAS acepta la contraseña, pero SITMUN muestra «No ha podido entrar en SITMUN con esta cuenta. Contacte con el administrador» | La persona no está creada en SITMUN, su nombre no coincide o su cuenta está bloqueada |
 | La contraseña del directorio se rechaza | Lo mismo, o la contraseña no es correcta |
 | Entra en el visor y vuelve enseguida a la pantalla de inicio de sesión | No tiene ningún rol en un territorio, o todos sus puestos han caducado |
 | Entra, pero no ve sus aplicaciones | No tiene un rol en ningún territorio de la aplicación, o su puesto ha caducado: ver [Usuarios](../manual/administrador/usuarios.md) |
