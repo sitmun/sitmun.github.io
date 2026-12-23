@@ -535,7 +535,7 @@
   since: 1.3.1
   claim: Without the mail profile the page says that the mail was not sent
   quote: Si el visor muestra «Error al enviar el correo electrónico»,
-  hash: a07f7606bb98
+  hash: 4b8a15f4cfcf
   check:
     manual: 'On the ldap way ask for a code: the page says so'
 - id: recovery.mail-profile
@@ -565,3 +565,13 @@
   hash: 46304d4a0876
   check:
     manual: 'On the ldap+mail way ask six times for one email in the viewer: the sixth shows the message'
+- id: recovery.server-fails
+  page: usuario/guias/recuperar-contrasena.md
+  section: Si el correo no llega
+  since: 1.3.1
+  claim: When the mail server fails the answer is the usual one and the backend log has the error
+  quote: '| El servidor de correo falla | Quien instala SITMUN mira el'
+  hash: 245c376702f5
+  check:
+    manual: 'On the ldap+mail way, with no mail server listening, ask for a code for a user with an email and for
+      an unknown email: the same message; the log has the error'

@@ -36,8 +36,9 @@ El visor muestra el mismo mensaje, «Si el correo electrónico existe, recibirá
 | El correo está en la carpeta de no deseados | Buscarlo ahí |
 | El usuario no tiene ese correo en SITMUN | El administrador lo escribe en su ficha: ver [Usuarios](../manual/administrador/usuarios.md) |
 | La cuenta está bloqueada | El administrador la desbloquea |
+| El servidor de correo falla | Quien instala SITMUN mira el error en el registro del backend y corrige la configuración |
 
-Si el visor muestra «Error al enviar el correo electrónico», falta el servidor de correo o no está bien configurado.
+Si el visor muestra «Error al enviar el correo electrónico», la instalación no tiene activada la recuperación por correo.
 
 El administrador también puede escribir una contraseña nueva en la ficha del usuario.
 
