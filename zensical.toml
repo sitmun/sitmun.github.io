@@ -73,6 +73,7 @@ nav = [
         { "Glosario" = "usuario/guias/primer-proyecto/glosario.md" },
       ] },
       { "Crear usuarios según la forma de acceso" = "usuario/guias/crear-usuarios.md" },
+      { "Recuperar la contraseña" = "usuario/guias/recuperar-contrasena.md" },
       { "Añadir OpenStreetMap como mapa de fondo" = "usuario/guias/mapa-fondo-openstreetmap.md" },
     ] },
     { "Manual de usuario" = [

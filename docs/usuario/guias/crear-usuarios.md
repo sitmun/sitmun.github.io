@@ -25,7 +25,7 @@ El nombre tiene que coincidir también en mayúsculas y minúsculas. Active Dire
 2. Escribe el **Nombre de usuario** de la tabla.
 3. Rellena **Contraseña** solo si la persona va a entrar con una contraseña de SITMUN.
 4. Activa **Usuario administrador de SITMUN** solo para quien vaya a usar el administrador.
-5. Guarda y, en **Roles por Territorio**, añade al menos un rol en un territorio. Sin ninguno, la persona entra pero no ve ninguna aplicación privada.
+5. Guarda y, en **Roles por Territorio**, añade al menos un rol en un territorio. Sin ninguno, el visor devuelve a la persona a la pantalla de inicio de sesión justo después de entrar.
 
 ## Dónde funciona cada forma de acceso { #crear-usuarios-donde }
 
@@ -41,7 +41,7 @@ La app de edición solo pide usuario y contraseña. Quien solo tiene cuenta en C
 
 Si un usuario del directorio o de CAS tiene además una contraseña en SITMUN, puede entrar con cualquiera de las dos. Conviene dejarla vacía: si no, quien se da de baja solo en el directorio sigue pudiendo entrar con la de SITMUN.
 
-La recuperación de contraseña por correo también crea una contraseña de SITMUN a un usuario del directorio que tenga su correo electrónico en SITMUN. La del directorio no cambia y sigue funcionando.
+La [recuperación de contraseña][recuperar-contrasena] por correo también crea una contraseña de SITMUN a un usuario del directorio que tenga su correo electrónico en SITMUN. La del directorio no cambia y sigue funcionando.
 
 ## Dar de baja a una persona { #crear-usuarios-baja }
 
@@ -53,4 +53,5 @@ Activa **Cuenta bloqueada** en su usuario de SITMUN. Deja de entrar con cualquie
 | --- | --- |
 | CAS acepta la contraseña, pero SITMUN muestra «Datos de acceso incorrectos» | La persona no está creada en SITMUN, su nombre no coincide o su cuenta está bloqueada |
 | La contraseña del directorio se rechaza | Lo mismo, o la contraseña no es correcta |
+| Entra en el visor y vuelve enseguida a la pantalla de inicio de sesión | No tiene ningún rol en un territorio, o todos sus puestos han caducado |
 | Entra, pero no ve sus aplicaciones | No tiene un rol en ningún territorio de la aplicación, o su puesto ha caducado: ver [Usuarios](../manual/administrador/usuarios.md) |

@@ -238,7 +238,8 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
       la recuperación de contraseña del visor; sin él, «¿Contraseña olvidada?» acaba en error. El servidor de correo se configura
       con las propiedades `spring.mail.*` y `sitmun.recover-password.mail.from` en un archivo `application-mail.yml` dentro de
       la carpeta de configuración del perfil (por ejemplo `profiles/postgres/`); el cifrado y la autenticación están
-      desactivados por defecto (ver [Servidor de correo](#docker-servidor-de-correo)). Los usuarios necesitan un correo electrónico.
+      desactivados por defecto (ver [Servidor de correo](#docker-servidor-de-correo)). Los usuarios necesitan un correo electrónico
+      (ver [Recuperar la contraseña][recuperar-contrasena]).
     - `SITMUN_USER_SECRET`, `MIDDLEWARE_SECRET`, `SITMUN_MBTILES_JOB_HANDLE_SECRET`: secretos obligatorios (los genera `setup.sh`).
       `SITMUN_USER_SECRET` y `MIDDLEWARE_SECRET` deben tener al menos 32 caracteres: si `SITMUN_USER_SECRET` es más corto, el
       backend no arranca; si lo es `MIDDLEWARE_SECRET`, no arrancan el backend ni el proxy. Como los contenedores tienen

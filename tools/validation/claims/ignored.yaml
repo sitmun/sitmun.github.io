@@ -198,3 +198,33 @@
 - page: usuario/instalacion/acceso-ldap-cas.md
   quote: '![Pantalla de inicio de sesión del visor'
   why: a picture; auth.cas_in_browser takes the same one
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 'description: "Cómo recuperar la contraseña de SITMUN 3 desde'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: Quien ha olvidado su contraseña crea una nueva desde el viso
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 1. En la pantalla de inicio de sesión del visor, pulsa **¿Co
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 3. Cuando llegue el correo, pulsa **Introduzca el código**.
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '![A la izquierda, la pantalla que pide el correo, con «Intro'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '![Pantalla del código después de agotar los intentos, con el'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: El visor muestra el mismo mensaje, «Si el correo electrónico
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '| Causa | Qué hacer |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '| El correo está en la carpeta de no deseados | Buscarlo ahí'
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: El administrador también puede escribir una contraseña nueva
+  why: a step or advice; the claims around it cover what SITMUN does

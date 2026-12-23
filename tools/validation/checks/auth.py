@@ -315,7 +315,7 @@ def mailbox(port: int):
 def recovery(s: Stack) -> str:
     """A directory user with an email in SITMUN recovers a password: it becomes a SITMUN password, beside the directory's."""
     p = people(s, "ldap+mail")
-    reset = f"{s.base}/backend/api/password-reset"
+    reset, address_of_mine = f"{s.base}/backend/api/password-reset", own_address()
     new = "New-" + s.secrets["USER_PASSWORD"]
 
     def user(person: str) -> int:
@@ -329,17 +329,95 @@ def recovery(s: Stack) -> str:
     assert p.enter("external", new) == DENIED, "the new password worked before it was set"
     with mailbox(s.port + 25) as received:
         for person in ("blocked", "norole", "external"):
-            asked = requests.post(f"{reset}/request", json={"email": address[person]}, timeout=30)
+            asked = requests.post(f"{reset}/request", json={"email": address[person]}, headers=address_of_mine, timeout=30)
             assert asked.ok, f"{person} asks: {asked.status_code} {asked.text[:200]}"
         time.sleep(2)
     assert [to for to, _ in received] == [address["external"]], f"mail went to {[to for to, _ in received]}"
-    text = re.sub(r"<style.*?</style>|<[^>]+>", " ", received[0][1], flags=re.S)
-    code = re.search(r"\b\d{8}\b", text)
-    assert code, f"no code in the mail: {' '.join(text.split())[:300]}"
-    done = requests.post(f"{reset}/confirm", json={"email": address["external"], "codeOTP": code[0], "newPassword": new}, timeout=30)
+    code = code_in(received[0][1])
+    done = requests.post(f"{reset}/confirm", json={"email": address["external"], "codeOTP": code, "newPassword": new},
+                         headers=address_of_mine, timeout=30)
     assert done.ok, f"confirm: {done.status_code} {done.text[:200]}"
     after = open_session.get(f"{s.base}/backend/api/account").status_code
     ways = {which: isinstance(p.enter("external", password), requests.Session) for which, password in (("recovered", new), ("directory", p.directory))}
     assert ways == {"recovered": True, "directory": True} and after == 401, f"after the recovery: {ways}, the open session answers {after}"
     return ("the recovered password and the directory password both enter, and the open session was closed; "
             "a blocked user and one with no email in SITMUN get no mail")
+
+
+def own_address() -> dict[str, str]:
+    """An address of its own for each check: SITMUN takes five codes from one address every 15 minutes."""
+    return {"X-Forwarded-For": f"203.0.{100 + uuid.uuid4().int % 100}.{1 + uuid.uuid4().int % 250}"}
+
+
+def code_in(text: str) -> str:
+    return re.search(r"\b\d{8}\b", re.sub(r"<style.*?</style>|<[^>]+>", " ", text, flags=re.S))[0]
+
+
+def recovery_in_browser(s: Stack) -> str:
+    """The recovery screens of the viewer: three wrong codes, another code, and the new password. Also who is sent back with no role."""
+    p = people(s, "ldap+mail")
+    address, new = f"{p.name('local')}@sitmun.example", "Web-" + s.secrets["USER_PASSWORD"]
+    s.patch("users", int(s.sql(f"SELECT use_id FROM stm_user WHERE use_user = '{p.name('local')}'")[0][0]), email=address)
+    page = s.page()
+    page.set_extra_http_headers(own_address())
+
+    def press(text: str) -> None:
+        box = page.locator("button", has_text=text).last.bounding_box()
+        page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+
+    def confirm(code: str) -> None:
+        for name, value in (("code", code), ("password", new), ("password_confirmation", new)):
+            page.fill(f"input[name={name}]", value)
+        with page.expect_response(lambda r: "/password-reset/confirm" in r.url):
+            press("Guardar")
+
+    with mailbox(s.port + 25) as received:
+        page.goto(f"{s.base}/viewer/#/auth/login")
+        page.get_by_text("¿Contraseña olvidada?").click()
+        page.fill("input[name=mail]", address)
+        press("Reinicia la contraseña")
+        page.get_by_text("Si el correo electrónico existe, recibirás un código").wait_for()
+        press("Introduzca el código")
+        time.sleep(2)
+        first = code_in(received[0][1])
+        for _ in range(4):
+            confirm("99999999" if first != "99999999" else "11111111")
+        page.get_by_text("se han superado los intentos").wait_for()
+        shot = s.evidence(page, "recovery-resend")
+        press("Reenviar código")
+        page.get_by_text("Se ha enviado un nuevo código").wait_for()
+        time.sleep(2)
+    confirm(code_in(received[-1][1]))
+    page.get_by_text("Su contraseña ha sido cambiada con éxito").wait_for()
+
+    def sign_in(person: str, password: str) -> None:
+        page.goto(f"{s.base}/viewer/#/auth/login")
+        page.fill("input[name=username]", p.name(person))
+        page.fill("input[name=password]", password)
+        page.click("form .login-button button")
+
+    sign_in("local", new)
+    page.wait_for_url(re.compile("/user/dashboard"))
+    other = s.page()
+    page = other
+    sign_in("norole", p.directory)
+    page.wait_for_url(re.compile("auth/login.*session-expired"))
+    return f"three wrong codes, another code, and in with the new password ({shot}); a user with no role comes back to the login page"
+
+
+def recovery_limit(s: Stack) -> str:
+    """Six requests for one email, each from another address: with an account and without one the answers are the same."""
+    p = people(s, "ldap+mail")
+    known = f"limit-{p.stamp}@sitmun.example"
+    s.patch("users", int(s.sql(f"SELECT use_id FROM stm_user WHERE use_user = '{p.name('both')}'")[0][0]), email=known)
+    seen = {}
+    with mailbox(s.port + 25):
+        for n, email in enumerate((known, f"nobody-{p.stamp}@sitmun.example"), 1):
+            answers = [requests.post(f"{s.base}/backend/api/password-reset/{'resend' if i % 2 else 'request'}", json={"email": email},
+                                     headers={"X-Forwarded-For": f"203.0.{n}.{i + 1}"}, timeout=30) for i in range(6)]
+            seen[email] = [(a.status_code, a.text) for a in answers]
+            assert [a.status_code for a in answers] == [200] * 5 + [429], f"{email}: {[a.status_code for a in answers]}"
+            assert 0 < int(answers[5].headers["Retry-After"]) <= 180, f"Retry-After {answers[5].headers.get('Retry-After')}"
+    first, second = seen.values()
+    assert first == second, f"the answers differ: {seen}"
+    return "five requests from five addresses, then 429 with Retry-After, the same with and without an account"

@@ -65,11 +65,11 @@
   page: usuario/guias/crear-usuarios.md
   section: Pasos
   since: 1.3.1
-  claim: With no role no private application is listed
+  claim: The viewer sends a user with no role back to the login page
   quote: 5. Guarda y, en **Roles por Territorio**, añade al menos un
-  hash: 78149243f185
+  hash: 4ad177d2b75e
   check:
-    script: auth.roles_from_sitmun
+    script: auth.recovery_in_browser
 - id: guide-users.edition-app
   page: usuario/guias/crear-usuarios.md
   section: Dónde funciona cada forma de acceso
@@ -390,8 +390,8 @@
   section: Usuarios con dos contraseñas
   since: 1.3.1
   claim: Email recovery gives a directory user a SITMUN password; the directory password keeps working
-  quote: La recuperación de contraseña por correo también crea una co
-  hash: eb284d27dc0f
+  quote: La [recuperación de contraseña][recuperar-contrasena] por correo
+  hash: d093d9eac848
   check:
     script: auth.recovery
 - id: auth.ldap-search
@@ -442,3 +442,126 @@
   hash: dcf9d545a9f7
   check:
     manual: Set the variable, fail a login and read the backend log
+- id: guide-users.no-role
+  page: usuario/guias/crear-usuarios.md
+  section: Si alguien no puede entrar
+  since: 1.3.1
+  claim: A user with no role, or with expired positions, is sent back at once
+  quote: '| Entra en el visor y vuelve enseguida a la pantalla de inic'
+  hash: 826f60e87632
+  check: &id001
+    script: auth.recovery_in_browser
+- id: recovery.screens-1
+  page: usuario/guias/recuperar-contrasena.md
+  section: Pasos
+  since: 1.3.1
+  claim: The email is asked for
+  quote: 2. Escribe tu correo electrónico, no tu nombre de usuario, y
+  hash: f6f8fdf68b8a
+  check: *id001
+- id: recovery.screens-2
+  page: usuario/guias/recuperar-contrasena.md
+  section: Pasos
+  since: 1.3.1
+  claim: The code has 8 digits
+  quote: 4. Escribe el código de 8 cifras y la contraseña nueva dos v
+  hash: f9939ca181ad
+  check: *id001
+- id: recovery.screens-3
+  page: usuario/guias/recuperar-contrasena.md
+  section: Pasos
+  since: 1.3.1
+  claim: The new password signs in
+  quote: 5. Entra con la contraseña nueva.
+  hash: 4d20293f6d1c
+  check: *id001
+- id: recovery.screens-4
+  page: usuario/guias/recuperar-contrasena.md
+  section: Límites
+  since: 1.3.1
+  claim: Three tries, then another code is offered
+  quote: '- El código vale una hora y admite tres intentos. Después ap'
+  hash: 5d546984da3e
+  check: *id001
+- id: recovery.mail-1
+  page: usuario/guias/recuperar-contrasena.md
+  section: Pasos
+  since: 1.3.1
+  claim: The open sessions are closed
+  quote: Al guardar la contraseña nueva se cierran las sesiones que e
+  hash: 303268400e6d
+  check:
+    script: auth.recovery
+- id: recovery.mail-2
+  page: usuario/guias/recuperar-contrasena.md
+  section: Si el correo no llega
+  since: 1.3.1
+  claim: No mail without an email in SITMUN
+  quote: '| El usuario no tiene ese correo en SITMUN | El administrado'
+  hash: e6c23cb661ee
+  check:
+    script: auth.recovery
+- id: recovery.mail-3
+  page: usuario/guias/recuperar-contrasena.md
+  section: Si el correo no llega
+  since: 1.3.1
+  claim: No mail for a blocked user
+  quote: '| La cuenta está bloqueada | El administrador la desbloquea'
+  hash: f55db5ecdf4f
+  check:
+    script: auth.recovery
+- id: recovery.mail-4
+  page: usuario/guias/recuperar-contrasena.md
+  section: Usuarios de un directorio o de CAS
+  since: 1.3.1
+  claim: The directory password keeps working
+  quote: La recuperación no cambia la contraseña de LDAP, de Active D
+  hash: eec074963d97
+  check:
+    script: auth.recovery
+- id: recovery.limit
+  page: usuario/guias/recuperar-contrasena.md
+  section: Límites
+  since: 1.3.1
+  claim: Five requests every 15 minutes from one address
+  quote: '- Desde una misma dirección de red se pueden pedir cinco cód'
+  hash: ffd31db392a8
+  check:
+    manual: 'Ask for codes for six different emails from one address: the sixth answers 429. Then try a wrong code
+      six times: the sixth says to try again in a few minutes'
+- id: recovery.no-server
+  page: usuario/guias/recuperar-contrasena.md
+  section: Si el correo no llega
+  since: 1.3.1
+  claim: Without the mail profile the page says that the mail was not sent
+  quote: Si el visor muestra «Error al enviar el correo electrónico»,
+  hash: a07f7606bb98
+  check:
+    manual: 'On the ldap way ask for a code: the page says so'
+- id: recovery.mail-profile
+  page: usuario/instalacion/instalacion.md
+  section: Configuración
+  since: 1.3.1
+  claim: Recovery needs the mail profile and an email in the user
+  quote: '- `SPRING_PROFILES_ACTIVE`: perfiles del backend. Se añade `'
+  hash: '504602909748'
+  check:
+    script: auth.recovery
+- id: recovery.limit-email
+  page: usuario/guias/recuperar-contrasena.md
+  section: Límites
+  since: 1.3.1
+  claim: Five requests for one email, from any address, then one every 3 minutes, with or without an account
+  quote: '- Para un mismo correo se pueden pedir cinco códigos seguido'
+  hash: e915b521968a
+  check:
+    script: auth.recovery_limit
+- id: recovery.limit-message
+  page: usuario/guias/recuperar-contrasena.md
+  section: Límites
+  since: 1.3.1
+  claim: The viewer says that there were too many requests
+  quote: '- Si se supera un límite, el visor lo avisa y hay que espera'
+  hash: 46304d4a0876
+  check:
+    manual: 'On the ldap+mail way ask six times for one email in the viewer: the sixth shows the message'
