@@ -1,0 +1,35 @@
+# Login page and instance dialog of the edition app, for app-edicion.md.
+appId: org.sitmun.mobile.editor
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "instance-settings"
+    timeout: 120000
+- waitForAnimationToEnd
+- tapOn:
+    point: "88%,8%"
+- waitForAnimationToEnd
+- tapOn: "Cas"
+- waitForAnimationToEnd
+- tapOn:
+    id: "instance-settings"
+- extendedWaitUntil:
+    visible:
+      id: "instance-url"
+    timeout: 10000
+- tapOn:
+    id: "instance-url"
+- inputText: "https://sitmun.example.org/backend"
+- hideKeyboard
+- waitForAnimationToEnd
+- takeScreenshot: instance
+- tapOn:
+    id: "instance-register"
+- extendedWaitUntil:
+    visible:
+      id: "login-user"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: login

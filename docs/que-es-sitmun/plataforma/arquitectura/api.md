@@ -31,10 +31,30 @@ tras pasar las credenciales del usuario, un token de acceso JSON Web Token (JWT)
   responde 403.
   Para llamar al proxy, el cliente pide un token de corta duración con `POST /api/authenticate/proxy`.
 
+- **Límite de intentos fallidos**. `POST /api/authenticate`, `/api/authenticate/admin` y `/api/authenticate/mobile`
+  cuentan los inicios de sesión con credenciales incorrectas por nombre de usuario (desde cualquier dirección) y por
+  dirección del cliente (con cualquier usuario). Cuando se agota uno de los dos límites, responden 429 con la cabecera
+  `Retry-After` (en segundos) sin comprobar la contraseña. Un inicio de sesión correcto no cuenta.
+  Se configuran en el backend con las propiedades `sitmun.authentication.login-rate-limit.*`:
+
+    | Propiedad | Valor por defecto | Significado |
+    | --- | --- | --- |
+    | `enabled` | `true` | Activa los límites. |
+    | `window` | `15m` | Tiempo en que un límite agotado se recupera por completo. |
+    | `max-failures-per-username` | `10` | Intentos fallidos por nombre de usuario. |
+    | `max-failures-per-client` | `50` | Intentos fallidos por dirección del cliente. |
+
+    Cada límite recupera un intento cada `window / límite` (90 segundos por usuario con los valores por defecto).
+    Los contadores están en la memoria de cada backend y se vacían al reiniciarlo. Cualquiera que conozca un nombre de
+    usuario puede agotar su límite y dejar a ese usuario sin acceso hasta que se recupere.
+    La dirección del cliente es la que llega en `X-Forwarded-For` o `Forwarded`: el servidor web que publica el backend
+    debe fijar esas cabeceras y no dejar pasar las del cliente (ver [Instalación][instalacion-sitmun]).
+
 - **Autenticación local**. SITMUN almacena las contraseñas de los usuarios en la base de datos SITMUN usando un hash
   criptográfico ([bcrypt](https://en.wikipedia.org/wiki/Bcrypt)).
 
-- **Autenticación LDAP**. SITMUN admite la autenticación a través de un servidor LDAP (perfil Spring `ldap`).
+- **Autenticación LDAP**. SITMUN admite la autenticación a través de un servidor LDAP (perfil Spring `ldap`),
+  incluido Active Directory: ver [cómo se configura][acceso-ldap-cas].
 
 - **Autenticación OpenID Connect (OIDC)**. SITMUN admite la autenticación con uno o varios proveedores OIDC (perfil Spring `oidc`).
   El cliente consulta los métodos activos en `GET /api/auth/enabled-methods`.
@@ -90,27 +110,21 @@ usando un token de corta duración que se ha obtenido previamente mediante la [A
 Si no se autentica, se asume que la petición se ha realizado por un usuario que en el dominio de **SITMUN 3** se denomina
 *usuario público*.
 
-[](){ #problema-token-proxy-1-3-0 }
+[](){ #token-proxy-cambio-contrasena }
 
-!!! bug "Error conocido de SITMUN 1.3.0: 401 en el proxy con algunos usuarios (sitmun/sitmun#387)"
-    En la versión 1.3.0, el token de corta duración que el visor pide para el proxy no incluye la fecha del último cambio de contraseña.
-    Por eso, los usuarios con esa fecha registrada reciben 401 en todas las capas y tareas que el visor pide a través del proxy.
+El token del proxy incluye la fecha del último cambio de contraseña del usuario, igual que el de inicio de sesión.
+Si la contraseña cambia después de emitir el token, el backend lo rechaza cuando el proxy le pide la configuración,
+y el proxy responde con un error 401.
 
-    - **Usuarios afectados**: el usuario `admin` cuya contraseña se creó en el primer acceso (o con `SITMUN_BOOTSTRAP_ADMIN_PASSWORD`)
-      y cualquier usuario que haya restablecido su contraseña con la recuperación de contraseña.
-      Poner o cambiar la contraseña desde el formulario de usuarios no registra la fecha.
-    - **Alcance**: las capas de los servicios con «Usar proxy SITMUN» activado (la opción se activa sola en los servicios con
-      autenticación) y las tareas que el backend dirige al proxy: las consultas SQL, de API web (salvo las de API web sin
-      proxy, de ámbito `web-api-query-no-proxy`) y sobre capas, la edición de capas, y los localizadores y las tareas de más
-      información que usan SQL o una API.
-    - **No afectados**: el usuario público y las capas que el visor carga directamente, sin pasar por el proxy.
+En la versión 1.3.0, el token del proxy no incluía esa fecha. Por eso, los usuarios con la fecha registrada (el usuario
+`admin` cuya contraseña se creó en el primer acceso o con `SITMUN_BOOTSTRAP_ADMIN_PASSWORD`, y quien la restableció con
+la recuperación de contraseña) recibían un error 401 en todas las capas y tareas que el visor pedía a través del proxy.
+La versión 1.3.1 lo corrige.
 
-    No se puede evitar con la configuración. Seguimiento: [sitmun/sitmun#387](https://github.com/sitmun/sitmun/issues/387).
-
-!!! bug "Error conocido de SITMUN 1.3.0: `FORCE_USE_OF_PROXY` sin efecto (sitmun/sitmun#389)"
-    La variable `FORCE_USE_OF_PROXY` de Docker Compose no tiene efecto en la versión 1.3.0: Compose pasa su valor a una
-    propiedad que el backend no lee. Pasan por el proxy los servicios con «Usar proxy SITMUN» y las tareas que el backend
-    dirige al proxy (las de la lista anterior). Seguimiento: [sitmun/sitmun#389](https://github.com/sitmun/sitmun/issues/389).
+Pasan por el proxy los servicios con «Usar proxy SITMUN» y las tareas que el backend dirige al proxy: las consultas
+SQL, de API web (salvo las de ámbito `web-api-query-no-proxy`) y sobre capas, la edición de capas, y los localizadores
+y las tareas de más información que usan SQL o una API. No hay ninguna opción que obligue a todos los servicios a pasar
+por el proxy: la variable `FORCE_USE_OF_PROXY` de las versiones anteriores ya no existe.
 
 ### Aspectos globales
 
@@ -179,6 +193,10 @@ en la [API de Autenticación][api-de-autenticacion] y envía la cabecera `X-SITM
 La documentación interactiva de todos los endpoints está en Swagger UI (`/swagger-ui/index.html` en el backend).
 
 ### Funcionalidades {#api-de-administracion-funcionalidades}
+
+- **Creación y modificación**. `POST` en una colección crea siempre un elemento nuevo: si el backend genera los
+  identificadores de esa colección, no tiene en cuenta el `id` del cuerpo. Para modificar un elemento se usa `PUT` o
+  `PATCH` en su dirección. En esas colecciones, un `PUT` a un `id` que no existe responde 405.
 
 - **Gestión de usuarios**. CRUD completo de usuarios con roles y permisos.
 

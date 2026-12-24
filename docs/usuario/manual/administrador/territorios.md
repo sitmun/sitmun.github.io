@@ -24,19 +24,17 @@ Estos dos elementos van asociados a:
 - **CRS**: el sistema de referencia en el que se expresan las coordenadas anteriores (por ejemplo, EPSG:4326).
 - **Nivel de Zoom por defecto**: el nivel de zoom con el que se abre el mapa.
 
-El CRS del territorio, si está definido, sustituye al de la aplicación. El formulario de la aplicación no tiene campos de extensión ni de zoom; sin embargo, la relación entre una aplicación y un territorio puede guardar su propia extensión inicial, que sustituye a la del territorio. En la versión 1.3.0 el administrador no muestra ese campo: solo puede venir de los datos cargados en la base de datos.
+El CRS del territorio, si está definido, sustituye al de la aplicación. El formulario de la aplicación no tiene campos de extensión ni de zoom; sin embargo, la relación entre una aplicación y un territorio puede guardar su propia extensión inicial, que sustituye a la del territorio. El administrador no muestra ese campo: solo puede venir de los datos cargados en la base de datos.
 
 Complementariamente, existe la opción de definir también otros parámetros de configuración:
 
-- **Descripción**
+- **Descripción**: el visor la muestra en la página del territorio, sobre sus aplicaciones. La página se abre con el botón de información de cada territorio en la lista de territorios de una aplicación y en el diálogo de territorios del panel.
 - **Dirección**
-- **Territorio bloqueado**: según su descripción, un territorio bloqueado no aparece en las listas de territorios de los clientes ni da acceso a la configuración del visor para ese territorio. Un territorio nuevo se crea bloqueado por defecto; la opción se desactiva en los territorios que deban usarse.
-
-    !!! bug "Error conocido de SITMUN 1.3.0: territorio bloqueado (sitmun/sitmun#376)"
-        En la versión 1.3.0 esta opción no tiene efecto: un territorio bloqueado sigue apareciendo y el visor sigue recibiendo su configuración
-        ([sitmun/sitmun#376](https://github.com/sitmun/sitmun/issues/376)).
+- **Territorio bloqueado**: un territorio bloqueado no aparece en las listas de territorios de los clientes, y el visor no recibe su configuración ni accede a sus capas y tareas a través del proxy. Un territorio nuevo se crea bloqueado por defecto; la opción se desactiva en los territorios que deban usarse.
 - **Logo**
 - **Observaciones**
+
+![Formulario de un territorio, con la opción Territorio bloqueado](img/territorios-formulario.webp){ loading=lazy }
 
 En otras pestañas se detallan las relaciones con los otros elementos existentes en la plataforma:
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from lib import GUIDE_IMG, INSTALL_IMG, Abort, Ctx, shot
+from lib import CLIENT_IMG, DRAWN, GUIDE_IMG, INSTALL_IMG, VIEWPORT, Abort, Ctx, serve, shot
 
 def before_login(c: Ctx) -> None:
     """Runs before the script logs in.
@@ -48,6 +48,13 @@ def before_login(c: Ctx) -> None:
     Ctx(login, c.base, c.password, c.only).save(
         "primera-entrada-login", login.locator("mat-card").first, pad=40, folder=GUIDE_IMG)
     context.close()
+
+
+@shot
+def cuadro_de_mando(c: Ctx) -> None:
+    """The dashboard of a new installation, before other steps add services."""
+    c.admin("dashboard")
+    c.save("primera-entrada-cuadro-mando", folder=GUIDE_IMG)
 
 
 # Example records created through the admin interface.
@@ -669,7 +676,7 @@ def visor_controles(c: Ctx) -> None:
         save_form(c)
 
 
-LEFT_BAR = {"x": 0, "y": 116, "width": 420, "height": 510}
+LEFT_BAR = {"x": 0, "y": 116, "width": 420, "height": 620}
 PALMA = (2.6502, 39.5696)
 BOTTOM_RIGHT = {"x": 1000, "y": 780, "width": 440, "height": 220}
 
@@ -696,7 +703,7 @@ def visor_basicas(c: Ctx) -> None:
     c.map(SDI_APP, SDI_TERRITORY)
     c.center(*PALMA, 20)
 
-    c.mark(p.locator(".tc-ctl-nav").first)
+    c.mark(p.locator(".tc-ctl-nav-home-btn"), p.locator(".tc-ctl-nav-btn-zoomout"), span=True)
     c.save("basicas-navigation-bar", clip=LEFT_BAR)
     c.mark(p.locator(".tc-ctl-fscreen-btn").first)
     c.save("basicas-full-screen", clip=LEFT_BAR)
@@ -704,14 +711,10 @@ def visor_basicas(c: Ctx) -> None:
     c.save("basicas-3d", clip=LEFT_BAR)
     c.mark(p.locator(".tc-ctl-scl").first)
     c.save("basicas-scale", clip=BOTTOM_RIGHT)
-    # In 1.3.0 the scale covers the scale bar when an app has both controls;
-    # hide the scale to show what an app with only the scale bar displays.
-    p.evaluate("document.querySelector('.tc-ctl-scl').style.visibility = 'hidden'")
     c.mark(p.locator(".tc-ctl-sb").first)
     c.save("basicas-scale-bar", clip=BOTTOM_RIGHT)
-    p.evaluate("document.querySelector('.tc-ctl-scl').style.visibility = ''")
 
-    c.center(2.95, 39.62, 150)
+    c.center(2.95, 39.62, 40)
     p.locator("h1[title='Mapa situación']").click()
     p.wait_for_timeout(8000)
     c.mark(p.locator(".tc-ctl-ovmap").first)
@@ -769,7 +772,13 @@ def visor_capas(c: Ctx) -> None:
     c.mark(p.locator(".tc-right-panel .tc-ctl-tctr-datldr").first)
     c.save("basicas-data-loader", clip={"x": 900, "y": 740, "width": 540, "height": 260})
 
-    # basicas-legend: not retaken; the 1.3.0 legend panel stays empty (sitmun/sitmun#375).
+    p.locator("h1.tc-panel-tab[title='Capas']").click()
+    p.locator("#legend-tab").click()
+    legend = p.locator(".tc-ctl-legend:visible").first
+    legend.locator("img, canvas").first.wait_for()
+    p.wait_for_timeout(1500)
+    c.mark(legend)
+    c.save("basicas-legend", clip={"x": 0, "y": 64, "width": 900, "height": 560})
 
 
 LEFT_PANEL = {"x": 0, "y": 64, "width": 620, "height": 560}
@@ -831,7 +840,6 @@ def visor_herramientas(c: Ctx) -> None:
 
 @shot
 def visor_informacion(c: Ctx) -> None:
-    # basicas-search: not retaken; search finds nothing in 1.3.0 (sitmun/sitmun#352).
     p = c.page
     c.map(SDI_APP, SDI_TERRITORY)
     p.locator("h1.tc-panel-tab[title='Capas']").click()
@@ -871,6 +879,21 @@ def click_monument(c: Ctx) -> None:
     point = c.center(*TORRE_GALMES, 2)
     p.mouse.click(point["x"], point["y"])
     p.wait_for_timeout(8000)
+
+
+@shot
+def visor_buscar(c: Ctx) -> None:
+    """Search a town and show its suggestions over the map."""
+    p = c.page
+    c.map(SDI_APP, SDI_TERRITORY)
+    c.center(*PALMA, 20)
+    box = p.locator(".tc-ctl-search-txt:visible").first
+    box.click()
+    box.press_sequentially("Inca", delay=80)
+    p.locator("li:visible", has_text="Illes Balears").first.wait_for(timeout=30000)
+    p.wait_for_timeout(1500)
+    c.mark(p.locator(".tc-ctl-search-box:visible").first)
+    c.save("basicas-search", clip={"x": 0, "y": 0, "width": 900, "height": 560})
 
 
 MIA_PANEL = ".sitmun-mia-popup-overlay.sitmun-mia-popup-visible"
@@ -975,20 +998,89 @@ def aplicacion_mantenimiento(c: Ctx) -> None:
         set_maintenance(False)
 
 
+@shot
+def aplicacion_cambio_idioma(c: Ctx) -> None:
+    """The question before the language changes on an open map."""
+    p = c.page
+    c.map(SDI_APP, SDI_TERRITORY)
+    c.center(*PALMA, 20)
+    p.locator("button.language-toolbar-button").first.click()
+    p.get_by_role("menuitem", name="Catalán").click()
+    p.get_by_role("dialog").wait_for()
+    p.wait_for_timeout(600)
+    c.save("aplicacion-cambio-idioma", clip={"x": 0, "y": 0, "width": 1440, "height": 720})
+    p.get_by_role("dialog").get_by_role("button").first.click()
+
+
+@shot
+def visor_incrustado(c: Ctx) -> None:
+    """A municipal web page with the map in an iframe."""
+    page = c.page.context.new_page()
+    page.goto(serve(f"""<!doctype html><html lang="es"><meta charset="utf-8">
+      <style>body {{ font: 17px/1.5 Georgia, serif; margin: 0; color: #222 }} header {{ background: #24506b; color: #fff; padding: 18px 60px; font-size: 24px }}
+      main {{ padding: 20px 60px }} iframe {{ border: 1px solid #999 }}</style>
+      <header>Ayuntamiento de ejemplo</header><main><h1>Mapa del municipio</h1><p>Consulte el territorio en el mapa interactivo.</p>
+      <iframe src="{c.base}/viewer/#/embedded-map/{SDI_APP}/{SDI_TERRITORY}/es" width="1000" height="600"></iframe></main></html>"""))
+    frame = next(f for f in page.frames if "/viewer/" in f.url)
+    frame.wait_for_function("() => { const m = window.TC && TC.Map.get(document.querySelector('.tc-map')); return m && m.isLoaded; }", timeout=90000)
+    frame.evaluate(DRAWN)
+    frame.evaluate("""() => { const m = TC.Map.get(document.querySelector('.tc-map'));
+      const v = m.wrap.map.getView(); v.setCenter(TC.Util.reproject([2.95, 39.62], 'EPSG:4326', m.crs)); v.setResolution(100); }""")
+    frame.evaluate(DRAWN)
+    page.wait_for_timeout(1500)
+    outer = Ctx(page, c.base, c.password, c.only)
+    outer.written = c.written
+    outer.save("visor-mapa-incrustado", clip={"x": 0, "y": 0, "width": 1120, "height": 860}, folder=CLIENT_IMG)
+    page.close()
+
+
+@shot
+def territorios(c: Ctx) -> None:
+    p = c.page
+    c.admin(f"territory/{MIA_APP_TERRITORY}/territoryForm")
+    blocked = p.locator("mat-slide-toggle[formcontrolname=blocked]")
+    blocked.scroll_into_view_if_needed()
+    c.highlight(blocked)
+    c.save("territorios-formulario", c.content)
+
+
+@shot
+def tareas_titulo(c: Ctx) -> None:
+    """A locator's name, for the administrator, and its visible title, for the viewer."""
+    p = c.page
+    c.admin("tasksLocator")
+    search(c, LOCATOR)
+    p.locator("mat-sidenav-content [role=row]").get_by_role("link", name=LOCATOR, exact=True).last.click()
+    c.settle()
+    type_in(c, "title", "Patrimonio de la Humanidad")
+    c.highlight(p.locator("mat-form-field:has([formcontrolname=name])"), p.locator("mat-form-field:has([formcontrolname=title])"))
+    c.save("tareas-titulo-visible", p.locator("mat-sidenav-content mat-card").first)
+
+
 # --- Guía "Primer proyecto" ---------------------------------------------------------------
 # Steps that only show existing forms reuse the manual's images; these are the rest.
 
 @shot
 def guia_primer_proyecto(c: Ctx) -> None:
     p = c.page
-    c.admin("dashboard")
-    c.save("primera-entrada-cuadro-mando", folder=GUIDE_IMG)
-
     c.admin("territory/-1/territoryForm")
     type_in(c, "name", "Ayuntamiento de ejemplo")
     type_in(c, "code", "99999")
     choose(c, "typeId", "Ayuntamiento")
+    p.locator("mat-slide-toggle[formcontrolname=blocked] button").click()
+    for control, value in (("extentMinX", "564669"), ("extentMaxX", "628044"), ("extentMinY", "4405298"),
+                           ("extentMaxY", "4439292"), ("srs", "EPSG:25831")):
+        field = p.locator(f"mat-sidenav-content [formcontrolname={control}]").first
+        field.focus()  # its label covers the field, so a click misses it
+        field.press_sequentially(value)
+    # The extension is at the end of a long form.
+    p.set_viewport_size({**VIEWPORT, "height": 1140})
+    field.blur()
+    p.locator("mat-sidenav-content [formcontrolname=name]").first.scroll_into_view_if_needed()
+    p.locator("mat-sidenav-content").evaluate("e => e.scrollTo(0, 0)")
+    p.wait_for_timeout(600)
     c.save("paso-1-territorio", c.content, folder=GUIDE_IMG)
+    p.set_viewport_size(VIEWPORT)
 
     c.admin("role/-1/roleForm")
     type_in(c, "name", "Visor público")
@@ -1012,6 +1104,7 @@ def guia_primer_proyecto(c: Ctx) -> None:
     c.save("paso-7-aplicacion-fondos", c.content, folder=GUIDE_IMG)
 
     c.map(SDI_APP, SDI_TERRITORY)
+    c.center(2.95, 39.62, 60)
     c.save("paso-8-visor", folder=GUIDE_IMG)
 
 

@@ -63,18 +63,16 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
           cambiarla después, ver [Conexión a PostgreSQL falla](solucion-problemas.md#conexion-a-postgresql-falla)).
           Conviene que la contraseña no tenga `$`: Compose lo interpreta como el inicio de una variable y, aunque se
           escriba `$$`, la comprobación de salud de Oracle lo vuelve a interpretar;
-        - <a id="cerrar-puertos"></a>se cierran al exterior los puertos 9001 a 9005 (backend, proxy y bases de datos): Compose los publica, pero solo
-          el 9000 tiene que ser accesible. En Linux, Docker publica los puertos por delante de ufw y firewalld, así que
+        - <a id="cerrar-puertos"></a>se cierran al exterior los puertos 9003 a 9005 de las bases de datos: Compose los publica, pero solo
+          el 9000 tiene que ser accesible. El backend y el proxy no publican ningún puerto: se llega a ellos a través del `front`,
+          en `/backend/` y `/middleware/`. En Linux, Docker publica los puertos por delante de ufw y firewalld, así que
           la regla del cortafuegos va en la cadena `DOCKER-USER`; otra opción es publicarlos solo en `127.0.0.1` con un
           `compose.override.yaml` (ver [Puerto ya en uso](solucion-problemas.md#puerto-ya-en-uso)). La base de datos Oracle
           tiene además fija la contraseña de `SYS` y `SYSTEM` (`password`).
 
         `setup.sh` y `setup.ps1` añaden a `.env` los tres secretos que faltan:
         `SITMUN_USER_SECRET`, `MIDDLEWARE_SECRET` y `SITMUN_MBTILES_JOB_HANDLE_SECRET`.
-        Docker Compose no arranca si falta alguno. Antes de ejecutar `setup.sh` o `setup.ps1`, el `.env` debe acabar con un
-        salto de línea: si no, por un error de la versión 1.3.0
-        ([sitmun/sitmun#390](https://github.com/sitmun/sitmun/issues/390)), el script añade el primer secreto a continuación de la última línea y la estropea. Si no se
-        está seguro, se comprueba después que cada clave está en su propia línea.
+        Docker Compose no arranca si falta alguno.
 
     3. Se arranca la plataforma con las imágenes publicadas:
 
@@ -85,13 +83,13 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     4. Se espera a que el backend responda con `"status":"UP"`. La primera vez tarda unos minutos, mientras crea la base de datos (con Oracle, algo más: la base de datos tarda en arrancar):
 
         ```bash
-        curl http://localhost:9001/api/dashboard/health
+        curl http://localhost:9000/backend/api/dashboard/health
         ```
 
         En PowerShell se usa `curl.exe` en lugar de `curl`.
 
     5. El administrador está en <http://localhost:9000/admin/> y el visor en <http://localhost:9000/viewer/> (o en la dirección pública configurada).
-       La documentación de la API (Swagger UI) está en <http://localhost:9001/swagger-ui/index.html>.
+       Con los perfiles de desarrollo (`profiles/development-*.env`), la documentación de la API (Swagger UI) está en <http://localhost:9001/swagger-ui/index.html>.
 
     ## Primer acceso al administrador { #docker-primer-acceso }
 
@@ -101,8 +99,8 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     o definir `SITMUN_BOOTSTRAP_ADMIN_PASSWORD` (y, opcionalmente, `SITMUN_BOOTSTRAP_LANGUAGE`) en `.env` antes de arrancar.
     La contraseña debe tener entre 8 y 50 caracteres y no puede coincidir con el nombre de usuario (`admin`, sin distinguir mayúsculas): si no cumple, el backend solo lo anota
     en su registro y la primera visita sigue pidiendo crearla.
-    Esas variables se quitan de `.env` cuando `GET /api/setup/status` responde `"firstRun": false` (en el puerto 9001 o,
-    a través del contenedor `front`, en `/backend/api/setup/status`).
+    Esas variables se quitan de `.env` cuando `GET /api/setup/status` responde `"firstRun": false` (a través del contenedor
+    `front`, en `/backend/api/setup/status`; con los perfiles de desarrollo, también en el puerto 9001).
 
     ![Primer acceso: idioma por defecto](img/primer-acceso-idioma.webp){ loading=lazy }
 
@@ -161,8 +159,14 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     LOCAL_PORT=127.0.0.1:9000
     ```
 
+    El proxy inverso debe enviar la dirección del cliente en `X-Forwarded-For` o en `Forwarded` y sustituir la que mande el
+    propio cliente, como hace el ejemplo con `$remote_addr`. `front` pasa esas cabeceras sin cambios al backend, que cuenta
+    por esa dirección los [límites de intentos de inicio de sesión][api-de-autenticacion-funcionalidades]. Si el proxy no la
+    envía, el backend cuenta todos los intentos fallidos como si vinieran de `front`, y todos los usuarios comparten el límite
+    por dirección.
+
     `LOCAL_PORT=127.0.0.1:9000` publica el puerto 9000 solo en la propia máquina, de modo que únicamente el proxy inverso
-    llega al `front`. No afecta a los puertos 9001 a 9005 (backend, proxy y bases de datos), que Compose sigue publicando en
+    llega al `front`. No afecta a los puertos 9003 a 9005 de las bases de datos, que Compose sigue publicando en
     todas las interfaces: se cierran como se explica en [Pasos de instalación](#cerrar-puertos). Un ejemplo para nginx:
 
     ```nginx
@@ -176,6 +180,7 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         location / {
             proxy_pass http://127.0.0.1:9000;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
             proxy_set_header Forwarded "";
         }
     }
@@ -186,8 +191,8 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
     Los servicios están definidos en el archivo `compose.yaml`:
 
     - `front`: servidor web *nginx* en el puerto 9000. Publica el visor (`/viewer/`) y el administrador (`/admin/`) y enruta `/backend/` al `backend` y `/middleware/` al `proxy`.
-    - `backend`: API de Autenticación, autorización, configuración y administración (puerto 9001).
-    - `proxy`: SITMUN Proxy Middleware (la API de Proxy), que se comunica con el `backend` (puerto 9002).
+    - `backend`: API de Autenticación, autorización, configuración y administración. No publica ningún puerto; con los perfiles de desarrollo, el 9001 (`compose.dev-ports.yaml`).
+    - `proxy`: SITMUN Proxy Middleware (la API de Proxy), que se comunica con el `backend`. No publica ningún puerto; con los perfiles de desarrollo, el 9002.
     - `postgres`: base de datos PostgreSQL 16 en el volumen `pgdata` (puerto 9003, perfil `postgres`).
     - `oracle`: base de datos Oracle 23 Free (puerto 9004, perfil `oracle`).
     - `example`: base de datos PostgreSQL de ejemplo (puerto 9005, perfil `demo`).
@@ -233,15 +238,15 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
       la recuperación de contraseña del visor; sin él, «¿Contraseña olvidada?» acaba en error. El servidor de correo se configura
       con las propiedades `spring.mail.*` y `sitmun.recover-password.mail.from` en un archivo `application-mail.yml` dentro de
       la carpeta de configuración del perfil (por ejemplo `profiles/postgres/`); el cifrado y la autenticación están
-      desactivados por defecto (ver [Servidor de correo](#docker-servidor-de-correo)). Los usuarios necesitan un correo electrónico.
+      desactivados por defecto (ver [Servidor de correo](#docker-servidor-de-correo)). Los usuarios necesitan un correo electrónico
+      (ver [Recuperar la contraseña][recuperar-contrasena]).
     - `SITMUN_USER_SECRET`, `MIDDLEWARE_SECRET`, `SITMUN_MBTILES_JOB_HANDLE_SECRET`: secretos obligatorios (los genera `setup.sh`).
       `SITMUN_USER_SECRET` y `MIDDLEWARE_SECRET` deben tener al menos 32 caracteres: si `SITMUN_USER_SECRET` es más corto, el
       backend no arranca; si lo es `MIDDLEWARE_SECRET`, no arrancan el backend ni el proxy. Como los contenedores tienen
       `restart: always`, se reinician en bucle: el error se ve con `docker compose logs backend` (o `proxy`).
-    - `FORCE_USE_OF_PROXY`: no tiene efecto en la 1.3.0. Compose pasa su valor a una propiedad que el backend no lee
-      ([sitmun/sitmun#389](https://github.com/sitmun/sitmun/issues/389)), así que `true` no obliga a usar el proxy. Solo pasan
-      por el proxy los servicios con «Usar proxy SITMUN» y las tareas que el backend dirige al proxy, como las consultas
-      SQL.
+    - `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`: servidores externos, separados por comas, a los que el backend y el proxy
+      se conectan sin comprobar el certificado ni el nombre del servidor, por ejemplo uno con un certificado autofirmado.
+      `*` quita la comprobación para todos. Vacía por defecto: se comprueban todos.
 
     ### Servidor de correo { #docker-servidor-de-correo }
 
@@ -298,18 +303,24 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
 
     ## Actualizar desde 1.2.x { #docker-actualizar-desde-1-2 }
 
-    Se actualiza directamente desde 1.2.8 o 1.2.9; una versión anterior se actualiza antes a 1.2.8. La 1.3.0 se instala con el
-    repositorio único `sitmun/sitmun`, que no usa la carpeta ni el volumen de datos de `sitmun-application-stack`. Los pasos:
+    Se actualiza en un solo paso desde cualquier versión publicada entre la 1.1.1 y la 1.2.9, sin instalar versiones
+    intermedias; la 1.1.0 no se puede actualizar. La versión 1.3 se instala con el repositorio único `sitmun/sitmun`, que
+    no usa la carpeta ni el volumen de datos de `sitmun-application-stack`. Los pasos:
 
-    1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) de la instalación 1.2.x.
-    2. Se detiene la instalación 1.2.x, porque publica los mismos puertos (9001 a 9005) que la 1.3.0. En la carpeta antigua:
+    1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) de la instalación 1.2.x
+        y, con la versión antigua aún en marcha, se ejecuta la comprobación de solo lectura de
+        [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md)
+        (`upgrade-check.postgresql.sql` o `upgrade-check.oracle.sql`) con el idioma de los textos de la base de datos.
+        Indica la versión instalada, si se puede actualizar y qué hay que corregir antes; se corrige y se vuelve a ejecutar
+        hasta que la última línea diga `READY`.
+    2. Se detiene la instalación 1.2.x, porque publica puertos que la nueva instalación también usa, como los de las bases de datos (9003 a 9005). En la carpeta antigua:
 
         ```bash
         docker compose down
         ```
 
         Se ejecuta sin `-v`, para que el volumen antiguo siga ahí como copia de respaldo.
-    3. En la carpeta de `sitmun/sitmun`, se copia el `.env` anterior (que debe acabar con un salto de línea, por [sitmun/sitmun#390](https://github.com/sitmun/sitmun/issues/390)) y se ejecuta
+    3. En la carpeta de `sitmun/sitmun`, se copia el `.env` anterior y se ejecuta
         `setup.sh` (o `setup.ps1`), que añade los secretos que la 1.3.0 exige y la 1.2.x no tenía (`MIDDLEWARE_SECRET`,
         `SITMUN_MBTILES_JOB_HANDLE_SECRET`). Sin ellos, Compose no arranca.
         `setup.sh` no cambia los secretos que ya hay en el `.env`, ni siquiera si están en blanco o son cortos. Si
@@ -326,23 +337,30 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         restaurar, el backend crea una base de datos nueva y vacía en lugar de actualizar la anterior.
     6. Se arranca el resto: `docker compose up -d --pull always --no-build`. El backend actualiza la base de datos al arrancar.
 
-    La actualización también se detiene, sin cambiar nada, si la tabla `STM_LOG` tiene filas que apuntan a elementos
-    borrados (la guía de actualización da la consulta para encontrarlas; solo se comprueba en una base de datos 1.2.8 o en
-    una Oracle que se quedó a medias en 1.2.9) o si dos capas comparten el mismo estilo
-    (`shared geo_styid`). Además, la 1.3.0 comprueba los certificados de los servidores externos: uno con un certificado
-    autofirmado necesita `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`, que Compose 1.3.0 no pasa al backend
-    ([sitmun/sitmun#378](https://github.com/sitmun/sitmun/issues/378)).
+    La actualización también se detiene, sin cambiar nada, si dos capas comparten el mismo estilo (`shared geo_styid`);
+    la comprobación lo avisa antes. El registro de uso se conserva tal cual, aunque tenga filas de elementos borrados.
+    Además, desde la 1.3.0 el backend y el proxy comprueban los certificados de los servidores
+    externos: para un servidor con un certificado autofirmado se pone en `.env` `SITMUN_CLIENT_UNSAFE_ALLOWED_HOSTS`
+    (ver [Configuración](#docker-configuracion)).
 
-    En Oracle 11 o 21 (19c no se ha probado), una base de datos que ya se actualizó a 1.2.9 queda con la actualización
-    incompleta, porque un cambio de 1.2.9 usa sintaxis de Oracle 23. Para actualizarla se sigue el caso de una base de
-    datos 1.2.8. Los detalles de cada caso están en
-    [docs/upgrade](https://github.com/sitmun/sitmun/tree/main/docs/upgrade).
+    Una base de datos 1.1.1, 1.2.0 o 1.2.1 se convierte primero al formato de la 1.2.2. Si una columna que pasa a ser
+    obligatoria tiene valores vacíos, la actualización se detiene sin cambiar nada y nombra esas columnas. Esta conversión
+    solo se ha probado con los datos de demostración de esas versiones, así que conviene probarla antes en una copia.
+
+    En Oracle 11g a 21c, una base de datos 1.2.9 que se quedó a medias en el paso `22c_document_export_codelists` se
+    actualiza tal como está, sin terminar antes la 1.2.9. Las versiones 1.2.2 a 1.2.6 no se instalan en esos servidores;
+    una base de datos de esas versiones que se corrigió a mano para instalarla también se actualiza. Las versiones 1.1.1 a
+    1.2.1 tampoco se instalan en ellos, y no se ha probado su actualización. Los detalles de cada
+    caso, y la tabla de versiones y servidores probados, están en
+    [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md).
 
     ## Actualizar a otra versión 1.3.x { #docker-actualizar-1-3 }
 
     Dentro de la serie 1.3 se actualiza en la misma carpeta del repositorio. Los pasos (con `v1.3.x` la versión nueva):
 
     1. Se hace una [copia de seguridad de la base de datos](solucion-problemas.md#backup-de-base-de-datos) y se guarda el `.env`.
+        La comprobación de [docs/upgrade](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md) también sirve
+        para una base de datos 1.3.0.
     2. Se descargan las etiquetas y se cambia a la versión nueva:
 
         ```bash
@@ -361,6 +379,58 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
         ```
 
         Si se arrancó el *showcase*, se añade `-p sitmun-showcase` después de `docker compose`.
+
+    !!! warning "Al actualizar desde 1.3.0: territorios bloqueados"
+        Hasta la 1.3.0, **Territorio bloqueado** no tenía efecto. Desde la 1.3.1, un territorio bloqueado deja de verse en el
+        visor, y la actualización no cambia los datos. Antes de actualizar se listan con
+        `SELECT ter_id, ter_name FROM stm_territory WHERE ter_blocked = true` (en Oracle, `= 1`) y se desbloquean los que
+        deban seguir visibles.
+
+    !!! warning "Al actualizar desde 1.3.0: estilos de capa"
+        Hasta la 1.3.0, el visor enviaba `STYLES` vacío en GetMap. Desde la 1.3.1 pide por su nombre el estilo por
+        defecto de cada capa WMS (ver [Estilos][admin-capas-estilos]). Una capa registrada desde su servicio tiene
+        marcado como estilo por defecto el primero que anunciaba el servicio; si el servidor ya no ofrece ese estilo,
+        la capa deja de dibujarse. Las capas registradas desde la 1.3.1 no tienen estilo por defecto. Antes de actualizar
+        se listan con
+        `SELECT g.geo_id, g.geo_name, g.geo_layers, s.sgi_name FROM stm_geoinfo g JOIN stm_sty_gi s ON s.sgi_giid = g.geo_id WHERE s.sgi_default = true`
+        (en Oracle, `= 1`) y se comprueba cada estilo en el GetCapabilities del servicio.
+
+    !!! warning "Al actualizar desde 1.3.0: parámetros de servicios y capas"
+        Desde la 1.3.1 cada fila de parámetros tiene un uso y una regla (ver
+        [Parámetros de configuración][admin-servicios-parametros]), y el proxy no deja pasar un valor del cliente que
+        ninguna fila abre. La actualización no cambia nombres ni valores. Las filas de los tipos que usa el servicio
+        quedan como **Petición** y **Fijado por el administrador**; las de `OLPARAM` y `WMTS`, como **Control del
+        visor**. Una fila sin nombre OGC también pasa a **Control del visor**: hasta la 1.3.0 se enviaba al servidor y
+        desde la 1.3.1 ya no. Las de `VARY` y las de un tipo que el servicio no usa quedan **Inactivo**. El informe
+        [1.3.0-to-1.3.1-parameter-report.sql](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/1.3.0-to-1.3.1-parameter-report.sql)
+        lista esas filas y se ejecuta justo después de actualizar. Hasta la 1.3.0, un valor de más de 250 caracteres se
+        cortaba sin aviso; se revisan las filas cuyo valor mide exactamente 250. Las
+        [notas de actualización](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/1.3.0-to-1.3.1.md) tienen las
+        consultas y el detalle.
+
+    !!! warning "Al actualizar desde 1.3.0: consultas y ediciones WFS"
+        Tras la actualización, **Aceptar POST** queda en **No** y **Permitir Transaction** desactivado en todos los
+        servicios (ver [Peticiones a través del proxy][admin-servicios-peticiones-proxy]). Hasta la 1.3.0, quien podía
+        leer una capa podía también enviarle una transacción. Para seguir editando, en cada servicio editado se activa
+        **Permitir Transaction**, se da a los roles de edición acceso de **Lectura y escritura** a sus capas y se añade
+        la fila `NAMESPACES` con el prefijo de las capas. En los servicios WFS que el visor consulta con un cuerpo XML,
+        se pone **Aceptar POST** en **Usuarios autenticados**, o en **Todos** para un visor público.
+
+    !!! warning "Al actualizar desde 1.3.0: app móvil de edición"
+        La app se actualiza en todos los teléfonos a la vez que el servidor, y cada usuario inicia sesión una vez con
+        conexión antes de trabajar sin ella (ver [App móvil de edición][inicio-de-sesion-sin-conexion]).
+
+    !!! warning "Al actualizar desde 1.3.0: aplicaciones en mantenimiento"
+        Desde la 1.3.1, el mapa, los servicios y las tareas de una aplicación en **Modo mantenimiento** se deniegan a
+        todos (ver [Aplicación][admin-aplicacion]). Antes de actualizar se listan con
+        `SELECT app_id, app_name FROM stm_app WHERE app_unavailable = true` (en Oracle, `= 1`) y se quita el modo de
+        mantenimiento a las que deban seguir en uso.
+
+    !!! warning "Al actualizar desde 1.3.0: parámetros de las tareas"
+        Desde la 1.3.1 una tarea rechaza un parámetro del cliente que no declara. La actualización declara los que ya
+        usaban los datos de la 1.3.0: el texto de búsqueda y los filtros de cada localizador, y las variables de la
+        dirección de cada tarea de API con proxy. El registro del backend nombra las tareas cambiadas en una línea
+        `Declared client parameters on tasks [...]`.
 
     El backend actualiza la base de datos con Liquibase al arrancar. Si no arranca, el error se ve con
     `docker compose logs backend`; para volver a la versión anterior, se vuelve a la etiqueta anterior (paso 2), se arranca solo
@@ -606,7 +676,10 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
       esa ruta al proxy (`http://localhost:8082/`), quitando el prefijo en ambos casos;
     - enviar al backend y al proxy las cabeceras `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` y
       `X-Forwarded-Prefix` (`/backend` o `/middleware`) con la dirección pública. Sin ellas, detrás de HTTPS
-      la cookie de sesión pierde el atributo `Secure`.
+      la cookie de sesión pierde el atributo `Secure`;
+    - enviar al backend `X-Forwarded-For` con la dirección del cliente y quitar la cabecera `Forwarded` que mande el
+      cliente. El backend cuenta los intentos fallidos de inicio de sesión por esa dirección; si el cliente puede fijarla,
+      puede saltarse ese límite.
 
     La configuración que usa la imagen Docker es un ejemplo completo:
     [docker/front/config/default.conf.template](https://github.com/sitmun/sitmun/blob/main/docker/front/config/default.conf.template).

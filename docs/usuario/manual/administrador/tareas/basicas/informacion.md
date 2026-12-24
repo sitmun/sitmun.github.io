@@ -26,6 +26,8 @@ Permite obtener información mediante las capacidades de GetFeatureInfo (GFI) de
 
 - Control API SITNA: `sitna.featureInfo`
 
+La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene **Activo al inicio** (el control responde a los clics en el mapa en cuanto se abre), **Mantener resaltado** (las entidades encontradas siguen resaltadas al cerrar los resultados), **Compartir resultados** y **Elevación** (los resultados muestran la elevación del punto consultado, con los mismos valores que **Elevación** en [Dibujar, Medir y Modificar](herramientas.md#draw-measure-and-modify)).
+
 Además de tener esta tarea básica asignada a los roles y territorios correspondientes, para poder visualizar la información GFI es necesario realizar previamente los siguientes pasos.
 
 **Paso 1: activar la visualización de datos alfanuméricos de la capa**
@@ -40,10 +42,7 @@ En el menú de [árboles][admin-arboles] se localiza el nodo de la capa para la 
 
 ![Opción Consultable del nodo del árbol](../../img/basicas-feature-info-arbol.webp){ loading=lazy }
 
-!!! bug "Error conocido de SITMUN 1.3.0: consulta de capas desactivada (sitmun/sitmun#377)"
-    En la versión 1.3.0 el visor no aplica esta opción del nodo: la capa se consulta aunque esté desactivada
-    ([sitmun/sitmun#377](https://github.com/sitmun/sitmun/issues/377)). Lo que sí impide la consulta es desactivar
-    la opción de la capa del paso 1.
+Si el nodo no es consultable, el visor no consulta la capa aunque la opción del paso 1 esté activa. En el visor, el usuario también puede desactivar la consulta de una capa desde **Capas**.
 
 Una vez configuradas la capa y el árbol, al hacer clic sobre un elemento de la capa en cuestión, se visualizará la información GetFeatureInfo (GFI) del elemento o de los elementos seleccionados.
 
@@ -62,6 +61,8 @@ Para definir un More Info Advanced (MIA), además de asignar a esta tarea los pe
 Permite seleccionar varias entidades a la vez, con un punto, una línea o un polígono, y obtener su información. La selección con un punto consulta las capas WMS con GetFeatureInfo; la selección con una línea o un polígono necesita que el servidor de la capa WMS la publique también como WFS.
 
 - Control API SITNA: `sitna.multiFeatureInfo`
+
+La pestaña de opciones de la tarea tiene las mismas opciones que [Información de entidad](#feature-info) y **Modos de selección**: **Por punto**, **Por línea** y **Por recinto**, cada uno **Sin definir**, **Sí** o **No**. Un modo sin definir se ofrece, como en el valor por defecto del visor.
 
 ## Ventana emergente (Popup) { #popup }
 

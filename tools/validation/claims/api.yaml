@@ -1,0 +1,99 @@
+- id: login.limit-counting
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: Failed logins count per username (any address) and per client address (any user); when either limit is
+    spent all three authenticate endpoints answer 429 with Retry-After in seconds without checking the password;
+    a correct login does not count
+  quote: '- **Límite de intentos fallidos**. `POST /api/authenticate`,'
+  hash: 14aed4bfaae9
+  check:
+    script: login.limits
+- id: login.limit-enabled-default
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: login-rate-limit.enabled is true by default
+  quote: '| `enabled` | `true` | Activa los límites. |'
+  hash: ca469b6e50e9
+  check:
+    script: login.limits
+- id: login.limit-window
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: window is 15m by default
+  quote: '| `window` | `15m` | Tiempo en que un límite agotado se recu'
+  hash: 6b70564ac86e
+  check:
+    script: login.defaults_in_source
+- id: login.limit-username
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: 10 failures per username by default
+  quote: '| `max-failures-per-username` | `10` | Intentos fallidos por'
+  hash: 0cc26ac3a0ec
+  check:
+    script: login.limits
+- id: login.limit-client
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: 50 failures per client address by default
+  quote: '| `max-failures-per-client` | `50` | Intentos fallidos por d'
+  hash: 4b550a886412
+  check:
+    script: login.limits_per_client
+- id: login.limit-refill
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: One attempt comes back every 90 s per username; counters live in memory and a backend restart empties them;
+    X-Forwarded-For and Forwarded choose the client address
+  quote: Cada límite recupera un intento cada `window / límite` (90 s
+  hash: e109ebafe94c
+  check:
+    script: login.refill_and_restart
+- id: proxy.token-password-change
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: API de Proxy
+  since: 1.3.1
+  claim: A proxy token issued before a password change is answered 401 by the proxy
+  quote: El token del proxy incluye la fecha del último cambio de con
+  hash: 33691bff04d9
+  check:
+    script: proxy.password_change
+- id: proxy.token-admin-1-3-0
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: API de Proxy
+  since: 1.3.1
+  fixes:
+  - 387
+  claim: The admin whose password comes from first access gets proxied layers in 1.3.1 (401 in 1.3.0)
+  quote: En la versión 1.3.0, el token del proxy no incluía esa fecha
+  hash: 6f54f8e87456
+  check:
+    script: proxy.admin_token
+- id: proxy.what-goes-through
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: API de Proxy
+  since: 1.3.1
+  fixes:
+  - 389
+  claim: Only services with the proxy option and the tasks the backend sends there use the proxy; FORCE_USE_OF_PROXY
+    no longer exists
+  quote: Pasan por el proxy los servicios con «Usar proxy SITMUN» y l
+  hash: e6891d89ce0a
+  check:
+    manual: Open an application with a proxied and a direct layer and a proxied task; the network tab shows /middleware
+      only for the proxied ones. install.no_force_proxy covers the removed variable
+- id: api.post-and-put-ids
+  page: que-es-sitmun/plataforma/arquitectura/api.md
+  section: Funcionalidades
+  since: 1.3.1
+  claim: POST ignores the body id; PUT to an unknown id answers 405
+  quote: '- **Creación y modificación**. `POST` en una colección crea'
+  hash: 5ff8b554d8a7
+  check:
+    script: api.ids

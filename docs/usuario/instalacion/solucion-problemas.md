@@ -69,18 +69,17 @@ netstat -ano | findstr :9000  # Windows
 # Otra opción: detener el proceso que usa el puerto.
 ```
 
-Los puertos 9001 a 9005 están fijos en `compose.yaml`. Para cambiarlos, o para publicarlos solo en `127.0.0.1`, se crea
-un `compose.override.yaml` junto a `compose.yaml` con la etiqueta `!override`; sin ella, Compose añade el puerto nuevo
-al antiguo en lugar de sustituirlo:
+Los puertos 9003 a 9005 de las bases de datos están fijos en `compose.yaml`. El backend y el proxy solo publican el 9001 y el
+9002 con los perfiles de desarrollo, que cargan `compose.dev-ports.yaml`. Para cambiar un puerto, o para publicarlo solo
+en `127.0.0.1`, se crea un `compose.override.yaml` junto a `compose.yaml` con la etiqueta `!override`; sin ella, Compose
+añade el puerto nuevo al antiguo en lugar de sustituirlo:
 
 ```yaml
 services:
-  backend:
+  postgres:
     ports: !override
-      - "127.0.0.1:9001:8080"
+      - "127.0.0.1:9003:5432"
 ```
-
-Si cambia el puerto del backend, cambian también las direcciones de comprobación (`/api/dashboard/health`) y de Swagger.
 
 ### Problemas de memoria
 
@@ -154,8 +153,8 @@ En Oracle, `ALTER USER sitmun3 IDENTIFIED BY "<nueva contraseña>"`.
 **Soluciones:**
 
 Primero se revisa el error en `docker compose logs backend`.
-Para una actualización desde la versión 1.2.8 o 1.2.9, se sigue la [guía de actualización](https://github.com/sitmun/sitmun/tree/main/docs/upgrade),
-que explica `SITMUN_UPGRADE_DEFAULT_LANGUAGE`.
+Para una actualización desde una versión 1.x, se sigue la [guía de actualización](https://github.com/sitmun/sitmun/blob/dev/docs/upgrade/README.md):
+su comprobación de solo lectura indica qué corregir, y su tabla de errores del registro dice qué hacer con cada uno.
 
 !!! danger "El comando siguiente borra todos los datos de SITMUN"
     `DROP SCHEMA public CASCADE` elimina todas las tablas: usuarios, territorios, servicios, capas, tareas y aplicaciones.
@@ -176,13 +175,25 @@ docker compose restart backend
 **Síntomas:**
 
 - Error 401 Unauthorized.
+- Error 429 Too Many Requests.
 - El inicio de sesión no funciona.
 
 **Soluciones:**
 
+Un 429 indica que se han superado los intentos fallidos permitidos: por defecto, 10 por nombre de usuario y 50 por
+dirección de cliente. El visor, el administrador y la app de edición muestran «Demasiados intentos fallidos de inicio de
+sesión. Vuelva a intentarlo más tarde», aunque la contraseña sea correcta. Con esos valores se recupera un intento cada
+90 segundos por usuario y cada 18 segundos por dirección. Los contadores se vacían al reiniciar el backend. Las
+propiedades para cambiar los límites están en [API de Autenticación][api-de-autenticacion-funcionalidades].
+
+Si el 429 aparece a la vez para todos los usuarios, el backend está contando todos los intentos en la misma dirección. La
+toma de `X-Forwarded-For` o `Forwarded`, y el contenedor `front` pasa esas cabeceras sin cambios: si nadie las envía, la
+dirección es la de `front`. El proxy inverso que publica SITMUN debe enviar la dirección del cliente (ver
+[Publicar con HTTPS detrás de un proxy inverso](instalacion.md#docker-https)).
+
 ```bash
 # Comprobar que el backend está en marcha
-curl http://localhost:9001/api/dashboard/health
+curl http://localhost:9000/backend/api/dashboard/health
 
 # Revisar el registro del backend
 docker compose logs backend
@@ -191,7 +202,7 @@ docker compose logs backend
 # En producción, la contraseña de admin se crea en la primera visita a /admin/
 # (o con SITMUN_BOOTSTRAP_ADMIN_PASSWORD en .env antes de arrancar).
 # "firstRun": true indica que aún no se ha hecho esa primera visita.
-curl http://localhost:9001/api/setup/status
+curl http://localhost:9000/backend/api/setup/status
 ```
 
 ### La sesión se cierra o el token deja de ser válido { #token-jwt-invalido }
@@ -204,6 +215,7 @@ curl http://localhost:9001/api/setup/status
 **Soluciones:**
 
 - Las sesiones se firman con `SITMUN_USER_SECRET`. Si el secreto cambia (por ejemplo, al regenerar `.env`), todas las sesiones dejan de ser válidas. La primera petición con la cookie antigua responde 401 y la borra; después, basta con volver a iniciar sesión.
+- Si la contraseña del usuario ha cambiado, sus sesiones abiertas se cierran, también la del navegador en el que la cambió. Se vuelve a iniciar sesión con la contraseña nueva.
 - Si el navegador conserva una sesión antigua, se borran las cookies del sitio o se prueba en una ventana privada.
 - En el visor, un usuario cuyo puesto en el territorio ha caducado (**Fecha de baja**) pierde la sesión al renovarla: ver [Usuarios](../manual/administrador/usuarios.md).
 
