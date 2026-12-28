@@ -396,10 +396,24 @@ Los repositorios antiguos por componente (`sitmun-application-stack`, `sitmun-ba
 
     1. En el servidor antiguo, se hace la [copia de la base de datos](solucion-problemas.md#backup-de-base-de-datos).
     2. En el nuevo, se clona el repositorio en la misma versión (`--branch v1.3.0`).
-    3. Se copian el `.env` (así los secretos son los mismos y las sesiones siguen válidas), el `compose.override.yaml` (si
-        existe) y los archivos propios de `profiles/` (por ejemplo `application-mail.yml`).
-    4. Se arranca solo la base de datos y se restaura la copia.
-    5. Se arranca el resto.
+    3. En la carpeta del repositorio del servidor nuevo se copian la copia de seguridad (`backup.sql`), el `.env` (así los
+        secretos son los mismos y las sesiones siguen válidas), el `compose.override.yaml` (si existe) y los archivos
+        propios de `profiles/` (por ejemplo `application-mail.yml`).
+    4. Se arranca solo la base de datos y se espera a que esté lista:
+
+        ```bash
+        docker compose up -d --wait postgres
+        ```
+
+    5. Se restaura la copia:
+
+        ```bash
+        docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U sitmun3 sitmun3 < backup.sql
+        ```
+
+        Con otro usuario u otra base de datos, o con Oracle, ver [Copia de seguridad](solucion-problemas.md#backup-de-base-de-datos).
+
+    6. Se arranca el resto con `docker compose up -d --pull always --no-build`.
 
     Si cambia la dirección, se actualizan `PUBLIC_*` y, si existe, el parámetro `proxy` de Sistema → Parámetros de
     configuración.
