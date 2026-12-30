@@ -371,20 +371,24 @@ puede restaurar en una base de datos vacía: antes se ejecuta el `DROP SCHEMA` d
 
 ### Copia del volumen de datos { #restaurar-configuracion }
 
-Copia completa del volumen de PostgreSQL, con todos los servicios parados:
+Copia completa del volumen de PostgreSQL, con todos los servicios parados.
+
+El volumen se llama `<proyecto>_pgdata`, y su nombre exacto se comprueba con `docker volume ls`. Si no es `sitmun_pgdata`, se cambia
+en los comandos siguientes. Con un nombre equivocado, Docker crea un volumen vacío y la copia no contiene los datos.
 
 ```bash
-# El volumen se llama <proyecto>_pgdata; se comprueba con: docker volume ls
 docker compose stop
 docker run --rm -v sitmun_pgdata:/data -v "$(pwd)":/backup alpine tar czf /backup/pgdata-backup.tar.gz -C /data .
 docker compose start
 ```
 
-Para restaurarla, también con los servicios parados, se vacía el volumen antes de extraer la copia:
+Para restaurarla, también con los servicios parados, se ejecutan los comandos siguientes. Los datos actuales del volumen se
+borran y se sustituyen por los de la copia. El segundo comando comprueba antes que el archivo de la copia se puede leer; si no se
+puede, muestra un error y no borra nada.
 
 ```bash
 docker compose stop
-docker run --rm -v sitmun_pgdata:/data -v "$(pwd)":/backup alpine sh -c "rm -rf /data/* /data/.[!.]* && tar xzf /backup/pgdata-backup.tar.gz -C /data"
+docker run --rm -v sitmun_pgdata:/data -v "$(pwd)":/backup alpine sh -c "tar tzf /backup/pgdata-backup.tar.gz > /dev/null && rm -rf /data/* /data/.[!.]* && tar xzf /backup/pgdata-backup.tar.gz -C /data"
 docker compose start
 ```
 
