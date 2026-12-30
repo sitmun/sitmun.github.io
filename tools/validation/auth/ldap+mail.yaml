@@ -1,0 +1,8 @@
+# LDAP with password recovery by email, over ldap.yaml. checks/auth.py receives the mail on this machine.
+services:
+  backend:
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres,ldap,mail
+      - SPRING_MAIL_HOST=host.docker.internal
+      - SPRING_MAIL_PORT=${MAIL_PORT}
+    extra_hosts: ["host.docker.internal:host-gateway"]

@@ -26,6 +26,8 @@ El diseño del contenido se define en la segunda pestaña, **Estructura del árb
 
 Para empezar es necesario crear una carpeta, ya que toda la información tiene que estar siempre incluida en una de ellas.
 
+Si el árbol tiene una sola carpeta en el primer nivel, el visor no la muestra: enseña directamente su contenido. Con dos o más carpetas en el primer nivel, las muestra todas.
+
 ![Crear una carpeta en la estructura del árbol](img/arboles-crear-carpeta.webp){ loading=lazy }
 
 Para que cada nuevo elemento se cargue en la estructura, se debe guardar previamente la carpeta.
@@ -34,7 +36,7 @@ Para que cada nuevo elemento se cargue en la estructura, se debe guardar previam
 
 Dentro de las carpetas se pueden crear otras subcarpetas o directamente capas de información cartográfica.
 
-El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS, pero solo para las capas de ese servicio que ya están registradas como capas de SITMUN; las demás se omiten sin aviso, aunque las carpetas se crean igualmente, vacías si hace falta. En la versión 1.3.0 los nodos creados no quedan enlazados a su capa: después de guardar, se elige la capa en **Cartografía** en cada uno.
+El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS o WFS, pero solo para las capas de ese servicio que ya están registradas como capas de SITMUN; las demás se omiten sin aviso, aunque las carpetas se crean igualmente, vacías si hace falta. Cada nodo creado queda enlazado a su capa.
 
 ![Botones para añadir una capa o una subcarpeta](img/arboles-anadir-elementos.webp){ loading=lazy }
 
@@ -43,6 +45,11 @@ Al crear una capa de información, lo más importante es indicar la capa, de ent
 ![Selección de la capa de un nodo](img/arboles-nodo-cartografia.webp){ loading=lazy }
 
 El campo **Nombre** del nodo es obligatorio y es el texto que el visor muestra en el árbol (o su traducción al idioma del visor), en lugar del nombre de la capa. Elegir la capa en **Cartografía** no lo rellena: sin **Nombre**, el nodo no se puede guardar. Para cambiar cómo se llama una capa en el árbol del visor, se cambia el **Nombre** de su nodo.
+
+[](){ #admin-arboles-estilo }
+En un nodo de una capa WMS o WMTS, el campo **Estilo**, junto a **Cartografía**, elige uno de los [estilos de la capa](capas.md#admin-capas-estilos), y el visor lo pide (en GetMap o en GetTile) en lugar del estilo por defecto de la capa. Con **Por defecto**, el nodo usa el estilo por defecto de la capa. Al abrir un árbol, el administrador avisa de los nodos cuyo estilo ya no está en su capa y los nombra; el visor los dibuja con el estilo por defecto de la capa hasta que se les elige otro.
+
+![Campo Estilo en el nodo de una capa](img/arboles-nodo-estilo.webp){ loading=lazy }
 
 Cada nodo tiene además estas opciones, dentro del panel plegado **Opciones de visualización**:
 

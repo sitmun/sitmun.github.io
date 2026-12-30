@@ -6,7 +6,7 @@ description: "Diseño de los servicios de SITMUN 3: autenticación, configuraci�
 
 Cada servicio expone la API del mismo nombre: el Servicio de Autenticación, la [API de Autenticación](api.md#api-de-autenticacion); el de Configuración y Autorización, la API de Configuración y Autorización; y el Servicio de Proxy, la API de Proxy.
 
-## Servicio de Autenticación
+## Servicio de Autenticación { #servicio-de-autenticacion }
 
 El **Servicio de Autenticación** permite que los usuarios se identifiquen en la plataforma SITMUN.
 Tras la identificación, este servicio devuelve un token de acceso [JSON web token](https://jwt.io/) (JWT)
@@ -107,10 +107,6 @@ La única excepción es el usuario denominado `público`, cuya autenticación es
 Es decir, en caso de no incluir un token de acceso JWT, se asume que se trata del usuario público (`public`).
 Además, todas las peticiones enviadas a través del **proxy** deben incluir
 un identificador de territorio y un identificador de aplicación.
-
-!!! bug "Error conocido de SITMUN 1.3.0: 401 en el proxy con algunos usuarios (sitmun/sitmun#387)"
-    En la versión 1.3.0, los usuarios con fecha de último cambio de contraseña registrada (`admin` con la contraseña creada en el primer acceso o con `SITMUN_BOOTSTRAP_ADMIN_PASSWORD`, y quien la haya restablecido con la recuperación de contraseña) reciben 401 en todas las capas y tareas que pasan por el proxy.
-    Los usuarios afectados y el alcance se explican en [la API de Proxy](api.md#problema-token-proxy-1-3-0). Seguimiento: [sitmun/sitmun#387](https://github.com/sitmun/sitmun/issues/387).
 
 El **proxy** actúa como adaptador, traduciendo las peticiones de los clientes SITMUN a un formato adecuado
 para los servicios y datos subyacentes.
@@ -275,7 +271,7 @@ El campo `parameters` contiene todos los parámetros que el proxy envía al serv
 fijos que añada el backend (por ejemplo, un filtro por territorio). En este ejemplo no hay parámetros fijos, así que
 coincide con los de la petición.
 
-Los campos `exp` y `vary` de la respuesta no los usa el proxy de la versión 1.3.0: pide la configuración al backend en cada petición.
+Los campos `exp` y `vary` de la respuesta no los usa el proxy: pide la configuración al backend en cada petición.
 
 Es decir:
 

@@ -1,0 +1,65 @@
+# SITMUN with Apereo CAS as its OpenID Connect provider. CAS takes its people from OpenLDAP; SITMUN never asks the directory.
+# CAS has one address, cas.localhost, for the browser and for the containers.
+services:
+  backend:
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres,oidc
+      - SITMUN_AUTHENTICATION_OIDC_FRONTENDREDIRECTURL=http://localhost:${FRONT_PORT}/viewer/#/callback
+      - SITMUN_AUTHENTICATION_OIDC_FRONTENDREDIRECTURLVIEWER=http://localhost:${FRONT_PORT}/viewer/#/callback
+      - SITMUN_AUTHENTICATION_OIDC_FRONTENDREDIRECTURLADMIN=http://localhost:${FRONT_PORT}/admin/#/callback
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_PROVIDERNAME=cas
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_DISPLAYNAME=CAS de prueba
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_ISSUERURI=http://cas.localhost:${CAS_PORT}/cas/oidc
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_AUTHORIZATIONURI=http://cas.localhost:${CAS_PORT}/cas/oidc/oidcAuthorize
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_TOKENURI=http://cas.localhost:${CAS_PORT}/cas/oidc/oidcAccessToken
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_USERINFOURI=http://cas.localhost:${CAS_PORT}/cas/oidc/oidcProfile
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_JWKSETURI=http://cas.localhost:${CAS_PORT}/cas/oidc/jwks
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_CLIENTID=sitmun
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_CLIENTSECRET=${USER_PASSWORD}
+      - SITMUN_AUTHENTICATION_OIDC_PROVIDERS_CAS_REDIRECTURI=http://localhost:${FRONT_PORT}/backend/login/oauth2/code/cas
+  cas:
+    image: sitmun-val-cas:7.3.0
+    mem_limit: 1500m
+    environment: {JVM_MEM_OPTS: "-Xms256m -Xmx900m"}
+    ports: ["127.0.0.1:${CAS_PORT}:${CAS_PORT}"]
+    networks: {default: {aliases: [cas.localhost]}}
+    configs:
+      - {source: cas_properties, target: /etc/cas/config/cas.properties}
+      - {source: cas_service, target: /etc/cas/services/sitmun-1.json}
+    depends_on: [openldap]
+configs:
+  cas_properties:
+    content: |
+      server.port=${CAS_PORT}
+      server.ssl.enabled=false
+      cas.server.name=http://cas.localhost:${CAS_PORT}
+      cas.server.prefix=http://cas.localhost:${CAS_PORT}/cas
+      # Plain HTTP: a browser drops a cookie marked SameSite=None that is not Secure.
+      cas.tgc.secure=false
+      cas.tgc.same-site-policy=Lax
+      cas.authn.oauth.session-replication.cookie.secure=false
+      cas.authn.oauth.session-replication.cookie.same-site-policy=Lax
+      cas.authn.accept.enabled=false
+      cas.authn.oidc.core.issuer=http://cas.localhost:${CAS_PORT}/cas/oidc
+      cas.authn.oidc.jwks.file-system.jwks-file=file:/tmp/keystore.jwks
+      cas.service-registry.json.location=file:/etc/cas/services
+      cas.service-registry.core.init-from-json=false
+      cas.authn.ldap[0].type=AUTHENTICATED
+      cas.authn.ldap[0].ldap-url=ldap://openldap:3890
+      cas.authn.ldap[0].base-dn=ou=personas,dc=sitmun,dc=example
+      cas.authn.ldap[0].search-filter=uid={user}
+      cas.authn.ldap[0].bind-dn=cn=admin,dc=sitmun,dc=example
+      cas.authn.ldap[0].bind-credential=${USER_PASSWORD}
+      cas.authn.ldap[0].principal-attribute-list=uid,cn,sn,mail
+  cas_service:
+    content: |
+      {
+        "@class": "org.apereo.cas.services.OidcRegisteredService",
+        "clientId": "sitmun",
+        "clientSecret": "${USER_PASSWORD}",
+        "serviceId": "http://localhost:${FRONT_PORT}/backend/login/oauth2/code/cas",
+        "name": "SITMUN",
+        "id": 1,
+        "bypassApprovalPrompt": true,
+        "scopes": ["java.util.HashSet", ["openid", "profile", "email"]]
+      }

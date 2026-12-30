@@ -1,0 +1,26 @@
+// Collects the CAS modules the published image does not have: OpenID Connect, LDAP and services in JSON files.
+plugins { id 'jvm-ecosystem' }
+
+def cas = providers.gradleProperty('casVersion').get()
+
+repositories { mavenCentral() }
+
+configurations {
+  modules {
+    attributes {
+      attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+      attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+      attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
+    }
+  }
+}
+
+dependencies {
+  modules platform("org.apereo.cas:cas-server-support-bom:$cas")
+  ['oidc', 'ldap', 'json-service-registry'].each { modules "org.apereo.cas:cas-server-support-$it:$cas" }
+}
+
+tasks.register('collect', Sync) {
+  from configurations.modules
+  into layout.buildDirectory.dir('modules')
+}

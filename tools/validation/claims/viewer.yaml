@@ -1,0 +1,84 @@
+- id: embedded.exists
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: The viewer has a page to embed a map in an iframe
+  quote: El visor tiene una página para incrustar un mapa en otra web
+  hash: 61b367407ea0
+  check:
+    script: viewer.embedded
+- id: embedded.address
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: The address is /viewer/#/embedded-map/app/territory/language
+  quote: '```text https://<servidor>/viewer/#/embedded-map/<aplicación'
+  hash: 14a76a01fbf0
+  check:
+    script: viewer.embedded
+- id: embedded.parameters
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: Application and territory are the numeric ids the admin shows; language is a SITMUN code
+  quote: '- `<aplicación>` y `<territorio>` son los identificadores nu'
+  hash: 3380c1b3e098
+  check:
+    script: viewer.embedded
+- id: embedded.no-login
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: No login, no way back to the dashboard, map and messages in the address language
+  quote: '- La página no pide identificación ni tiene vuelta al panel'
+  hash: 1689d5ee2dcb
+  check:
+    script: viewer.embedded
+- id: embedded.public-only
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: A private application shows «No puede abrir este mapa.» and loads no map
+  quote: '- Solo abre aplicaciones públicas: una aplicación **privada*'
+  hash: 4859076f3023
+  check:
+    script: viewer.embedded
+- id: embedded.iframe
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: The sample iframe shows the map in another site's page
+  quote: '```html <iframe src="https://<servidor>/viewer/#/embedded-ma'
+  hash: bccfd56c5feb
+  check:
+    script: viewer.embedded
+- id: embedded.headers
+  page: que-es-sitmun/plataforma/clientes/visor-web.md
+  section: Mapa incrustado
+  since: 1.3.1
+  claim: /viewer/ carries no X-Frame-Options and no CSP frame-ancestors
+  quote: Ni SITMUN ni el contenedor `front` de la [instalación con Do
+  hash: 25c001ab4190
+  check:
+    script: install.frame_headers
+- id: app.overview-default
+  page: usuario/manual/administrador/aplicacion.md
+  section: Información general
+  since: 1.3.1
+  fixes:
+  - 388
+  claim: The overview uses the first layer of the chosen group, else the first layer of the first background, WMTS
+    included
+  quote: El mapa de situación usa la primera capa del grupo elegido e
+  hash: 03ecafab6bf6
+  check:
+    e2e: e2e/viewer/overview-map-wmts.spec.ts
+- id: app.language-warning
+  page: usuario/manual/administrador/aplicacion.md
+  section: Encabezado
+  since: 1.3.1
+  claim: On a map the viewer asks before changing the language
+  quote: '- **Mostrar el botón de cambio de idioma**: en un mapa, el v'
+  hash: b286393469a5
+  check:
+    script: viewer.language_warning

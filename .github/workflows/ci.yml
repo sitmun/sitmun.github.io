@@ -87,6 +87,12 @@ jobs:
       # A link that climbs two or more folders breaks when either page moves; use autorefs.
       - name: Check that no page links by climbing two or more folders
         run: python .github/scripts/check_deep_links.py docs
+      # A claim marked <!-- pending-pr: N --> waits for sitmun/sitmun#N to reach dev; once it
+      # does, the claim is checked against dev and the marker deleted.
+      - name: Check that pending claims still wait for their pull requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .github/scripts/check_pending_claims.py docs
       # --strict checks links written in the Markdown sources; lychee also checks the
       # generated HTML (theme and template links, such as the announcement bar).
       # External links are checked weekly by links.yml so a flaky site can't block a deploy.

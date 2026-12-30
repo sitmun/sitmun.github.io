@@ -8,7 +8,7 @@ La tarea de localizador tiene la finalidad de ubicar un elemento en el mapa del 
 
 Este tipo de tarea depende de tener una [consulta](consulta.md) enlazada.
 
-Para crear un nuevo localizador, en primer lugar se deben definir los elementos identificadores y de organización interna dentro del administrador, indicando el nombre y el grupo de tareas del que formará parte. Estos datos se encuentran en **Información general**: el nombre puede tener cualquier valor descriptivo, mientras que el grupo de tareas ayuda a agruparlas y localizarlas internamente. El [grupo de tareas](../grupos-de-tareas.md) se debe haber creado con anterioridad.
+Para crear un nuevo localizador, en primer lugar se deben definir los elementos identificadores y de organización interna dentro del administrador, indicando el nombre y el grupo de tareas del que formará parte. Estos datos se encuentran en **Información general**: el nombre puede tener cualquier valor descriptivo, mientras que el grupo de tareas ayuda a agruparlas y localizarlas internamente. El **Título visible** es el texto del localizador en el desplegable del visor; si está vacío, el visor muestra el nombre (ver [Nombre y título visible](index.md#titulo-visible)). El [grupo de tareas](../grupos-de-tareas.md) se debe haber creado con anterioridad.
 
 ![Información general de una tarea de localizador](../img/localizador-general.webp){ loading=lazy }
 
@@ -44,11 +44,9 @@ Complementariamente se pueden activar las opciones de:
 - Activar parámetros del servicio.
 - Añadir otros parámetros a considerar.
 
-Además, están las pestañas **Roles** y **Territorios**, donde asignar los accesos que se deseen (ver [Roles](../roles.md) y [Territorios](../territorios.md)). El acceso se comprueba con los roles y territorios del localizador; la consulta enlazada no los necesita.
+La lista **Claves que envía el visor** muestra los parámetros que el visor puede enviar en una búsqueda: `text` y el parámetro de petición de cada filtro. Al guardar, cada uno queda declarado en el localizador, y el proxy rechaza cualquier otra clave.
 
-!!! bug "Error conocido de SITMUN 1.3.0: 401 en el proxy con algunos usuarios (sitmun/sitmun#387)"
-    Un usuario con fecha de último cambio de contraseña registrada recibe un error 401 en todas las capas y tareas que el visor pide a través de SITMUN Proxy Middleware, como este localizador y su consulta. Es el caso del usuario `admin` cuya contraseña se creó en el primer acceso (o con `SITMUN_BOOTSTRAP_ADMIN_PASSWORD`) y de cualquier usuario que la haya restablecido con la recuperación de contraseña; cambiar la contraseña desde el formulario de usuarios no registra esa fecha.
-    No hay solución en la configuración. No se ven afectados el usuario público ni las capas que el visor carga directamente. Más detalles en [la API de Proxy][problema-token-proxy-1-3-0] y en [sitmun/sitmun#387](https://github.com/sitmun/sitmun/issues/387).
+Además, están las pestañas **Roles** y **Territorios**, donde asignar los accesos que se deseen (ver [Roles](../roles.md) y [Territorios](../territorios.md)). El acceso se comprueba con los roles y territorios del localizador; la consulta enlazada no los necesita.
 
 En el visor, el localizador aparece en el panel de herramientas. El usuario elige el localizador, escribe el texto y, al pulsar un resultado, el mapa se centra en él:
 

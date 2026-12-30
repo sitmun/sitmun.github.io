@@ -1,0 +1,219 @@
+- id: services.details
+  page: usuario/manual/administrador/servicios.md
+  section: Información general
+  since: 1.3.1
+  claim: Obtener detalles appears for WMS, WFS and WMTS and fills in the form
+  quote: Un aspecto que puede resultar de interés es que, en el momen
+  hash: 1583d071539b
+  check:
+    script: admin.service_details
+- id: services.proxy-options
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: Three options under authentication, with effect only on a proxied service
+  quote: Debajo de la autenticación hay tres opciones más. Solo tiene
+  hash: ffe820647f50
+  check:
+    script: admin.service_proxy_options
+- id: services.accept-post
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: Aceptar POST decides who may send an XML body; GetCapabilities, WMS and WMTS never take one; with a layer
+    filter only beside a NARROW FILTER row
+  quote: '- **Aceptar POST** (solo WFS): quién puede enviar una consul'
+  hash: 168a76dd2d60
+  check:
+    script: proxy.accept_post
+- id: services.allow-transaction
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: Transaction needs the switch, a signed-in user with read and write access and the layer address; Aceptar
+    POST does not apply
+  quote: '- **Permitir Transaction** (solo WFS): deja editar entidades'
+  hash: bf20e2099a1e
+  check:
+    script: proxy.transaction
+- id: services.form-post
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: A form request is checked like the GET; sent on as a form or as a GET
+  quote: '- **Enviar las peticiones de formulario como POST**: un clie'
+  hash: 1e9167d9c403
+  check:
+    script: proxy.form_post
+- id: services.type-change
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: Changing the type from WFS resets both
+  quote: Al cambiar el tipo de un servicio WFS a otro, **Aceptar POST
+  hash: 7e3915741789
+  check:
+    script: admin.service_proxy_options
+- id: services.namespaces
+  page: usuario/manual/administrador/servicios.md
+  section: Peticiones a través del proxy
+  since: 1.3.1
+  claim: WFS editing needs a NAMESPACES row; an undeclared binding is refused; prefix matching with one or several
+    prefixes
+  quote: Un servicio WFS que se edita desde la [Edición WFS](tareas/b
+  hash: ab26c0ae0ff2
+  check:
+    script: proxy.namespaces
+- id: services.load-layers
+  page: usuario/manual/administrador/servicios.md
+  section: Capas
+  since: 1.3.1
+  fixes:
+  - 371
+  claim: Layers load from WMS, WFS and WMTS; WFS names of tab and buttons; WMTS lists ows:Identifier
+  quote: La carga automática funciona en los servicios WMS, WFS y WMT
+  hash: a5f4da083b06
+  check:
+    script: admin.service_load
+- id: services.styles-saved
+  page: usuario/manual/administrador/servicios.md
+  section: Capas
+  since: 1.3.1
+  fixes:
+  - 384
+  claim: Registering a WMS layer keeps all styles, titles and descriptions with no default; WMTS keeps all and marks
+    isDefault
+  quote: Al registrar una capa WMS se guardan también sus estilos, co
+  hash: 04fe69615565
+  check:
+    script: layers.styles_registered
+- id: params.row
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: Columns of a row and the 4000-character limit
+  quote: La pestaña **Parámetros de configuración** añade parámetros
+  hash: b0184236e753
+  check:
+    e2e: e2e/admin/forms/service-parameter-rules.spec.ts
+- id: params.use
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: Petición reaches the server, Control del visor only the viewer, Ambos both; without proxy the viewer gets
+    Petición rows
+  quote: '- **Usado por**: **Petición** (el proxy la envía al servidor'
+  hash: db466aca5a81
+  check:
+    script: params.use
+- id: params.rule
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: The rule says what the proxy does with the client's value
+  quote: '- **Quién lo fija**: qué hace el proxy con el valor que enví'
+  hash: 784d88ef34a5
+  check:
+    script: params.rules
+- id: params.fixed
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: 'FIXED: always the row''s value'
+  quote: '- **Fijado por el administrador**: el proxy envía siempre el'
+  hash: c3595a849d2f
+  check:
+    script: params.rules
+- id: params.default
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: 'DEFAULT: the row''s value unless the client sends an allowed one'
+  quote: '- **Valor por defecto, el cliente puede cambiarlo**: el prox'
+  hash: c33e03e60beb
+  check:
+    script: params.rules
+- id: params.client
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: 'CLIENT: the client''s value, refused outside the limits'
+  quote: '- **Cliente, dentro de límites**: el valor es del cliente, y'
+  hash: 41f656bc738d
+  check:
+    script: params.rules
+- id: params.deny
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: 'DENY: the parameter is removed'
+  quote: '- **Denegado**: el proxy quita el parámetro de la petición.'
+  hash: a0b563c5d7e5
+  check:
+    script: params.rules
+- id: params.narrow
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: 'NARROW only on FILTER, ENV, VIEWPARAMS: FILTER joined with And or sent alone; pairs sent plus allowed
+    client keys'
+  quote: '- **Restringido por el administrador**: solo en filas `FILTE'
+  hash: 75a14427d1d7
+  check:
+    script: params.narrow
+- id: params.allowed
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: Any, one of, numeric range, pattern
+  quote: '- **Valores permitidos al cliente**: **Cualquier valor**, **'
+  hash: 72f585b49f13
+  check:
+    script: params.rules
+- id: params.inactive
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: A row with no use or rule shows Inactivo and does nothing; STYLES and STYLE show the warning sign
+  quote: Una fila sin uso ni regla aparece como **Inactivo** y no hac
+  hash: 293a24d8ff4a
+  check:
+    script: params.rows_in_admin
+- id: params.variables
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: '#{…} is resolved for user, territory and application; a layer row replaces the service''s but cannot open
+    a fixed value'
+  quote: '`#{…}` en el valor de una fila que va al servidor se sustitu'
+  hash: e4724a79776f
+  check:
+    script: params.variables
+- id: params.need-proxy
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: Rows only the proxy can apply are refused without proxy, and the proxy cannot be turned off with them
+  quote: El administrador rechaza al guardar una fila que solo el pro
+  hash: b627069df1e9
+  check:
+    script: params.need_proxy
+- id: params.reason-shown
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: The admin shows the server's reason, such as ENV needs a proxied service
+  quote: Si el servidor rechaza una fila por una regla, el administra
+  hash: 70ceb56ea6fc
+  check:
+    script: params.need_proxy
+- id: params.matrixset
+  page: usuario/manual/administrador/servicios.md
+  section: Parámetros de configuración
+  since: 1.3.1
+  claim: matrixSet and format of type WMTS are needed; what happens without matrixSet; its value comes from the
+    capabilities
+  quote: En un servicio WMTS es necesario el parámetro `matrixSet` (y
+  hash: 4a208781a9bb
+  check:
+    script: viewer.broken_background

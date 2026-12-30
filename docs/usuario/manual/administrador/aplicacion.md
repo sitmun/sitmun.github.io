@@ -18,7 +18,7 @@ También se puede indicar un **punto de contacto** (el formulario no lo exige), 
 
 También se puede especificar la **institución responsable**, así como la URL de la imagen del logotipo. En la versión actual la aplicación de administración no permite subir esa imagen: hay que publicarla antes, por FTP o un sistema similar, en un servidor web desde el que sea accesible por su URL.
 
-Finalmente, existe la posibilidad de indicar que una aplicación es **privada** (solo accesible cuando se accede con un usuario registrado) y también la posibilidad de poner la aplicación en **modo de mantenimiento**, que impedirá que los usuarios puedan acceder a ella. En ese caso, los usuarios verán la siguiente pantalla:
+Finalmente, existe la posibilidad de indicar que una aplicación es **privada** (solo accesible cuando se accede con un usuario registrado) y también la posibilidad de poner la aplicación en **modo de mantenimiento**. Una aplicación en mantenimiento sigue en la lista de los clientes, con su mensaje de mantenimiento, pero su mapa, sus servicios y sus tareas se deniegan a todos los usuarios. Los usuarios verán la siguiente pantalla:
 
 ![Aplicación en mantenimiento en la lista del visor](img/aplicacion-mantenimiento.webp){ loading=lazy }
 
@@ -30,9 +30,7 @@ También se puede especificar un CRS concreto con el que trabajará la aplicaci�
 
 También se permite seleccionar el **mapa de situación** que se desea utilizar en esta aplicación. La lista de mapas de situación se obtiene de todos aquellos grupos que se han etiquetado como mapas de situación en el apartado [Permisos sobre las capas](permisos-capas.md).
 
-!!! bug "Error conocido de SITMUN 1.3.0: mapa de situación en blanco con WMTS (sitmun/sitmun#388)"
-    El mapa de situación usa la primera capa del grupo elegido en **Mapa de situación** y, si no hay grupo, la primera capa del primer mapa de fondo. Si esa capa es WMTS, el mapa de situación sale en blanco en la versión 1.3.0 ([sitmun/sitmun#388](https://github.com/sitmun/sitmun/issues/388)).
-    Para evitarlo, se crea en [Permisos sobre las capas](permisos-capas.md) un grupo de tipo «Mapa de situación» con una sola capa WMS y se elige en el campo **Mapa de situación** de la aplicación.
+El mapa de situación usa la primera capa del grupo elegido en **Mapa de situación** y, si no hay grupo, la primera capa del primer mapa de fondo.
 
 Por último, se puede definir cuál va a ser el comportamiento de la aplicación con los territorios hijos del territorio de referencia de dicha aplicación.
 
@@ -45,10 +43,12 @@ Se ofrecen diversas opciones de activación y desactivación para personalizar d
 - **Mostrar el logotipo de Sitmun**
 - **Mostrar el botón del menú de inicio**
 - **Mostrar el botón de cambio de territorio**
-- **Mostrar el botón de cambio de idioma**
+- **Mostrar el botón de cambio de idioma**: en un mapa, el visor pide confirmación antes de cambiar el idioma, porque el mapa se recarga en su estado inicial y se pierden las capas añadidas, las mediciones y las capas externas.
 - **Mostrar el botón de perfil**: da acceso a la página **Mi perfil** del visor, donde el usuario registrado puede cambiar su
   contraseña, su correo electrónico principal y sus datos en cada territorio.
 - **Mostrar el botón de desconexión**
+
+![Aviso del visor antes de cambiar el idioma de un mapa abierto](img/aplicacion-cambio-idioma.webp){ loading=lazy }
 
 En la misma pestaña se pueden añadir logotipos, por ejemplo el de la institución. Cada logotipo es una fila con **Nombre**, **Url** (la dirección de la imagen), **Posición** (**Izquierda** o **Derecha** del encabezado) y **Mostrar**.
 
@@ -56,7 +56,7 @@ En la misma pestaña se pueden añadir logotipos, por ejemplo el de la instituci
 
 La pestaña **Parámetros** guarda pares de nombre y valor. Cada fila tiene **Nombre**, **Valor** y **Tipo**, con tres tipos posibles: «Parámetro de aplicación móvil», «Parámetro de nomenclátor» y «Plantilla de impresión».
 
-En la versión 1.3.0 SITMUN guarda estos parámetros, pero ningún componente los usa: ni el visor, ni el proxy, ni las aplicaciones móviles. Añadirlos no cambia nada en la aplicación.
+SITMUN guarda estos parámetros, pero ningún componente los usa: ni el visor, ni el proxy, ni las aplicaciones móviles. Añadirlos no cambia nada en la aplicación.
 
 ## Roles
 

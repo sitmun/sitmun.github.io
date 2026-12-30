@@ -1,0 +1,10 @@
+# The OpenLDAP directory that ldap.yaml and cas.yaml use. checks/auth.py adds its people.
+services:
+  openldap:
+    image: osixia/openldap:2.6.15@sha256:b804ae8b3f3e50be7315916e929ad7b21897a2f7eb3a482096967f509c61d264
+    mem_limit: 200m
+    environment:
+      OPENLDAP_BOOTSTRAP_ORGANIZATION: SITMUN
+      OPENLDAP_BOOTSTRAP_SUFFIX: dc=sitmun,dc=example
+      OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED: ${USER_PASSWORD}
+      OPENLDAP_BOOTSTRAP_CONFIG_ROOT_PASSWORD_HASHED: ${USER_PASSWORD}

@@ -1,0 +1,230 @@
+- page: que-es-sitmun/plataforma/arquitectura/api.md
+  quote: '| Propiedad | Valor por defecto | Significado |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  quote: '!!! warning "Al actualizar desde la 1.3.0"'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: que-es-sitmun/plataforma/clientes/visor-web.md
+  quote: 'Ejemplo de inserción en otra web:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: territorios bloquead'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: estilos de capa"'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: parámetros de servic'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: consultas y edicione'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: aplicaciones en mant'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: parámetros de las ta'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/solucion-problemas.md
+  quote: '- Error 429 Too Many Requests.'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: Si la capa tiene al menos una fila, el proxy aplica estas re
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: En una capa WMS, el estilo que se pide en GetMap es el prime
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: Ejemplos, sin fila `STYLES` en **Parámetros de servicio** y
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: '| Tabla de **Estilos** de la capa | Capa `1` | Capa compuest'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/roles.md
+  quote: 'description: "Roles en el administrador de SITMUN 3: nombre'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/tareas/basicas/capas.md
+  quote: La pestaña de opciones de la tarea (ver [Parámetros][admin-b
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: 'La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: 'La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/tareas/basicas/navegacion.md
+  quote: 'La pestaña de opciones de la tarea (ver [Parámetros][admin-basicas-parametros]) tiene:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: que-es-sitmun/plataforma/arquitectura/diseno.md
+  quote: 'Los campos `exp` y `vary` de la respuesta no los usa el proxy:'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/arquitectura/index.md
+  quote: '```plantuml alt="Diagrama de secuencia del acceso a un WMS privado'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/hoja-de-ruta/index.md
+  quote: Todas las funcionalidades de esta tabla están disponibles
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/aplicacion.md
+  quote: SITMUN guarda estos parámetros, pero ningún componente
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/sistema.md
+  quote: '- `srs.default.identifier`, `srs.default.x`'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '!!! warning "Desactivada en el visor"'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: El visor desactiva este control en su configuración
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/index.md
+  quote: Estos tipos de tarea también existen y aparecen
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/tareas/index.md
+  quote: '- **Tarea de edición**: edición de datos'
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: usuario/manual/administrador/territorios.md
+  quote: El CRS del territorio, si está definido, sustituye
+  why: The passage only stopped naming version 1.3.0; the code still does the same
+- page: que-es-sitmun/plataforma/hoja-de-ruta/index.md
+  quote: '| **Edición gráfica y alfanumérica**'
+  why: The WFS Edit claims check that the viewer edits
+- page: que-es-sitmun/plataforma/clientes/app-edicion.md
+  quote: '![A la izquierda, el diálogo con la dirección del backend y el botón «Registrar»; a la derecha, el inicio
+    de sesión con la instancia registrada](img/app-edicion-inicio-sesion.webp)'
+  why: picture
+- page: que-es-sitmun/plataforma/clientes/visor-web.md
+  quote: '![Mapa de SITMUN incrustado en la web de un ayuntamiento](img/visor-mapa-incrustado.webp)'
+  why: picture
+- page: usuario/manual/administrador/aplicacion.md
+  quote: '![Aviso del visor antes de cambiar el idioma de un mapa abierto](img/aplicacion-cambio-idioma.webp)'
+  why: picture
+- page: usuario/manual/administrador/arboles.md
+  quote: '![Campo Estilo en el nodo de una capa](img/arboles-nodo-estilo.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Aviso de un nombre de capa que el servicio no publica](img/capas-nombre-no-publicado.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Campos de una capa con las casillas Mostrar y Editar](img/capas-campos.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![Pestaña Estilos de una capa, con un estilo por defecto](img/capas-estilos.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: 'La misma capa con su estilo por defecto y con el estilo que elige un nodo del árbol:'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/manual/administrador/capas.md
+  quote: '![Capa dibujada con su estilo por defecto: zonas rellenas y con etiqueta](img/capas-estilo-por-defecto.webp)'
+  why: picture
+- page: usuario/manual/administrador/capas.md
+  quote: '![La misma capa con el estilo de un nodo del árbol: solo el contorno](img/capas-estilo-nodo.webp)'
+  why: picture
+- page: usuario/manual/administrador/index.md
+  quote: '![Botón Duplicar con una capa seleccionada en la lista](img/general-duplicar.webp)'
+  why: picture
+- page: usuario/manual/administrador/permisos-capas.md
+  quote: '![Pestaña Roles de un grupo de permisos, con un rol de lectura y otro de lectura y escritura](img/permisos-roles.webp)'
+  why: picture
+- page: usuario/manual/administrador/servicios.md
+  quote: '![Opciones Aceptar POST y Permitir Transaction de un servicio WFS](img/servicios-peticiones-proxy.webp)'
+  why: picture
+- page: usuario/manual/administrador/servicios.md
+  quote: '![Parámetros de un servicio WMS: dos fijados por el administrador y un formato de imagen que el cliente
+    puede cambiar](img/servicios-parametros.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Condición de una consulta WFS: altura igual a 13](../../img/basicas-wfs-query-condiciones.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Resultados de una consulta WFS en el mapa y en una tabla](../../img/basicas-wfs-query-resultado.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/basicas/herramientas.md
+  quote: '![Edición de los atributos de una entidad en el visor](../../img/basicas-wfs-edit.webp)'
+  why: picture
+- page: usuario/manual/administrador/tareas/index.md
+  quote: '![Campos Nombre y Título visible de una tarea de localizador](../img/tareas-titulo-visible.webp)'
+  why: picture
+- page: usuario/manual/administrador/territorios.md
+  quote: '![Formulario de un territorio, con la opción Territorio bloqueado](img/territorios-formulario.webp)'
+  why: picture
+- page: usuario/manual/administrador/usuarios.md
+  quote: '![Pestaña Roles por Territorio de un usuario](img/usuarios-roles-territorio.webp)'
+  why: picture
+- page: usuario/instalacion/instalacion.md
+  quote: '!!! warning "Al actualizar desde 1.3.0: app móvil de edición"'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: 'description: "Cómo crear usuarios en SITMUN 3 según la forma'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: La conexión con el directorio o con CAS la prepara quien ins
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| La persona entra con | Nombre de usuario en SITMUN | Contr'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: 1. En el administrador, abre **Usuario** y pulsa **Nuevo**.
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: 2. Escribe el **Nombre de usuario** de la tabla.
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: 3. Rellena **Contraseña** solo si la persona va a entrar con
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| Forma de acceso | Visor | Administrador | App de edición |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/crear-usuarios.md
+  quote: '| Qué ocurre | Causa probable |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 'description: "Inicio de sesión en SITMUN 3: configuraciones'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '| Configuración | Perfil que se añade | Cómo entra la person'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '- El backend también llama a CAS, así que tiene que llegar a'
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 2. Entra con un usuario creado en SITMUN sin contraseña. Si
+  why: a step or a link; nothing to check beyond the claims around it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: 'Los demás ajustes están en [sitmun-backend/README.md](https:'
+  why: a step or a link; nothing to check beyond the claims around it
+- page: que-es-sitmun/plataforma/arquitectura/api.md
+  quote: '- **Autenticación LDAP**. SITMUN admite la autenticación'
+  why: a link to the page whose claims cover it
+- page: usuario/instalacion/acceso-ldap-cas.md
+  quote: '![Pantalla de inicio de sesión del visor'
+  why: a picture; auth.cas_in_browser takes the same one
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 'description: "Cómo recuperar la contraseña de SITMUN 3 desde'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: Quien ha olvidado su contraseña crea una nueva desde el viso
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 1. En la pantalla de inicio de sesión del visor, pulsa **¿Co
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: 3. Cuando llegue el correo, pulsa **Introduzca el código**.
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '![A la izquierda, la pantalla que pide el correo, con «Intro'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '![Pantalla del código después de agotar los intentos, con el'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: El visor muestra el mismo mensaje, «Si el correo electrónico
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '| Causa | Qué hacer |'
+  why: title, table header or lead-in; the claims on what follows cover it
+- page: usuario/guias/recuperar-contrasena.md
+  quote: '| El correo está en la carpeta de no deseados | Buscarlo ahí'
+  why: a step or advice; the claims around it cover what SITMUN does
+- page: usuario/guias/recuperar-contrasena.md
+  quote: El administrador también puede escribir una contraseña nueva
+  why: a step or advice; the claims around it cover what SITMUN does

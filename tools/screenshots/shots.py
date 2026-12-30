@@ -26,11 +26,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default="http://localhost:9000")
     ap.add_argument("--password-file", help="file with the admin password (required unless --list)")
+    ap.add_argument("--geoserver", help="address of the tools/validation GeoServer, for the example_* steps")
+    ap.add_argument("--geoserver-password-file", help="file with its admin password")
     ap.add_argument("--only", nargs="*", default=[])
     ap.add_argument("--list", action="store_true", help="list the steps and exit")
     args = ap.parse_args()
 
     import steps  # noqa: F401  (registers the @shot steps)
+    if args.geoserver or args.list:
+        import steps_examples  # noqa: F401
 
     if args.list:
         print("before_login  (first-run wizard and login page, before signing in)")
@@ -44,6 +48,9 @@ def main() -> int:
         context = browser.new_context(viewport=VIEWPORT, locale="es-ES", device_scale_factor=1)
         page = context.new_page()
         ctx = Ctx(page, args.base, password, set(args.only))
+        if args.geoserver:
+            ctx.geoserver = args.geoserver.rstrip("/")
+            ctx.geoserver_password = Path(args.geoserver_password_file).read_text().strip()
         failed = []
 
         try:

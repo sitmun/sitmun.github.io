@@ -1,0 +1,261 @@
+- id: layers.unknown-name
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: The admin warns under the field about names a WMS does not publish and still saves; the viewer warns and
+    draws the others without a proxy, none with it; no warning if the service is down
+  quote: '- **Capa o capas del servicio utilizadas**: nombre de una o'
+  hash: e8c01c5e7eb0
+  check:
+    script: layers.unknown_name
+- id: layers.field-rows
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: A field row has name, label, order and two boxes
+  quote: Cada fila es un campo de la capa, con su **Nombre**, su **Et
+  hash: 5580ddd25912
+  check:
+    script: layers.field_rows
+- id: layers.field-show
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: Mostrar shows the field with its label in feature info, WFS query and the WFS edit form
+  quote: '- **Mostrar**: el visor muestra el campo, con su etiqueta, e'
+  hash: b793c44f2b99
+  check:
+    e2e: e2e/viewer/gfi-field-list.spec.ts e2e/viewer/wfs-query-results.spec.ts
+- id: layers.field-edit
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: Editar lets read-and-write users change the value; without it the field is read only
+  quote: '- **Editar**: los usuarios con acceso de **Lectura y escritu'
+  hash: 7c6649bb29f2
+  check:
+    e2e: e2e/viewer/layer-field-settings.spec.ts
+- id: layers.field-boxes
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: Editar ticks Mostrar, clearing Mostrar clears Editar; new rows start shown except the geometry; namespace
+    and Opciones de formato are there
+  quote: Marcar **Editar** marca **Mostrar**, y desmarcar **Mostrar**
+  hash: 1100b2d65be3
+  check:
+    script: layers.field_rows
+- id: proxy.fields-read
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: Reads return only shown fields and geometry; filter or sort by another field is refused; GetFeatureInfo
+    must ask JSON or GML
+  quote: '- Las lecturas (GetFeature y GetFeatureInfo) devuelven solo'
+  hash: afbfecf9e099
+  check:
+    script: proxy.fields
+- id: proxy.fields-describe
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: DescribeFeatureType lists only shown or editable fields and geometry
+  quote: '- DescribeFeatureType lista solo los campos con **Mostrar**'
+  hash: b3b47f5adbd6
+  check:
+    script: proxy.fields
+- id: proxy.fields-transaction
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: A transaction loses values of fields without Editar, is refused if it names an unlisted field, and must
+    choose features by id
+  quote: '- En una transacción se descartan los valores de los campos'
+  hash: 4ffb5c4caf8e
+  check:
+    script: proxy.fields
+- id: layers.fields-no-proxy
+  page: usuario/manual/administrador/capas.md
+  section: Capas
+  since: 1.3.1
+  claim: Without proxy the viewer hides the fields but the response has them; upgraded rows are all shown
+  quote: Sin proxy, el visor oculta los campos sin **Mostrar**, pero
+  hash: 620f15246387
+  check:
+    script: layers.fields_no_proxy
+- id: layers.styles-tab
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: Columns of the Estilos tab, translations, and which default is marked on registering WMS and WMTS layers
+  quote: La pestaña **Estilos** lista los estilos de la capa con su *
+  hash: a8c380dab221
+  check:
+    script: layers.styles_registered
+- id: styles.getmap
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: GetMap STYLES is the default style once per layer name, or an empty entry per name; AMB topography needs
+    a default style
+  quote: En una capa WMS, el visor envía en GetMap el nombre del esti
+  hash: e15968056fe5
+  check:
+    script: styles.getmap
+- id: styles.row-overrides
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: With proxy a STYLES row replaces the value; WFS layers ignore the tab; the viewer gets no titles, descriptions
+    or other styles
+  quote: En un servicio con proxy, una fila `STYLES` en la pestaña **
+  hash: 91155fa62fa3
+  check:
+    script: styles.row
+- id: styles.order-1-row
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: First comes a STYLES row, on a proxied service
+  quote: 1. Una fila `STYLES` en **Parámetros de servicio** de la cap
+  hash: 9d8c464e62c3
+  check:
+    script: styles.row
+- id: styles.order-2-node
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: Then the tree node's style, if the layer still has it
+  quote: 2. El **Estilo** del nodo del árbol, si la capa todavía tien
+  hash: 8c67b623b7e5
+  check:
+    script: styles.node
+- id: styles.order-3-default
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: Then the layer's default style
+  quote: 3. El **Estilo por defecto** de la capa.
+  hash: 744b412ae4e6
+  check:
+    script: styles.getmap
+- id: styles.order-4-none
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: Else one empty entry per name and the server's own default
+  quote: '4. Ninguno: `STYLES` lleva una entrada vacía por cada nombre'
+  hash: 7c65b09c01a3
+  check:
+    script: styles.getmap
+- id: styles.repeated
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: The style is repeated once per layer name
+  quote: El estilo elegido se repite una vez por cada nombre de **Cap
+  hash: e437b94b5213
+  check:
+    script: styles.getmap
+- id: styles.composite
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: One style for every name of a composite layer; a name without it can answer StyleNotDefined and draw nothing;
+    a STYLES row can give one per name
+  quote: En una capa compuesta (varios nombres en **Capa o capas del
+  hash: f174926d5107
+  check:
+    script: styles.composite
+- id: styles.table-none
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: 'No styles: STYLES= and STYLES=,,'
+  quote: '| Sin estilos | `STYLES=` | `STYLES=,,` |'
+  hash: 17246bf874a6
+  check:
+    script: styles.getmap
+- id: styles.table-unmarked
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: 'Styles with none marked: STYLES= and STYLES=,,'
+  quote: '| `border` y `label`, ninguno marcado | `STYLES=` | `STYLES='
+  hash: ce582b4f5114
+  check:
+    script: styles.getmap
+- id: styles.table-marked
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: 'label marked: STYLES=label and label,label,label'
+  quote: '| `border` y `label`, `label` marcado como **Estilo por defe'
+  hash: '626294277304'
+  check:
+    script: styles.getmap
+- id: styles.unmarked-same
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: Unmarked styles send the same as no styles
+  quote: 'Tener estilos en la tabla no basta: si ninguno está marcado'
+  hash: d1fc76b94e43
+  check:
+    script: styles.getmap
+- id: styles.wmts
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: GetTile Style is the node's style, else the default; none or an unknown name gives the isDefault one
+  quote: En una capa WMTS, el visor envía en GetTile, como parámetro
+  hash: bdaccd7256f0
+  check:
+    e2e: e2e/viewer/layer-styles.spec.ts
+- id: styles.legend
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  fixes:
+  - 375
+  claim: The legend is the one of the requested style; with none, the first listed (WMS) or isDefault (WMTS)
+  quote: La leyenda de la capa en el visor es la del estilo que se pi
+  hash: 7b9a5388390b
+  check:
+    script: styles.legend
+- id: styles.delete-in-use
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: A style used by a tree node cannot be deleted; the message names it
+  quote: 'No se puede borrar un estilo que usa un nodo de árbol: el ad'
+  hash: 567bbf983c1b
+  check:
+    script: layers.delete_style_in_use
+- id: styles.diagnose
+  page: usuario/manual/administrador/capas.md
+  section: Estilos
+  since: 1.3.1
+  claim: How to read StylesNotDefined and StyleNotDefined and fix them
+  quote: Si una capa WMS no se dibuja en el visor, la respuesta de su
+  hash: ec8587d80c6c
+  check:
+    script: styles.composite
+- id: tree.single-top-folder
+  page: usuario/manual/administrador/arboles.md
+  section: Estructura del árbol
+  since: 1.3.1
+  claim: The viewer shows the content of a single top folder, not the folder; it shows two or more
+  quote: Si el árbol tiene una sola carpeta en el primer nivel
+  hash: 3db66f20cc56
+  check:
+    manual: Open a map whose tree has one top folder, then one whose tree has two, and compare the layer catalog
+- id: tree.load-from-service
+  page: usuario/manual/administrador/arboles.md
+  section: Estructura del árbol
+  since: 1.3.1
+  claim: Load from service adds nodes for the registered layers of a WMS or WFS service, linked to their layers
+  quote: El botón **Cargar desde servicio** crea los nodos a partir de un servicio WMS o WFS
+  hash: 75bec9456f06
+  check:
+    e2e: e2e/admin/forms/tree-load-from-service.spec.ts

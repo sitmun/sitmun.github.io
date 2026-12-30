@@ -1,0 +1,28 @@
+# SITMUN with an Active Directory domain, played by Samba. checks/auth.py adds its people.
+# AD names an entry by its full name (CN=Full Name), and people sign in with sAMAccountName.
+services:
+  backend:
+    environment:
+      - SPRING_PROFILES_ACTIVE=postgres,ldap
+      - SITMUN_AUTHENTICATION_LDAP_URL=ldap://dc1:389
+      - SITMUN_AUTHENTICATION_LDAP_BASE_DN=dc=sitmun,dc=example
+      - SITMUN_AUTHENTICATION_LDAP_USER_SEARCH_FILTER=(sAMAccountName={0})
+      - SITMUN_AUTHENTICATION_LDAP_USERNAME=cn=Administrator,cn=Users,dc=sitmun,dc=example
+      - SITMUN_AUTHENTICATION_LDAP_PASSWORD=${AD_PASSWORD}
+  dc1:
+    image: diegogslomp/samba-ad-dc@sha256:13914c3a9757161b5bcf7a47a4eb286c7fafb51e91826add35f718c12f625460
+    hostname: dc1
+    cap_add: [SYS_ADMIN]
+    mem_limit: 600m
+    environment: {AD_PASSWORD: "${AD_PASSWORD}"}
+    entrypoint: [sh, -c]
+    command:
+      - |
+        if [ ! -f /usr/local/samba/private/sam.ldb ]; then
+          rm -f /usr/local/samba/etc/smb.conf
+          samba-tool domain provision --realm=SITMUN.EXAMPLE --domain=SITMUN --adminpass="$$AD_PASSWORD" --server-role=dc \
+            --dns-backend=SAMBA_INTERNAL || exit 1
+          # The checks use plain LDAP on the private network of the stack. A real domain needs ldaps://.
+          sed -i 's/^\[global\]/[global]\n\tldap server require strong auth = no/' /usr/local/samba/etc/smb.conf
+        fi
+        exec samba -F --no-process-group

@@ -20,6 +20,11 @@ La app no se publica con la instalación de SITMUN. Se compila desde su carpeta 
 
 Solo muestra las aplicaciones de tipo **Aplicación turística** (código `T`) con un árbol turístico. Se configuran desde el [cliente de administración](administrador.md).
 
+## Páginas de lista
+
+Una página de lista muestra, encima de los nodos hijos, la imagen, el título y la descripción del nodo que los contiene.
+Las partes vacías no se muestran, y el primer nivel del árbol no tiene esa cabecera.
+
 ## A qué instalaciones se conecta
 
 Las instalaciones a las que se puede conectar se indican antes de compilarla, en los archivos `src/environments/environment*.ts`:

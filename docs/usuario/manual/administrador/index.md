@@ -71,4 +71,16 @@ Cuando el usuario público seleccione un idioma en concreto en el visor, se busc
 
 En el caso de que un texto no figure traducido en el idioma seleccionado, se proporcionará el texto en el idioma por defecto, que se elige en el primer arranque de la instalación y se puede cambiar en [Sistema → Idiomas](sistema.md#idiomas).
 
+Al borrar un elemento se borran también sus traducciones, y las de los elementos que se borran con él (por ejemplo, los estilos de una capa o los nodos de un árbol).
+
 Los **textos de aplicación**, por norma general, se deben modificar en el código. Algunos de ellos se pueden traducir desde la aplicación de administración, en el apartado [Traducciones de literales](sistema.md#traducciones-de-literales).
+
+## Duplicar un elemento { #admin-duplicar }
+
+El botón **Duplicar** de una lista abre un formulario nuevo con los datos del elemento. La copia se crea al pulsar **Guarda**, y después se abre su formulario de edición.
+
+![Botón Duplicar con una capa seleccionada en la lista](img/general-duplicar.webp){ loading=lazy }
+
+Al duplicar una aplicación, una capa, un rol, un usuario o un territorio se copian también las filas de sus pestañas, como los parámetros, los filtros, los estilos, los permisos o los puestos de un usuario. La copia recibe filas propias y el original conserva las suyas, así que un cambio en una no afecta a la otra.
+
+Al duplicar un servicio se copian sus parámetros, pero no sus capas, que siguen en el servicio original.

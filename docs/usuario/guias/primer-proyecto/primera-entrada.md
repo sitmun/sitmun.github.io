@@ -30,7 +30,7 @@ El administrador se abre en `http://<servidor>/admin/` (en una instalación loca
 - La primera pestaña del formulario siempre es **Información general**. Las demás pestañas enlazan ese elemento con otros (capas, roles, territorios…).
 - En las pestañas de relación usa los botones **Añadir** y **Eliminar**.
 - No se guarda nada hasta que pulsas **Guarda**. Esto incluye los cambios de todas las pestañas.
-- **Duplicar** crea una copia, útil para partir de un elemento que ya funciona.
+- **Duplicar** abre un formulario con los datos del elemento, útil para partir de uno que ya funciona. La copia se crea al pulsar **Guarda** ([detalles][admin-duplicar]).
 
 !!! tip "Los botones son iconos"
     Los botones **Nuevo**, **Añadir**, **Eliminar**, **Duplicar**, **Registrar** y **Guarda** son iconos sin texto.
